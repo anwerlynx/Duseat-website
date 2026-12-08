@@ -1,0 +1,118 @@
+"use client";
+
+import { useRef } from "react";
+import Image from "next/image";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import {
+  TESTIMONIALS_ROW_1,
+  TESTIMONIALS_ROW_2,
+  type TestimonialItem,
+} from "@/data/content";
+
+const DRAG_TRANSITION = {
+  bounceStiffness: 400,
+  bounceDamping: 30,
+};
+
+function TestimonialCard({ item }: { item: TestimonialItem }) {
+  return (
+    <article className="fintap-card-shadow flex w-[340px] shrink-0 flex-col rounded-[16px] bg-white p-5 min-[810px]:w-[400px]">
+      <div className="flex items-center gap-3">
+        <Image
+          src={item.avatarSrc}
+          alt={item.name}
+          width={item.avatarWidth}
+          height={item.avatarHeight}
+          sizes="44px"
+          priority
+          className="h-[44px] w-[44px] shrink-0 rounded-full object-cover"
+        />
+        <div className="min-w-0">
+          <p className="truncate text-[16px] font-medium leading-[1.35] tracking-[-0.03em] text-[#0C0C0C]">
+            {item.name}
+          </p>
+          <p className="truncate text-[14px] font-normal leading-[1.2] tracking-[-0.02em] text-[#7A7A7A]">
+            {item.role}
+          </p>
+        </div>
+      </div>
+      <p className="mt-3.5 text-[15px] font-medium leading-[1.4] tracking-[-0.02em] text-[#595959]">
+        {item.text}
+      </p>
+    </article>
+  );
+}
+
+export function TestimonialsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 500,
+    damping: 60,
+    mass: 1,
+  });
+
+  // Opposite horizontal parallax matching Framer targets: Row 1 (0 -> -630), Row 2 (-1060 -> -30)
+  const row1X = useTransform(smoothProgress, [0, 1], [40, -630]);
+  const row2X = useTransform(smoothProgress, [0, 1], [-1060, -30]);
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-label="Testimonials"
+      className="relative z-10 w-full overflow-x-clip pb-32 pt-20 min-[1200px]:pb-44 min-[1200px]:pt-28"
+    >
+      {/* Badge & Heading */}
+      <div className="mx-auto flex flex-col items-center px-5 text-center">
+        <motion.div
+          drag
+          dragMomentum={false}
+          dragSnapToOrigin
+          dragTransition={DRAG_TRANSITION}
+          whileTap={{ cursor: "grabbing", scale: 0.96 }}
+          className="cursor-grab select-none"
+        >
+          <Image
+            src="/images/badge-testimonials.png"
+            alt="Testimonials icon"
+            width={144}
+            height={144}
+            draggable={false}
+            className="pointer-events-none h-[56px] w-[56px] rounded-[14px] object-contain"
+          />
+        </motion.div>
+
+        <h2 className="mt-4 text-[36px] font-medium leading-[1.2] tracking-[-0.05em] min-[810px]:text-[44px] min-[1200px]:text-[48px]">
+          <span className="text-gradient-dark-fade block">What people say</span>
+          <span className="text-gradient-dark-fade block">about us</span>
+        </h2>
+      </div>
+
+      {/* Dual Scroll-Scrubbed Rows */}
+      <div className="mt-10 flex flex-col gap-6 overflow-hidden py-1">
+        <motion.div
+          style={{ x: row1X }}
+          className="flex w-max flex-row gap-6 will-change-transform"
+        >
+          {TESTIMONIALS_ROW_1.map((item) => (
+            <TestimonialCard key={item.id} item={item} />
+          ))}
+        </motion.div>
+
+        <motion.div
+          style={{ x: row2X }}
+          className="flex w-max flex-row gap-6 will-change-transform"
+        >
+          {TESTIMONIALS_ROW_2.map((item) => (
+            <TestimonialCard key={item.id} item={item} />
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}

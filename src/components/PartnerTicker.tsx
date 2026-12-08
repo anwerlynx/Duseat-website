@@ -1,0 +1,46 @@
+"use client";
+
+import Image from "next/image";
+import { TICKER_LOGOS } from "@/data/content";
+
+export function PartnerTicker() {
+  return (
+    <section
+      aria-label="Trusted partners"
+      className="relative w-full overflow-hidden py-10 min-[810px]:py-14"
+    >
+      <div className="ticker-mask mx-auto w-full max-w-[1440px] overflow-hidden">
+        <div className="animate-fintap-marquee flex items-center">
+          {[0, 1].map((dupIndex) => (
+            <ul
+              key={dupIndex}
+              aria-hidden={dupIndex === 1}
+              className="flex shrink-0 items-center gap-[56px] pr-[56px] min-[810px]:gap-[88px] min-[810px]:pr-[88px]"
+            >
+              {TICKER_LOGOS.map((logo) => (
+                <li
+                  key={`${dupIndex}-${logo.id}`}
+                  className="flex h-[72px] shrink-0 items-center justify-center overflow-visible"
+                >
+                  <Image
+                    src={logo.src}
+                    alt={dupIndex === 0 ? logo.alt : ""}
+                    width={logo.width}
+                    height={logo.height}
+                    unoptimized
+                    priority
+                    style={{
+                      width: `${logo.renderWidth}px`,
+                      height: `${logo.renderHeight}px`,
+                    }}
+                    className="object-contain opacity-95"
+                  />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

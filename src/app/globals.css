@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hauss: var(--font-als-hauss), var(--font-inter), sans-serif;
+}
+
+:root {
+  --color-brand-blue: #0888ff;
+  --color-brand-blue-hover: rgba(8, 136, 255, 0.9);
+  --color-brand-blue-pressed: #0075e3;
+  --color-brand-blue-card: #0788ff;
+  --color-brand-blue-tint: #f5faff;
+  --color-bg-light: #fcfcfc;
+  --color-bg-dark: #00010a;
+  --color-surface-white: #ffffff;
+  --color-mosaic-tile: #121212;
+  --color-star: #ffc700;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  background-color: var(--color-bg-light);
+  color: #000000;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Light card hairline + soft elevation shadow */
+.fintap-card-shadow {
+  box-shadow:
+    0px 2px 2px 0px rgba(0, 0, 0, 0.05),
+    0px 1px 1px 0px rgba(0, 0, 0, 0.05),
+    0px 0px 0px 1px rgba(0, 0, 0, 0.05);
+}
+
+/* Dark bento radial glass surface */
+.fintap-dark-card {
+  background: radial-gradient(
+    173.81% 173.81% at 50% -4.76191%,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  border: 1px solid #000000;
+  box-shadow: 0px 3px 7px 0px rgba(0, 0, 0, 0.22);
+}
+
+/* Gradient text fills matching reference */
+.text-gradient-dark-fade {
+  background-image: linear-gradient(99deg, rgb(0, 0, 0) 23.48%, rgba(0, 0, 0, 0.38) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-security-blue {
+  background-image: linear-gradient(176.099deg, rgb(95, 178, 255) 30%, rgba(96, 179, 255, 0.38) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-white-fade {
+  background-image: linear-gradient(176.099deg, rgb(255, 255, 255) 30%, rgba(255, 255, 255, 0.38) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-404-fade {
+  background-image: linear-gradient(90deg, rgb(255, 255, 255) 20%, rgba(255, 255, 255, 0.12) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Horizontal ticker mask & infinite marquee */
+.ticker-mask {
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 12.5%,
+    rgba(0, 0, 0, 1) 87.5%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 12.5%,
+    rgba(0, 0, 0, 1) 87.5%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+@keyframes fintap-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-fintap-marquee {
+  display: flex;
+  width: max-content;
+  animation: fintap-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-fintap-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fintap-marquee {
+    animation: none;
+  }
+}
+
+.font-hauss {
+  font-family: var(--font-als-hauss), var(--font-inter), sans-serif;
+}
