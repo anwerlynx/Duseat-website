@@ -1,6 +1,11 @@
-export interface MarketPartnerItem {
+export interface DeveloperLogoItem {
   id: string;
-  label: string;
+  src: string;
+  width: number;
+  height: number;
+  renderWidth: number;
+  renderHeight: number;
+  alt: string;
 }
 
 export interface HowItWorksStep {
@@ -104,15 +109,79 @@ export const DUSEAT_LINKS = {
   cookies: "https://duseat.com/privacy-policy#cookies",
 } as const;
 
-export const UAE_MARKETS_TICKER: MarketPartnerItem[] = [
-  { id: "emaar", label: "EMAAR" },
-  { id: "dubai-marina", label: "DUBAI MARINA" },
-  { id: "palm-jumeirah", label: "PALM JUMEIRAH" },
-  { id: "dubai-hills", label: "DUBAI HILLS" },
-  { id: "business-bay", label: "BUSINESS BAY" },
-  { id: "dubai-creek", label: "DUBAI CREEK HARBOUR" },
-  { id: "jvc", label: "JUMEIRAH VILLAGE CIRCLE" },
-  { id: "al-barsha", label: "AL BARSHA" },
+export const UAE_DEVELOPERS_TICKER: DeveloperLogoItem[] = [
+  {
+    id: "emaar",
+    src: "/svg/developers/emaar.svg",
+    width: 1617,
+    height: 321,
+    renderWidth: 111,
+    renderHeight: 22,
+    alt: "Emaar Properties",
+  },
+  {
+    id: "damac",
+    src: "/svg/developers/damac.svg",
+    width: 75,
+    height: 10,
+    renderWidth: 120,
+    renderHeight: 16,
+    alt: "DAMAC Properties",
+  },
+  {
+    id: "nakheel",
+    src: "/svg/developers/nakheel.svg",
+    width: 132,
+    height: 23,
+    renderWidth: 121,
+    renderHeight: 21,
+    alt: "Nakheel",
+  },
+  {
+    id: "sobha",
+    src: "/svg/developers/sobha.svg",
+    width: 801,
+    height: 365,
+    renderWidth: 101,
+    renderHeight: 46,
+    alt: "Sobha Realty",
+  },
+  {
+    id: "meraas",
+    src: "/svg/developers/meraas.svg",
+    width: 2025,
+    height: 579,
+    renderWidth: 119,
+    renderHeight: 34,
+    alt: "Meraas",
+  },
+  {
+    id: "binghatti",
+    src: "/svg/developers/binghatti.svg",
+    width: 201,
+    height: 37,
+    renderWidth: 141,
+    renderHeight: 26,
+    alt: "Binghatti Developers",
+  },
+  {
+    id: "omniyat",
+    src: "/svg/developers/omniyat.svg",
+    width: 150,
+    height: 20,
+    renderWidth: 135,
+    renderHeight: 18,
+    alt: "Omniyat",
+  },
+  {
+    id: "majid-al-futtaim",
+    src: "/svg/developers/majid-al-futtaim.svg",
+    width: 219,
+    height: 42,
+    renderWidth: 141,
+    renderHeight: 27,
+    alt: "Majid Al Futtaim",
+  },
 ];
 
 export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [

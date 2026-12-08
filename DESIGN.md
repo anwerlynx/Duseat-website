@@ -266,4 +266,6 @@ While anchoring the overall Light (`#FCFCFC`) ↔ Dark (`#00010A`) design system
 - **Plandex (`plandex.framer.website`)**:
   - **Duseat Club Features (`LightFeaturesSection.tsx` — "Put the power in your hands")**: Alternating 2-column editorial layout pairing sky-blue cloud-gradient visual cards (`#DDF2FF → #A9DCFF → #77C6FF`), scroll-linked parallax real Duseat Club screens (`club-new-launch.webp`, `club-road-show.webp`, `club-market-insights.webp`, `club-agent-collab.webp`), and frosted floating callout chips.
   - **Global UAE Investors (`IntegrationsSection.tsx` — "Built for global UAE investors")**: Plandex radial 6-card orbit (`#F7F9FB` canvas, 2 top floating cards + 2 left + 2 right) surrounding a centered scroll-scrubbed rising Duseat in-app chat iPhone (`screen-3.png`).
+- **FinTap Partner Ticker (`PartnerTicker.tsx`) — UAE Master Developers**:
+  - Seamless infinite marquee (`ticker-mask` + `animate-fintap-marquee`) rendering 8 official monochrome `#CDCDCD` vector SVGs (`public/svg/developers/{emaar,damac,nakheel,sobha,meraas,binghatti,omniyat,majid-al-futtaim}.svg`) at exact FinTap ticker cadence (`h-[72px]`, `gap-[88px]`).
 
