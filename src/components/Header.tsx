@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 
 interface HeaderProps {
   isDark: boolean;
@@ -18,15 +19,31 @@ const NAV_SPRING = {
 };
 
 const NAV_LINKS = [
-  { label: "How it Works", href: "#how-it-works" },
-  { label: "Features", href: "#features" },
-  { label: "Investors", href: "#investors" },
-  { label: "Plans", href: "#plans" },
-  { label: "FAQ", href: "#faq" },
+  { label: "How it Works", href: "/#how-it-works" },
+  { label: "Developers", href: "/developer" },
+  { label: "Global Investors", href: "/globalinvestor" },
+  { label: "Blog", href: "/blog" },
+  { label: "Plans", href: "/#plans" },
+  { label: "About", href: "/about" },
+];
+
+const MOBILE_MENU_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "How it Works", href: "/#how-it-works" },
+  { label: "Developers", href: "/developer" },
+  { label: "Global Investors", href: "/globalinvestor" },
+  { label: "Blog & Insights", href: "/blog" },
+  { label: "Investor Guide", href: "/knowledge-base/investor" },
+  { label: "Agent Guide", href: "/knowledge-base/agent" },
+  { label: "About Duseat", href: "/about" },
+  { label: "Pricing Plans", href: "/#plans" },
+  { label: "Legal & Privacy", href: "/privacy-policy" },
 ];
 
 export function Header({ isDark }: HeaderProps) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -35,35 +52,42 @@ export function Header({ isDark }: HeaderProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const lightCapsuleBg = scrolled
-    ? "rgba(255, 255, 255, 0.86)"
-    : "rgba(255, 255, 255, 0)";
-  const darkCapsuleBg = scrolled
-    ? "rgba(12, 14, 24, 0.82)"
-    : "rgba(12, 14, 24, 0)";
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
-  const capsuleShadow = scrolled
-    ? isDark
-      ? "0px 8px 32px rgba(0, 0, 0, 0.45), inset 0px 0px 0px 1px rgba(255, 255, 255, 0.08)"
-      : "0px 0.6px 1.56px -1.5px rgba(0, 0, 0, 0.17), 0px 2.29px 5.95px -3px rgba(0, 0, 0, 0.14), 0px 10px 26px -4.5px rgba(0, 0, 0, 0.05), inset 0px 0px 0px 1px rgba(0, 0, 0, 0.05)"
-    : "0px 0px 0px rgba(0, 0, 0, 0)";
+  const lightCapsuleBg =
+    scrolled || mobileOpen
+      ? "rgba(255, 255, 255, 0.9)"
+      : "rgba(255, 255, 255, 0)";
+  const darkCapsuleBg =
+    scrolled || mobileOpen
+      ? "rgba(12, 14, 24, 0.86)"
+      : "rgba(12, 14, 24, 0)";
+
+  const capsuleShadow =
+    scrolled || mobileOpen
+      ? isDark
+        ? "0px 8px 32px rgba(0, 0, 0, 0.45), inset 0px 0px 0px 1px rgba(255, 255, 255, 0.08)"
+        : "0px 0.6px 1.56px -1.5px rgba(0, 0, 0, 0.17), 0px 2.29px 5.95px -3px rgba(0, 0, 0, 0.14), 0px 10px 26px -4.5px rgba(0, 0, 0, 0.05), inset 0px 0px 0px 1px rgba(0, 0, 0, 0.05)"
+      : "0px 0px 0px rgba(0, 0, 0, 0)";
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 min-[810px]:px-6 min-[810px]:pt-6">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex flex-col items-center px-4 pt-4 min-[810px]:px-6 min-[810px]:pt-6">
       <motion.nav
         aria-label="Primary Navigation"
         animate={{
-          maxWidth: scrolled ? 860 : 1120,
+          maxWidth: scrolled ? 920 : 1140,
           backgroundColor: isDark ? darkCapsuleBg : lightCapsuleBg,
           boxShadow: capsuleShadow,
-          paddingLeft: scrolled ? 16 : 8,
-          paddingRight: scrolled ? 10 : 8,
-          paddingTop: scrolled ? 8 : 6,
-          paddingBottom: scrolled ? 8 : 6,
+          paddingLeft: scrolled || mobileOpen ? 16 : 8,
+          paddingRight: scrolled || mobileOpen ? 10 : 8,
+          paddingTop: scrolled || mobileOpen ? 8 : 6,
+          paddingBottom: scrolled || mobileOpen ? 8 : 6,
         }}
         transition={NAV_SPRING}
         className={`pointer-events-auto flex w-full items-center justify-between rounded-[20px] ${
-          scrolled ? "backdrop-blur-[20px]" : ""
+          scrolled || mobileOpen ? "backdrop-blur-[20px]" : ""
         }`}
       >
         {/* Left: Duseat Logo */}
@@ -97,34 +121,109 @@ export function Header({ isDark }: HeaderProps) {
         </Link>
 
         {/* Center: Clean Chrom Navigation Links */}
-        <div className="hidden items-center gap-1 min-[810px]:flex min-[1024px]:gap-2">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`rounded-[10px] px-3 py-1.5 text-[14px] font-medium tracking-[-0.02em] transition-colors duration-150 ${
-                isDark
-                  ? "text-white/75 hover:bg-white/[0.08] hover:text-white"
-                  : "text-[#3D3D3D] hover:bg-black/[0.04] hover:text-black"
-              }`}
-            >
-              {link.label}
-            </a>
-          ))}
+        <div className="hidden items-center gap-0.5 min-[900px]:flex min-[1080px]:gap-1.5">
+          {NAV_LINKS.map((link) => {
+            const isActive =
+              !link.href.includes("#") &&
+              (pathname === link.href || pathname.startsWith(`${link.href}/`));
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`rounded-[10px] px-2.5 py-1.5 text-[14px] font-medium tracking-[-0.02em] transition-colors duration-150 ${
+                  isActive
+                    ? isDark
+                      ? "bg-white/[0.12] text-white"
+                      : "bg-black/[0.06] text-black"
+                    : isDark
+                      ? "text-white/75 hover:bg-white/[0.08] hover:text-white"
+                      : "text-[#3D3D3D] hover:bg-black/[0.04] hover:text-black"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
 
-        {/* Right: Chrom Soft Ice-Blue Pill CTA */}
-        <Link
-          href="/QR"
-          className={`inline-flex h-[38px] shrink-0 items-center justify-center rounded-[12px] px-4 text-[14px] font-semibold tracking-[-0.02em] transition-all duration-150 active:scale-[0.98] ${
-            isDark
-              ? "bg-[#0AB7F9]/20 text-[#52D1FF] hover:bg-[#0AB7F9]/30"
-              : "bg-[#DBF4FF] text-[#0598E6] hover:bg-[#C9EEFF]"
-          }`}
-        >
-          Download App
-        </Link>
+        {/* Right: Chrom Soft Ice-Blue Pill CTA + Mobile Menu Toggle */}
+        <div className="flex items-center gap-2">
+          <Link
+            href="/QR"
+            className={`inline-flex h-[38px] shrink-0 items-center justify-center rounded-[12px] px-4 text-[14px] font-semibold tracking-[-0.02em] transition-all duration-150 active:scale-[0.98] ${
+              isDark
+                ? "bg-[#0AB7F9]/20 text-[#52D1FF] hover:bg-[#0AB7F9]/30"
+                : "bg-[#DBF4FF] text-[#0598E6] hover:bg-[#C9EEFF]"
+            }`}
+          >
+            Download App
+          </Link>
+
+          <button
+            type="button"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className={`inline-flex h-[38px] w-[38px] items-center justify-center rounded-[12px] transition-colors min-[900px]:hidden ${
+              isDark
+                ? "bg-white/[0.08] text-white hover:bg-white/[0.14]"
+                : "bg-black/[0.05] text-[#1C1C1E] hover:bg-black/[0.09]"
+            }`}
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              {mobileOpen ? (
+                <path
+                  d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              ) : (
+                <path
+                  d="M3 5.25H15M3 9H15M3 12.75H15"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
       </motion.nav>
+
+      {/* Mobile Dropdown Navigation Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className={`pointer-events-auto mt-2.5 w-full max-w-[920px] overflow-hidden rounded-[22px] p-3 backdrop-blur-[24px] min-[900px]:hidden ${
+              isDark
+                ? "border border-white/10 bg-[#0C0E18]/95 text-white shadow-[0_20px_50px_rgba(0,0,0,0.55)]"
+                : "border border-black/[0.06] bg-white/95 text-[#111111] shadow-[0_18px_46px_rgba(6,17,60,0.12)]"
+            }`}
+          >
+            <div className="grid grid-cols-2 gap-1.5">
+              {MOBILE_MENU_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-[12px] px-3.5 py-2.5 text-[14px] font-medium tracking-[-0.02em] transition-colors ${
+                    isDark
+                      ? "text-white/80 hover:bg-white/[0.08] hover:text-white"
+                      : "text-[#333333] hover:bg-black/[0.04] hover:text-black"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

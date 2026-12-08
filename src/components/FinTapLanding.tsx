@@ -9,6 +9,7 @@ import { LightFeaturesSection } from "./LightFeaturesSection";
 import { IntegrationsSection } from "./IntegrationsSection";
 import { PricingSection } from "./PricingSection";
 import { FaqSection } from "./FaqSection";
+import { LatestInsightsSection } from "./LatestInsightsSection";
 import { TestimonialsSection } from "./TestimonialsSection";
 import { SecurityShowcase } from "./SecurityShowcase";
 import { DarkBentoSection } from "./DarkBentoSection";
@@ -63,6 +64,7 @@ export function FinTapLanding() {
           <IntegrationsSection />
           <PricingSection />
           <FaqSection />
+          <LatestInsightsSection />
           <TestimonialsSection />
         </div>
 

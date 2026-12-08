@@ -188,17 +188,26 @@ export function DiscoverFooterSection() {
                 </p>
                 <ul className="flex flex-col gap-2.5">
                   {group.links.map((item) => {
-                    const isAnchor = item.href.startsWith("#");
+                    const isExternal = item.href.startsWith("http") || item.href.startsWith("mailto:");
                     return (
                       <li key={item.label}>
-                        <a
-                          href={item.href}
-                          target={isAnchor ? undefined : "_blank"}
-                          rel={isAnchor ? undefined : "noopener noreferrer"}
-                          className="text-[14px] font-medium text-white/65 transition-colors hover:text-white"
-                        >
-                          {item.label}
-                        </a>
+                        {isExternal ? (
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[14px] font-medium text-white/65 transition-colors hover:text-white"
+                          >
+                            {item.label}
+                          </a>
+                        ) : (
+                          <Link
+                            href={item.href}
+                            className="text-[14px] font-medium text-white/65 transition-colors hover:text-white"
+                          >
+                            {item.label}
+                          </Link>
+                        )}
                       </li>
                     );
                   })}
