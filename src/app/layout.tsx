@@ -4,8 +4,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 
 const inter = Inter({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700", "900"],
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-inter",
   display: "swap",
 });
@@ -19,17 +19,19 @@ const alsHauss = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fintap.framer.website"),
-  title: "FinTap - Mobile App Landing Page",
-  description: "All-in-one finance app for your money",
+  metadataBase: new URL("https://duseat.com"),
+  title: "Duseat | Real Estate Investment Platform Connecting Investors & Experts",
+  description:
+    "Duseat connects global property investors with top-rated UAE real estate agents who compete to deliver the best investment opportunities in Dubai and across the UAE.",
   icons: {
-    icon: "/images/favicon.png",
-    apple: "/images/favicon.png",
+    icon: "/images/duseat/logo.png",
+    apple: "/images/duseat/logo.png",
   },
   openGraph: {
-    title: "FinTap - Mobile App Landing Page",
-    description: "All-in-one finance app for your money",
-    images: [{ url: "/images/og-social-preview.png", width: 1200, height: 630 }],
+    title: "Duseat | Smart Investment Opportunities in the UAE",
+    description:
+      "Duseat connects global property investors with verified UAE real estate agents. Free for investors, zero spam, tailored offers in 1–3 hours.",
+    images: [{ url: "/images/duseat/logo.png", width: 512, height: 512 }],
   },
 };
 
@@ -39,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${alsHauss.variable}`}>
+    <html lang="en" className={`${inter.variable} ${alsHauss.variable} scroll-smooth`}>
       <body className="font-sans antialiased selection:bg-[#0888FF]/20 selection:text-[#0888FF]">
         {children}
       </body>

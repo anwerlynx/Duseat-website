@@ -12,7 +12,7 @@ export default function NotFound() {
         </h1>
 
         <p className="mt-3 text-[15px] font-medium leading-[1.25] tracking-[-0.04em] text-white/50 min-[810px]:text-[16px]">
-          Try connecting with website admins or reload later, sorry (
+          Return to Duseat home to explore verified UAE real estate deals
         </p>
 
         <Link

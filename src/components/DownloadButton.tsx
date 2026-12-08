@@ -5,9 +5,13 @@ import Link from "next/link";
 
 interface DownloadButtonProps {
   className?: string;
+  label?: string;
 }
 
-export function DownloadButton({ className = "" }: DownloadButtonProps) {
+export function DownloadButton({
+  className = "",
+  label = "Download Duseat",
+}: DownloadButtonProps) {
   return (
     <Link
       href="/QR"
@@ -33,7 +37,7 @@ export function DownloadButton({ className = "" }: DownloadButtonProps) {
           className="h-[18px] w-[18px] shrink-0"
         />
       </span>
-      <span className="whitespace-nowrap">Download FinTap</span>
+      <span className="whitespace-nowrap">{label}</span>
     </Link>
   );
 }

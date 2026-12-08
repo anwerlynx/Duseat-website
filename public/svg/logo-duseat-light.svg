@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="36" viewBox="0 0 136 36" fill="none">
+  <g transform="translate(0, 3)">
+    <path d="M0 0H12C19.732 0 26 6.26801 26 14V16C26 23.732 19.732 30 12 30H0V0Z" fill="#06113C"/>
+    <path d="M36 0H24C16.268 0 10 6.26801 10 14V16C10 23.732 16.268 30 24 30H36V0Z" fill="#00C6D7" fill-opacity="0.88"/>
+  </g>
+  <text x="46" y="25.5" fill="#000000" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.04em">Duseat</text>
+</svg>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { DUSEAT_LINKS } from "@/data/content";
 
 const ENTRANCE_SPRING = {
   type: "spring" as const,
@@ -19,17 +20,17 @@ const DRAG_TRANSITION = {
 export default function QRPage() {
   return (
     <div className="relative flex min-h-screen w-full flex-col items-center justify-center bg-[#FCFCFC] px-5">
-      {/* Top Bar: FinTap Logo + Circular Close Button */}
+      {/* Top Bar: Duseat Logo + Circular Close Button */}
       <header className="fixed inset-x-0 top-0 z-20 flex h-[88px] items-center justify-between px-6 min-[810px]:h-[100px] min-[810px]:px-14">
-        <Link href="/" aria-label="FinTap Home" className="inline-block">
+        <Link href="/" aria-label="Duseat Home" className="inline-block">
           <Image
-            src="/svg/logo-fintap-light.svg"
-            alt="FinTap"
-            width={130}
+            src="/svg/logo-duseat-light.svg"
+            alt="Duseat"
+            width={136}
             height={36}
             unoptimized
             priority
-            className="h-[36px] w-[130px]"
+            className="h-[36px] w-[136px]"
           />
         </Link>
 
@@ -63,8 +64,8 @@ export default function QRPage() {
           transition={{ ...ENTRANCE_SPRING, delay: 0 }}
           className="max-w-[520px] text-[38px] font-semibold leading-[1.18] tracking-[-0.05em] text-black min-[810px]:text-[56px]"
         >
-          <span className="block">Scan the QR code</span>
-          <span className="block">with your phone</span>
+          <span className="block">Download Duseat</span>
+          <span className="block">on your phone</span>
         </motion.h1>
 
         <motion.div
@@ -80,7 +81,7 @@ export default function QRPage() {
         >
           <Image
             src="/images/qr-code.png"
-            alt="FinTap mobile app download QR code"
+            alt="Duseat mobile app download QR code"
             width={4096}
             height={4096}
             priority
@@ -88,6 +89,46 @@ export default function QRPage() {
             sizes="250px"
             className="pointer-events-none h-[230px] w-[230px] object-cover min-[810px]:h-[250px] min-[810px]:w-[250px]"
           />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ ...ENTRANCE_SPRING, delay: 0.35 }}
+          className="mt-8 flex flex-wrap items-center justify-center gap-3"
+        >
+          <a
+            href={DUSEAT_LINKS.appStore}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-[46px] items-center gap-2.5 rounded-[14px] bg-black px-5 text-[15px] font-medium text-white transition-colors hover:bg-black/85"
+          >
+            <Image
+              src="/svg/icon-apple-white.svg"
+              alt=""
+              width={16}
+              height={18}
+              unoptimized
+              className="h-[16px] w-[14px]"
+            />
+            <span>App Store</span>
+          </a>
+          <a
+            href={DUSEAT_LINKS.googlePlay}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-[46px] items-center gap-2.5 rounded-[14px] bg-[#0888FF] px-5 text-[15px] font-medium text-white transition-colors hover:bg-[#0888FF]/90"
+          >
+            <Image
+              src="/svg/icon-play-white.svg"
+              alt=""
+              width={22}
+              height={22}
+              unoptimized
+              className="h-[16px] w-[16px]"
+            />
+            <span>Google Play</span>
+          </a>
         </motion.div>
       </main>
     </div>

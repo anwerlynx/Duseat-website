@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  EXTERNAL_LINKS,
-  FOOTER_SOCIALS,
+  DUSEAT_LINKS,
+  FOOTER_LINK_GROUPS,
   MOSAIC_LEFT_COLUMNS,
   MOSAIC_RIGHT_COLUMNS,
   type MosaicColumnSpec,
@@ -66,7 +66,7 @@ export function DiscoverFooterSection() {
     <div className="relative w-full overflow-x-clip pb-28 pt-24 min-[810px]:pb-14 min-[1200px]:pt-36">
       {/* CTA Stage with Flanking Mosaic Pyramids */}
       <section
-        aria-label="Download FinTap via QR Code"
+        aria-label="Download Duseat via QR Code"
         className="relative mx-auto flex min-h-[540px] w-full max-w-[1440px] flex-col items-center justify-center px-5 min-[810px]:px-10 min-[1180px]:min-h-[580px]"
       >
         {/* Flanking Pyramids (Desktop) */}
@@ -75,14 +75,14 @@ export function DiscoverFooterSection() {
           <MosaicPyramid columns={MOSAIC_RIGHT_COLUMNS} side="right" />
         </div>
 
-        {/* Center Text + Draggable QR */}
+        {/* Center Text + Draggable QR + Direct Store Links */}
         <div className="relative z-10 flex flex-col items-center text-center">
           <h2 className="text-gradient-white-fade max-w-[880px] text-[48px] font-semibold leading-[1.15] tracking-[-0.04em] min-[600px]:text-[60px] min-[810px]:text-[70px] min-[1200px]:text-[80px]">
-            See what you&apos;ll discover
+            Ready to get started?
           </h2>
 
-          <p className="mt-4 max-w-[340px] text-[18px] font-medium leading-[1.35] tracking-[-0.04em] text-[#6C6C6C] min-[810px]:mt-5 min-[810px]:max-w-none min-[810px]:text-[22px]">
-            Scan the QR to download FinTap today on iOS and Android
+          <p className="mt-4 max-w-[360px] text-[18px] font-medium leading-[1.35] tracking-[-0.04em] text-[#6C6C6C] min-[810px]:mt-5 min-[810px]:max-w-none min-[810px]:text-[22px]">
+            Scan the QR to download Duseat today on iOS and Android
           </p>
 
           <motion.div
@@ -91,77 +91,122 @@ export function DiscoverFooterSection() {
             dragSnapToOrigin
             dragTransition={DRAG_TRANSITION}
             whileTap={{ cursor: "grabbing", scale: 0.98 }}
-            className="mt-12 cursor-grab select-none overflow-hidden rounded-[8px] bg-white shadow-[0_12px_40px_rgba(0,0,0,0.45)] min-[810px]:mt-14"
+            className="mt-10 cursor-grab select-none overflow-hidden rounded-[12px] bg-white shadow-[0_12px_40px_rgba(0,0,0,0.45)] min-[810px]:mt-12"
           >
             <Image
               src="/images/qr-code.png"
-              alt="QR code to download FinTap app on iOS and Android"
+              alt="QR code to download Duseat app on iOS and Android"
               width={4096}
               height={4096}
               draggable={false}
-              sizes="250px"
-              className="pointer-events-none h-[220px] w-[220px] object-cover min-[810px]:h-[250px] min-[810px]:w-[250px]"
+              sizes="230px"
+              className="pointer-events-none h-[210px] w-[210px] object-cover min-[810px]:h-[230px] min-[810px]:w-[230px]"
             />
           </motion.div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={DUSEAT_LINKS.appStore}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-[42px] items-center gap-2 rounded-[12px] border border-white/15 bg-white/[0.06] px-4 text-[14px] font-medium text-white transition-colors hover:bg-white/[0.12]"
+            >
+              <Image
+                src="/svg/icon-apple-white.svg"
+                alt=""
+                width={16}
+                height={18}
+                unoptimized
+                className="h-[15px] w-[13px]"
+              />
+              <span>App Store</span>
+            </a>
+            <a
+              href={DUSEAT_LINKS.googlePlay}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-[42px] items-center gap-2 rounded-[12px] border border-white/15 bg-white/[0.06] px-4 text-[14px] font-medium text-white transition-colors hover:bg-white/[0.12]"
+            >
+              <Image
+                src="/svg/icon-play-white.svg"
+                alt=""
+                width={22}
+                height={22}
+                unoptimized
+                className="h-[15px] w-[15px]"
+              />
+              <span>Google Play</span>
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="relative z-10 mx-auto mt-20 flex w-full max-w-[1440px] flex-col items-start justify-between gap-8 px-5 min-[810px]:mt-28 min-[810px]:flex-row min-[810px]:items-end min-[810px]:px-10">
-        {/* Brand Logo + Legal Disclaimer */}
-        <div className="flex max-w-[360px] flex-col gap-4">
-          <Link href="/" aria-label="FinTap Home" className="inline-block w-fit">
-            <Image
-              src="/svg/logo-fintap-dark.svg"
-              alt="FinTap"
-              width={130}
-              height={36}
-              unoptimized
-              className="h-[36px] w-[130px]"
-            />
-          </Link>
-
-          <p className="text-[10px] font-normal uppercase leading-[1.5] tracking-[-0.04em] text-white/30">
-            FINTAP IS A COMPANY SPECIALIZING IN FINANCIAL TECHNOLOGY, NOT A
-            TRADITIONAL BANK. ITS BANKING SERVICES ARE OFFERED THROUGH PIERMONT
-            BANK, WHICH IS AN FDIC MEMBER. THE MOBILE APP SCREENS USED IN THIS
-            WEBSITE IS TAKEN FROM OPEN SOURCE BEHANCE.{" "}
-            <a
-              href={EXTERNAL_LINKS.behanceCredit}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#4D4E53] underline underline-offset-2 transition-colors hover:text-[#595A5E]"
-            >
-              THE ORIGINAL WORK
-            </a>
-          </p>
-        </div>
-
-        {/* Social Links */}
-        <nav
-          aria-label="Social Media"
-          className="flex items-center gap-5"
-        >
-          {FOOTER_SOCIALS.map((social) => (
-            <a
-              key={social.id}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={social.label}
-              className="inline-flex h-[32px] w-[32px] items-center justify-center rounded-full transition-transform duration-150 hover:scale-110 active:scale-95"
-            >
+      {/* Duseat Footer */}
+      <footer className="relative z-10 mx-auto mt-20 flex w-full max-w-[1440px] flex-col gap-12 border-t border-white/[0.08] px-5 pt-12 min-[810px]:mt-28 min-[810px]:px-10">
+        <div className="flex flex-col justify-between gap-10 min-[900px]:flex-row">
+          {/* Brand Logo + Contact + Legal Disclaimer */}
+          <div className="flex max-w-[380px] flex-col gap-4">
+            <Link href="/" aria-label="Duseat Home" className="inline-block w-fit">
               <Image
-                src={social.iconSrc}
-                alt={social.label}
-                width={32}
-                height={32}
+                src="/svg/logo-duseat-dark.svg"
+                alt="Duseat"
+                width={136}
+                height={36}
                 unoptimized
-                className="h-[32px] w-[32px]"
+                className="h-[36px] w-[136px]"
               />
+            </Link>
+
+            <a
+              href={DUSEAT_LINKS.email}
+              className="w-fit text-[14px] font-medium text-white/70 transition-colors hover:text-[#0888FF]"
+            >
+              {DUSEAT_LINKS.emailText}
             </a>
-          ))}
-        </nav>
+
+            <p className="text-[11px] font-normal uppercase leading-[1.6] tracking-[-0.02em] text-white/35">
+              BETA VERSION — DUSEAT IS CURRENTLY IN ITS TESTING AND DEVELOPMENT
+              PHASE. © 2025{" "}
+              <a
+                href={DUSEAT_LINKS.triplexPortal}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/55 underline underline-offset-2 transition-colors hover:text-white"
+              >
+                TRIPLEX PORTAL
+              </a>{" "}
+              — ALL RIGHTS RESERVED | LICENSE NUMBER 1411520
+            </p>
+          </div>
+
+          {/* Structured Duseat Navigation Groups */}
+          <div className="grid grid-cols-2 gap-8 min-[600px]:grid-cols-3 min-[900px]:gap-14">
+            {FOOTER_LINK_GROUPS.map((group) => (
+              <div key={group.title} className="flex flex-col gap-3">
+                <p className="text-[12px] font-semibold tracking-[0.06em] text-white/40 uppercase">
+                  {group.title}
+                </p>
+                <ul className="flex flex-col gap-2.5">
+                  {group.links.map((item) => {
+                    const isAnchor = item.href.startsWith("#");
+                    return (
+                      <li key={item.label}>
+                        <a
+                          href={item.href}
+                          target={isAnchor ? undefined : "_blank"}
+                          rel={isAnchor ? undefined : "noopener noreferrer"}
+                          className="text-[14px] font-medium text-white/65 transition-colors hover:text-white"
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
       </footer>
     </div>
   );

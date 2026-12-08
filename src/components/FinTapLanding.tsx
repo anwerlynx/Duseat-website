@@ -4,8 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { Header } from "./Header";
 import { HeroStatsSection } from "./HeroStatsSection";
 import { PartnerTicker } from "./PartnerTicker";
+import { HowItWorksSection } from "./HowItWorksSection";
 import { LightFeaturesSection } from "./LightFeaturesSection";
 import { IntegrationsSection } from "./IntegrationsSection";
+import { PricingSection } from "./PricingSection";
+import { FaqSection } from "./FaqSection";
 import { TestimonialsSection } from "./TestimonialsSection";
 import { SecurityShowcase } from "./SecurityShowcase";
 import { DarkBentoSection } from "./DarkBentoSection";
@@ -34,7 +37,8 @@ export function FinTapLanding() {
   }, []);
 
   useEffect(() => {
-    document.body.style.transition = "background-color 450ms cubic-bezier(0.22, 1, 0.36, 1)";
+    document.body.style.transition =
+      "background-color 450ms cubic-bezier(0.22, 1, 0.36, 1)";
     document.body.style.backgroundColor = isDark ? "#00010A" : "#FCFCFC";
     return () => {
       document.body.style.backgroundColor = "#FCFCFC";
@@ -54,8 +58,11 @@ export function FinTapLanding() {
         <div className="relative w-full">
           <HeroStatsSection />
           <PartnerTicker />
+          <HowItWorksSection />
           <LightFeaturesSection />
           <IntegrationsSection />
+          <PricingSection />
+          <FaqSection />
           <TestimonialsSection />
         </div>
 

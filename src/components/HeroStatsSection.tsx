@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
-import { EXTERNAL_LINKS } from "@/data/content";
+import { DUSEAT_LINKS } from "@/data/content";
 import { DownloadButton } from "./DownloadButton";
 
 type ViewportTier = "xl" | "lg" | "tablet" | "mobile";
@@ -81,6 +81,7 @@ function StorePill({ href, iconSrc, label, rating }: StorePillProps) {
   );
 }
 
+// Preserves FinTap's exact 3D tilted hero phone geometry and scroll-scrubbed animation
 const TIER_SPECS = {
   xl: {
     sectionHeight: 1520,
@@ -166,7 +167,6 @@ export function HeroStatsSection() {
 
   const { scrollY } = useScroll();
 
-  // Exact Framer spring for phone screen: stiffness 1000, damping 80, mass 0.1
   const rawPhoneX = useTransform(scrollY, spec.scrollRange, spec.x);
   const rawPhoneY = useTransform(scrollY, spec.scrollRange, spec.y);
   const rawPhoneScale = useTransform(scrollY, spec.scrollRange, spec.scale);
@@ -178,7 +178,6 @@ export function HeroStatsSection() {
   const phoneScale = useSpring(rawPhoneScale, phoneSpring);
   const phoneRotateX = useSpring(rawPhoneRotateX, phoneSpring);
 
-  // Exact Framer transform for stats block
   const rawStatsScale = useTransform(scrollY, spec.statsScrollRange, spec.statsScale);
   const rawStatsRotateX = useTransform(scrollY, spec.statsScrollRange, spec.statsRotateX);
   const rawStatsOpacity = useTransform(scrollY, spec.statsScrollRange, spec.statsOpacity);
@@ -194,7 +193,7 @@ export function HeroStatsSection() {
     <section
       style={{ height: `${spec.sectionHeight}px` }}
       className="relative w-full overflow-x-clip"
-      aria-label="FinTap Hero and Download Statistics"
+      aria-label="Duseat Hero and Download Statistics"
     >
       {/* Ambient Pastel Gradient Background */}
       <div
@@ -221,14 +220,14 @@ export function HeroStatsSection() {
 
       {/* Hero Copy Stage */}
       <div className="relative z-20 mx-auto flex max-w-[1360px] flex-col items-center px-5 pt-[118px] text-center min-[810px]:px-10 min-[810px]:pt-[176px]">
-        <h1 className="text-[42px] font-black uppercase leading-[1.15] tracking-[-0.05em] text-black min-[600px]:text-[56px] min-[810px]:text-[64px] min-[1200px]:text-[75px] min-[1440px]:text-[90px] min-[1440px]:leading-[1.18]">
-          <span className="block">PAYMENTS AND TRANSFERS.</span>
-          <span className="block">FAST AND SAFE.</span>
+        <h1 className="text-[40px] font-black uppercase leading-[1.15] tracking-[-0.05em] text-black min-[600px]:text-[54px] min-[810px]:text-[62px] min-[1200px]:text-[74px] min-[1440px]:text-[86px] min-[1440px]:leading-[1.16]">
+          <span className="block">SMART UAE REAL ESTATE.</span>
+          <span className="block">TRUSTED AGENTS.</span>
         </h1>
 
-        <p className="mt-4 max-w-[330px] text-[16px] font-medium leading-[1.4] tracking-[-0.03em] text-[#646464] min-[810px]:mt-5 min-[810px]:max-w-[540px] min-[810px]:text-[20px]">
-          Local and international transfers, 1000+ types of payments, up to 3%
-          of cashbacks and a lot more
+        <p className="mt-4 max-w-[340px] text-[16px] font-medium leading-[1.4] tracking-[-0.03em] text-[#646464] min-[810px]:mt-5 min-[810px]:max-w-[580px] min-[810px]:text-[20px]">
+          Duseat connects global property investors with verified UAE real
+          estate agents who compete to deliver tailored deals in Dubai.
         </p>
 
         <div className="mt-6 hidden min-[810px]:flex">
@@ -236,7 +235,7 @@ export function HeroStatsSection() {
         </div>
       </div>
 
-      {/* Exact Framer 3D Scroll-Scrubbed Phone Container (.framer-3gevkx) */}
+      {/* Preserved FinTap 3D Scroll-Scrubbed Phone Container with Real Duseat App UI */}
       <motion.div
         style={{
           top: `${spec.phoneBoxTop}px`,
@@ -249,7 +248,6 @@ export function HeroStatsSection() {
         }}
         className="pointer-events-none absolute inset-x-0 z-20 overflow-visible will-change-transform"
       >
-        {/* Inner Phone Image (.framer-1o6yxmp) */}
         <div
           style={{
             width: `${spec.imgWidth}px`,
@@ -258,10 +256,10 @@ export function HeroStatsSection() {
           className="absolute left-1/2 top-0 -translate-x-1/2"
         >
           <Image
-            src="/images/hero-phone-mockup.png"
-            alt="FinTap mobile banking app showing $3,567.37 balance, Visa card, Spotify transaction, and Quick Send contacts"
-            width={1420}
-            height={2803}
+            src="/images/duseat/screen-1.png"
+            alt="Duseat mobile app showing confirmed $4,000,000 Dubai property investment deal with verified agent"
+            width={1080}
+            height={1920}
             priority
             sizes="(min-width: 1440px) 1248px, (min-width: 1200px) 1160px, (min-width: 810px) 838px, 390px"
             className="h-full w-full select-none object-contain"
@@ -269,7 +267,7 @@ export function HeroStatsSection() {
         </div>
       </motion.div>
 
-      {/* Exact Framer Stats Block (.framer-1a7sjai) */}
+      {/* Preserved FinTap 3D Unfolding Stats Block with Real Duseat Store Links */}
       <motion.div
         style={{
           top: `${spec.statsTop}px`,
@@ -288,21 +286,21 @@ export function HeroStatsSection() {
         }`}
       >
         <h2 className="text-[29px] font-semibold leading-[1.3] tracking-[-0.03em] text-black min-[810px]:text-[38px] min-[1200px]:text-[44px] min-[1440px]:text-[48px] min-[1440px]:leading-[1.3]">
-          <span className="block">Downloaded by more than</span>
+          <span className="block">Trusted by more than</span>
           <span className="block font-bold text-[#0888FF]">
-            5 000 000 people
+            10 000+ investors
           </span>
         </h2>
 
         <div className="flex w-full flex-col items-center gap-3 min-[810px]:w-auto min-[810px]:flex-row min-[810px]:gap-4">
           <StorePill
-            href={EXTERNAL_LINKS.appStore}
+            href={DUSEAT_LINKS.appStore}
             iconSrc="/svg/icon-appstore-dark.svg"
             label="App Store"
             rating="4.9"
           />
           <StorePill
-            href={EXTERNAL_LINKS.googlePlay}
+            href={DUSEAT_LINKS.googlePlay}
             iconSrc="/svg/icon-googleplay-dark.svg"
             label="Google Play"
             rating="4.8"

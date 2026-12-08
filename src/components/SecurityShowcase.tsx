@@ -23,21 +23,19 @@ export function SecurityShowcase() {
     mass: 0.8,
   });
 
-  // Lock scales 0.5 -> 1, opacity 0.3 -> 1 matching Framer targets
   const lockScale = useTransform(smoothProgress, [0, 1], [0.55, 1]);
   const lockOpacity = useTransform(smoothProgress, [0, 1], [0.3, 1]);
 
-  // Foreground anti-fraud block scales 0.5 -> 1, opacity 0.5 -> 1
   const textScale = useTransform(smoothProgress, [0.15, 1], [0.65, 1]);
   const textOpacity = useTransform(smoothProgress, [0.15, 1], [0.5, 1]);
 
   return (
     <section
       ref={sectionRef}
-      aria-label="Anti-fraud Security"
+      aria-label="Investor Privacy and Zero Spam Protection"
       className="relative flex min-h-[760px] w-full flex-col items-center justify-center overflow-x-clip px-5 py-32 min-[810px]:min-h-[1080px] min-[1200px]:min-h-[1260px]"
     >
-      {/* Giant Background Padlock Illustration */}
+      {/* Giant Scroll-Scrubbed Background Padlock Illustration */}
       <motion.div
         style={{
           scale: lockScale,
@@ -57,7 +55,7 @@ export function SecurityShowcase() {
         />
       </motion.div>
 
-      {/* Foreground Glowing Shield + Headline + Subtitle */}
+      {/* Foreground Draggable Glowing Shield + Headline + Subtitle */}
       <motion.div
         style={{
           scale: textScale,
@@ -76,7 +74,7 @@ export function SecurityShowcase() {
         >
           <Image
             src="/images/security-shield-badge.png"
-            alt="Anti-fraud security shield"
+            alt="Duseat zero-spam investor privacy shield"
             width={900}
             height={901}
             draggable={false}
@@ -86,18 +84,20 @@ export function SecurityShowcase() {
 
         <h2 className="mt-7 max-w-[1160px] text-[46px] font-medium leading-[1.08] tracking-[-0.05em] min-[600px]:text-[60px] min-[810px]:text-[72px] min-[1200px]:text-[88px] min-[1440px]:text-[100px]">
           <span className="text-gradient-security-blue block">
-            Comprehensive security
+            Zero spam.
           </span>
           <span className="text-gradient-security-blue block">
-            of anti-fraud
+            Zero cold calls.
           </span>
         </h2>
 
-        <p className="mt-5 max-w-[480px] text-[16px] font-medium leading-[1.35] tracking-[-0.04em] min-[810px]:text-[18px]">
+        <p className="mt-5 max-w-[520px] text-[16px] font-medium leading-[1.35] tracking-[-0.04em] min-[810px]:text-[18px]">
           <span className="block text-[#9B9B9B]">
-            An extensive security system has been implemented
+            All communication stays securely inside the Duseat app
           </span>
-          <span className="block text-white">for privacy of your money.</span>
+          <span className="block text-white">
+            until you choose to accept an offer.
+          </span>
         </p>
       </motion.div>
     </section>

@@ -1,17 +1,24 @@
-export interface TickerLogo {
+export interface MarketPartnerItem {
   id: string;
-  src: string;
-  width: number;
-  height: number;
-  renderWidth: number;
-  renderHeight: number;
-  alt: string;
+  label: string;
+}
+
+export interface HowItWorksStep {
+  id: string;
+  stepNumber: string;
+  title: string;
+  description: string;
+  screenSrc: string;
+  screenWidth: number;
+  screenHeight: number;
+  screenAlt: string;
 }
 
 export interface LightFeatureCardData {
-  id: "analytics" | "quick-actions" | "all-finance" | "subscriptions";
+  id: "new-launch" | "road-show" | "market-insights" | "agent-collab";
   title: string;
   subtitleLines: [string, string];
+  badge?: string;
   imageSrc: string;
   imageWidth: number;
   imageHeight: number;
@@ -26,14 +33,29 @@ export interface LightFeatureCardData {
   column: 1 | 2;
 }
 
-export interface IntegrationItem {
+export interface AdvantageItem {
   id: string;
   name: string;
   description: string;
-  iconSrc: string;
-  iconWidth: number;
-  iconHeight: number;
-  isRaster?: boolean;
+  icon: "free" | "verified" | "speed" | "shield" | "building" | "globe";
+}
+
+export interface PricingPlan {
+  id: string;
+  name: string;
+  badge?: string;
+  description: string;
+  price: string;
+  period: string;
+  highlighted?: boolean;
+  features: string[];
+  ctaLabel: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
 }
 
 export interface TestimonialItem {
@@ -46,11 +68,9 @@ export interface TestimonialItem {
   avatarHeight: number;
 }
 
-export interface SocialLinkItem {
-  id: string;
-  label: string;
-  href: string;
-  iconSrc: string;
+export interface FooterLinkGroup {
+  title: string;
+  links: { label: string; href: string }[];
 }
 
 export interface MosaicGlowSpec {
@@ -60,299 +80,380 @@ export interface MosaicGlowSpec {
 
 export interface MosaicColumnSpec {
   count: number;
-  /** 0-indexed from top of column */
   glows?: Record<number, MosaicGlowSpec>;
 }
 
-export const EXTERNAL_LINKS = {
-  template:
-    "https://contra.com/payment-link/xwID9HuU-fin-tap-mobile-app-landing-page-or-framer-template",
+export const DUSEAT_LINKS = {
   appStore:
-    "https://apps.apple.com/us/app/duolingo-language-lessons/id570060128",
+    "https://apps.apple.com/ae/app/duseat-connect-invest/id6776383565",
   googlePlay:
-    "https://play.google.com/store/apps/details?id=com.duolingo&pcampaignid=web_share",
-  behanceCredit:
-    "https://www.behance.net/gallery/185028847/UIUX-Branding-for-a-digital-bank?tracking_source=search_projects&l=1",
+    "https://play.google.com/store/apps/details?id=com.duseat.app",
+  email: "mailto:contact@duseat.com",
+  emailText: "contact@duseat.com",
+  triplexPortal: "https://www.triplexportal.com/",
+  globalInvestor: "https://duseat.com/globalinvestor",
+  developerList: "https://duseat.com/developer",
+  about: "https://duseat.com/about",
+  pricing: "https://duseat.com/pricing",
+  faq: "https://duseat.com/faq",
+  kbInvestor: "https://duseat.com/knowledge-base/investor",
+  kbAgent: "https://duseat.com/knowledge-base/agent",
+  blog: "https://duseat.com/blog",
+  terms: "https://duseat.com/privacy-policy#terms",
+  privacy: "https://duseat.com/privacy-policy#privacy",
+  cookies: "https://duseat.com/privacy-policy#cookies",
 } as const;
 
-export const TICKER_LOGOS: TickerLogo[] = [
+export const UAE_MARKETS_TICKER: MarketPartnerItem[] = [
+  { id: "emaar", label: "EMAAR" },
+  { id: "dubai-marina", label: "DUBAI MARINA" },
+  { id: "palm-jumeirah", label: "PALM JUMEIRAH" },
+  { id: "dubai-hills", label: "DUBAI HILLS" },
+  { id: "business-bay", label: "BUSINESS BAY" },
+  { id: "dubai-creek", label: "DUBAI CREEK HARBOUR" },
+  { id: "jvc", label: "JUMEIRAH VILLAGE CIRCLE" },
+  { id: "al-barsha", label: "AL BARSHA" },
+];
+
+export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
   {
-    id: "logo-1",
-    src: "/svg/ticker/logo-1.svg",
-    width: 116,
-    height: 22,
-    renderWidth: 116,
-    renderHeight: 22,
-    alt: "Partner Logo 1",
+    id: "post-request",
+    stepNumber: "01",
+    title: "Post Your Request in a Minute",
+    description:
+      "Choose living or investment, set your budget, preferred Dubai communities, payment method, and ROI goals — 100% free for investors.",
+    screenSrc: "/images/duseat/screen-5.png",
+    screenWidth: 1080,
+    screenHeight: 1920,
+    screenAlt: "Duseat app screen asking whether you are buying for living or investment",
   },
   {
-    id: "logo-2",
-    src: "/svg/ticker/logo-2.svg",
-    width: 100,
-    height: 22,
-    renderWidth: 100,
-    renderHeight: 22,
-    alt: "Partner Logo 2",
+    id: "tailored-offers",
+    stepNumber: "02",
+    title: "Receive Tailored Offers from Verified Agents",
+    description:
+      "RERA-verified UAE agents browse your active request and compete with structured offers including price, project brochure, ROI, and payment plan.",
+    screenSrc: "/images/duseat/screen-4.png",
+    screenWidth: 1080,
+    screenHeight: 1920,
+    screenAlt: "Duseat app screen showing 17 competing offers from RERA verified agents",
   },
   {
-    id: "logo-3",
-    src: "/svg/ticker/logo-3.svg",
-    width: 106,
-    height: 20,
-    renderWidth: 106,
-    renderHeight: 20,
-    alt: "Partner Logo 3",
+    id: "compare-chat",
+    stepNumber: "03",
+    title: "Compare, Chat & Close in One Place",
+    description:
+      "Review every offer privately first. Agents cannot call or WhatsApp you unless you accept their offer — open or close chats anytime.",
+    screenSrc: "/images/duseat/screen-3.png",
+    screenWidth: 1080,
+    screenHeight: 1920,
+    screenAlt: "Duseat in-app chat with RERA verified agent and deal confirmation actions",
   },
   {
-    id: "logo-4",
-    src: "/svg/ticker/logo-4.svg",
-    width: 46,
-    height: 35,
-    renderWidth: 46,
-    renderHeight: 35,
-    alt: "Partner Logo 4",
-  },
-  {
-    id: "logo-5",
-    src: "/svg/ticker/logo-5.svg",
-    width: 76,
-    height: 30,
-    renderWidth: 76,
-    renderHeight: 30,
-    alt: "Partner Logo 5",
-  },
-  {
-    id: "logo-6",
-    src: "/svg/ticker/logo-6.svg",
-    width: 140,
-    height: 140,
-    renderWidth: 165,
-    renderHeight: 165,
-    alt: "Partner Logo 6",
-  },
-  {
-    id: "logo-7",
-    src: "/svg/ticker/logo-7.svg",
-    width: 109,
-    height: 24,
-    renderWidth: 109,
-    renderHeight: 24,
-    alt: "Partner Logo 7",
-  },
-  {
-    id: "logo-8",
-    src: "/svg/ticker/logo-8.svg",
-    width: 71,
-    height: 28,
-    renderWidth: 71,
-    renderHeight: 28,
-    alt: "Partner Logo 8",
+    id: "confirm-track",
+    stepNumber: "04",
+    title: "Confirm Your Deal & Rate Performance",
+    description:
+      "Lock in your agreed budget directly inside Duseat, automatically close other open threads, and rate your agent to keep quality high.",
+    screenSrc: "/images/duseat/screen-1.png",
+    screenWidth: 1080,
+    screenHeight: 1920,
+    screenAlt: "Duseat deal confirmation screen showing $4,000,000 agreed budget",
   },
 ];
 
 export const LIGHT_FEATURE_CARDS: LightFeatureCardData[] = [
   {
-    id: "analytics",
-    title: "Analytics",
-    subtitleLines: ["Keep track of all your", "incomes and outcomes."],
-    imageSrc: "/images/feature-analytics.png",
-    imageWidth: 1200,
-    imageHeight: 1200,
-    cardHeight: 789,
-    defaultImgW: 300,
-    defaultImgH: 300,
-    hoverImgW: 390,
-    hoverImgH: 390,
-    column: 1,
-  },
-  {
-    id: "all-finance",
-    title: "All your finance",
-    subtitleLines: ["Build all your financial future", "in one place"],
-    imageSrc: "/images/feature-all-finance.png",
-    imageWidth: 1652,
-    imageHeight: 1120,
-    cardHeight: 612,
-    defaultImgW: 400,
-    defaultImgH: 271,
-    hoverImgW: 422,
-    hoverImgH: 286,
-    hoverRadius: 48,
-    hoverBorder: "1px solid rgb(247, 237, 255)",
-    column: 1,
-  },
-  {
-    id: "quick-actions",
-    title: "Quick actions",
+    id: "new-launch",
+    title: "New Launch",
+    badge: "COMING SOON",
     subtitleLines: [
-      "Our AI will analyze your transactions and",
-      "sort out most frequent ones for you.",
+      "Explore upcoming off-plan UAE projects",
+      "with verified agents — not random listings.",
     ],
-    imageSrc: "/images/feature-quick-actions.png",
-    imageWidth: 1120,
-    imageHeight: 1120,
-    cardHeight: 578,
-    defaultImgW: 280,
-    defaultImgH: 280,
-    hoverImgW: 316,
-    hoverImgH: 316,
-    hoverRadius: 56,
-    hoverShadow: "0px 16px 24px 0px rgba(39, 22, 38, 0.25)",
+    imageSrc: "/images/duseat/club-new-launch.webp",
+    imageWidth: 459,
+    imageHeight: 996,
+    cardHeight: 789,
+    defaultImgW: 220,
+    defaultImgH: 477,
+    hoverImgW: 248,
+    hoverImgH: 538,
+    hoverRadius: 36,
+    hoverShadow: "0px 20px 36px 0px rgba(6, 17, 60, 0.16)",
+    column: 1,
+  },
+  {
+    id: "market-insights",
+    title: "Market Insights",
+    badge: "COMING SOON",
+    subtitleLines: [
+      "Stay updated with Dubai property trends,",
+      "prices, and high-return communities.",
+    ],
+    imageSrc: "/images/duseat/club-market-insights.webp",
+    imageWidth: 459,
+    imageHeight: 996,
+    cardHeight: 650,
+    defaultImgW: 205,
+    defaultImgH: 444,
+    hoverImgW: 230,
+    hoverImgH: 498,
+    hoverRadius: 36,
+    hoverShadow: "0px 20px 36px 0px rgba(6, 17, 60, 0.16)",
+    column: 1,
+  },
+  {
+    id: "road-show",
+    title: "Road Show",
+    badge: "COMING SOON",
+    subtitleLines: [
+      "Discover, register, and attend verified",
+      "investment events in the UAE & abroad.",
+    ],
+    imageSrc: "/images/duseat/club-road-show.webp",
+    imageWidth: 459,
+    imageHeight: 996,
+    cardHeight: 650,
+    defaultImgW: 205,
+    defaultImgH: 444,
+    hoverImgW: 230,
+    hoverImgH: 498,
+    hoverRadius: 36,
+    hoverShadow: "0px 20px 36px 0px rgba(6, 17, 60, 0.16)",
     column: 2,
   },
   {
-    id: "subscriptions",
-    title: "Subscriptions",
-    subtitleLines: ["Your subscription management", "in your hands."],
-    imageSrc: "/images/feature-subscriptions.png",
-    imageWidth: 1200,
-    imageHeight: 1336,
-    cardHeight: 823,
-    defaultImgW: 300,
-    defaultImgH: 334,
-    hoverImgW: 354,
-    hoverImgH: 394,
+    id: "agent-collab",
+    title: "Agent Club",
+    badge: "COMING SOON",
+    subtitleLines: [
+      "A private community where UAE agents",
+      "collaborate on real investor demand.",
+    ],
+    imageSrc: "/images/duseat/club-agent-collab.webp",
+    imageWidth: 459,
+    imageHeight: 996,
+    cardHeight: 789,
+    defaultImgW: 220,
+    defaultImgH: 477,
+    hoverImgW: 248,
+    hoverImgH: 538,
+    hoverRadius: 36,
+    hoverShadow: "0px 20px 36px 0px rgba(6, 17, 60, 0.16)",
     column: 2,
   },
 ];
 
-export const INTEGRATIONS: IntegrationItem[] = [
+export const DUSEAT_ADVANTAGES: AdvantageItem[] = [
   {
-    id: "zapier",
-    name: "Zapier",
+    id: "free-investors",
+    name: "100% Free for Investors",
     description:
-      "Automate finance tasks by integrating our app with Zapier's capabilities",
-    iconSrc: "/svg/integrations/zapier.svg",
-    iconWidth: 28,
-    iconHeight: 28,
+      "Post unlimited buying and investment requests, receive competing offers, and chat with verified agents without paying anything.",
+    icon: "free",
   },
   {
-    id: "framer",
-    name: "Framer",
+    id: "verified-agents",
+    name: "RERA Verified Agents",
     description:
-      "Enhance app prototypes with our fintech app's integration in Framer",
-    iconSrc: "/svg/integrations/framer.svg",
-    iconWidth: 20,
-    iconHeight: 28,
+      "Every agent profile is vetted through identity checks, RERA records, specialization badges, response time, and deal history.",
+    icon: "verified",
   },
   {
-    id: "airtable",
-    name: "Airtable",
+    id: "fast-offers",
+    name: "Offers Within 1–3 Hours",
     description:
-      "Streamline data management and syncing our app with Airtable",
-    iconSrc: "/svg/integrations/airtable.svg",
-    iconWidth: 28,
-    iconHeight: 28,
+      "Most investors start receiving tailored offers within hours across Dubai Marina, JVC, Business Bay, and Dubai Hills.",
+    icon: "speed",
   },
   {
-    id: "figma",
-    name: "Figma",
+    id: "zero-spam",
+    name: "Zero Cold Calls or Spam",
     description:
-      "Collaborate and design seamlessly with our app's integration in Figma",
-    iconSrc: "/svg/integrations/figma.svg",
-    iconWidth: 28,
-    iconHeight: 28,
+      "All communication stays inside the app. Agents cannot call or WhatsApp you unless you accept their offer first.",
+    icon: "shield",
   },
   {
-    id: "telegram",
-    name: "Telegram",
+    id: "offplan-ready",
+    name: "Off-Plan & Ready Deals",
     description:
-      "Integrate our app with Telegram for instant financial updates and alerts",
-    iconSrc: "/svg/integrations/telegram.svg",
-    iconWidth: 28,
-    iconHeight: 28,
+      "Specify budget, community, payment method, ROI preference, and bedrooms for buying and investing — zero rental clutter.",
+    icon: "building",
   },
   {
-    id: "twitter",
-    name: "Twitter",
+    id: "global-reach",
+    name: "Built for Global Investors",
     description:
-      "Connect our app with Twitter for real-time financial news and insights",
-    iconSrc: "/svg/integrations/twitter.svg",
-    iconWidth: 28,
-    iconHeight: 24,
+      "Trusted by cross-border buyers across Asia, Europe, Africa, North & South America, and Australia investing in UAE property.",
+    icon: "globe",
+  },
+];
+
+export const PRICING_PLANS: PricingPlan[] = [
+  {
+    id: "free",
+    name: "Free",
+    description: "Ideal for getting started with our platform.",
+    price: "AED 0",
+    period: "/mo",
+    features: [
+      "8 Offers per month",
+      "No badge included",
+      "Standard support",
+      "Access to basic analytics",
+    ],
+    ctaLabel: "Get Started",
   },
   {
-    id: "chatgpt",
-    name: "ChatGPT",
-    description:
-      "Enhance customer interaction using our app's integration with ChatGPT",
-    iconSrc: "/svg/integrations/chatgpt.svg",
-    iconWidth: 28,
-    iconHeight: 28,
+    id: "pro",
+    name: "Pro Agent",
+    description: "Perfect for growing your reach with more visibility.",
+    price: "AED 199",
+    period: "/mo",
+    features: [
+      "30 Offers per month",
+      "Verified Agent badge",
+      "Priority support",
+      "Access to premium analytics",
+    ],
+    ctaLabel: "Get Started",
   },
   {
-    id: "stripe",
-    name: "Stripe",
-    description:
-      "Efficient payment processing through our app's seamless Stripe integration",
-    iconSrc: "/svg/integrations/stripe.svg",
-    iconWidth: 28,
-    iconHeight: 28,
+    id: "elite",
+    name: "Elite Agent",
+    description: "For top-performing agents who want maximum exposure.",
+    price: "AED 349",
+    period: "/mo",
+    features: [
+      "60 Offers per month",
+      "Elite Agent badge",
+      "Dedicated account manager",
+      "Access to premium analytics",
+    ],
+    ctaLabel: "Get Started",
   },
   {
-    id: "lemon-squeezy",
-    name: "Lemon Squeezy",
-    description:
-      "Simplify digital sales and subscriptions with Lemon Squeezy integration",
-    iconSrc: "/images/integration-lemon-squeezy.jpg",
-    iconWidth: 400,
-    iconHeight: 400,
-    isRaster: true,
+    id: "power",
+    name: "Power Agent",
+    badge: "Best Offer",
+    description: "The ultimate plan for maximum leads and exposure.",
+    price: "AED 429",
+    period: "/mo",
+    highlighted: true,
+    features: [
+      "75 Offers per month",
+      "Power Agent badge",
+      "Top priority in all searches",
+      "Full access to all premium tools",
+    ],
+    ctaLabel: "Start Power Plan",
+  },
+];
+
+export const DUSEAT_FAQS: FaqItem[] = [
+  {
+    id: "what-is-duseat",
+    question: "What Is DuSeat And How Does It Work?",
+    answer:
+      "DuSeat is a platform that connects investors with verified real estate agents. Investors post a request, agents send tailored offers, and all communication stays inside the app. Investors choose the offer they like, open a chat, and close it anytime. It's fast, transparent, and free for investors.",
+  },
+  {
+    id: "is-duseat-free",
+    question: "Is DuSeat Free For Investors?",
+    answer:
+      "Yes. DuSeat is 100% free for investors. You can post unlimited requests, receive multiple offers, compare options, and chat with agents — all without paying anything. Agents are the ones who subscribe to reach investors.",
+  },
+  {
+    id: "how-agents-send-offers",
+    question: "How Do Agents Send Offers On DuSeat?",
+    answer:
+      "Agents browse active investor requests and submit detailed offers directly through the app, including price, project info, ROI, payment plan, and why it fits your needs. Investors review the offers first — agents can't chat until the investor accepts the offer.",
+  },
+  {
+    id: "are-agents-verified",
+    question: "Are The Agents On DuSeat Verified?",
+    answer:
+      "Yes. DuSeat verifies agent profiles using identity checks, activity records, experience, and deal history. Investors also see indicators like specialization badges, response time, and past performance to help them choose confidently.",
+  },
+  {
+    id: "property-types",
+    question: "What Types Of Properties Can I Request On DuSeat?",
+    answer:
+      "Investors can post requests for off-plan or ready properties in Dubai. You can specify: budget, area, payment method, ROI preference, bedrooms (for residential), and many other details. DuSeat does not support rental requests — only buying and investing.",
+  },
+  {
+    id: "how-fast-offers",
+    question: "How Fast Will I Receive Offers After Posting A Request?",
+    answer:
+      "Most investors begin receiving offers within 1–3 hours, depending on your request type and time of day. Popular areas like Dubai Marina, JVC, and Business Bay usually get faster responses.",
+  },
+  {
+    id: "protect-spam",
+    question: "How Does DuSeat Protect Investors From Spam Or Cold Calls?",
+    answer:
+      "All communication stays inside the app. Agents cannot call, message, or WhatsApp you unless you accept their offer first. You can close a chat anytime, mute notifications, or simply review offers without talking to anyone.",
+  },
+  {
+    id: "compare-offers",
+    question: "Can I Compare Offers Side-By-Side On DuSeat?",
+    answer:
+      "No. DuSeat does not currently offer a built-in side-by-side comparison tool. You can view full offer details individually, save or shortlist offers on your dashboard, and open chats with selected agents to request clarifications.",
   },
 ];
 
 export const TESTIMONIALS_ROW_1: TestimonialItem[] = [
   {
-    id: "ravshan",
-    name: "Ravshan Ismoilov",
-    role: "Engineer",
-    text: "FinTap is efficient, user-friendly, and secure - exactly what we need for streamlined and safe transactions. A must-have in our toolkit!",
-    avatarSrc: "/images/avatars/ravshan.png",
-    avatarWidth: 300,
-    avatarHeight: 300,
+    id: "omar",
+    name: "Omar Khalid",
+    role: "Dubai Property Investor",
+    text: "DuSeat made my property investment journey in Dubai very smooth — transparent, secure, and stress-free.",
+    avatarSrc: "/images/duseat/avatar-omar.webp",
+    avatarWidth: 1024,
+    avatarHeight: 1280,
   },
   {
-    id: "xayrulla",
-    name: "Xayrulla Hamidov",
-    role: "Sports commentator",
-    text: "FinTap combines speed and simplicity, making financial management as smooth and efficient as a pro sports move. A true fintech winner",
-    avatarSrc: "/images/avatars/xayrulla.png",
-    avatarWidth: 176,
-    avatarHeight: 176,
+    id: "mohamed",
+    name: "Mohamed Youssef",
+    role: "Real Estate Investor",
+    text: "I love how DuSeat connects me directly with trusted agents. It saved me time and gave me peace of mind.",
+    avatarSrc: "/images/duseat/avatar-mohamed.webp",
+    avatarWidth: 1024,
+    avatarHeight: 666,
   },
   {
-    id: "lehman",
-    name: "Lehman Cozy",
-    role: "Artist",
-    text: "FinTap simplifies my financial transactions as an artist, letting me focus more on creativity. Fast, easy, and reliable!",
-    avatarSrc: "/images/avatars/lehman.png",
-    avatarWidth: 176,
-    avatarHeight: 176,
+    id: "khalifa",
+    name: "Khalifa Al Mansoori",
+    role: "UAE Portfolio Investor",
+    text: "DuSeat gave me great insights into the UAE real estate market — I was able to make profitable decisions.",
+    avatarSrc: "/images/duseat/avatar-khalifa.webp",
+    avatarWidth: 1000,
+    avatarHeight: 1500,
   },
   {
-    id: "jack",
-    name: "Jack Grealish",
-    role: "Butcher",
-    text: "FinTap makes managing payments a breeze in my butcher shop. Quick, efficient, and hassle-free - exactly what I need!",
+    id: "alexander",
+    name: "Alexander Daniel",
+    role: "Global Off-Plan Investor",
+    text: "I posted my Dubai Creek Harbour criteria and received 17 structured offers from verified agents without a single cold call.",
     avatarSrc: "/images/avatars/jack.png",
     avatarWidth: 176,
     avatarHeight: 176,
   },
   {
-    id: "eddie",
-    name: "Eddie Howe",
-    role: "Microbiologist",
-    text: "FinTap streamlines my financial tasks, allowing me to devote more time to research. It's quick, simple, and dependable.",
-    avatarSrc: "/images/avatars/eddie.png",
-    avatarWidth: 176,
-    avatarHeight: 176,
+    id: "ahmed-khaled",
+    name: "Ahmed Khaled",
+    role: "RERA Verified Pro Agent",
+    text: "Every request on Duseat comes from a serious buyer with a clear budget and timeline. Closing deals has never been cleaner.",
+    avatarSrc: "/images/avatars/ravshan.png",
+    avatarWidth: 300,
+    avatarHeight: 300,
   },
   {
-    id: "elizabeth",
-    name: "Elizabeth Harmon",
-    role: "Teacher",
-    text: "FinTap has been a fantastic tool for managing my finances as a teacher. It's quick, user-friendly, and super reliable - a real time-saver!",
-    avatarSrc: "/images/avatars/elizabeth.png",
+    id: "fatima",
+    name: "Fatima Al Hosani",
+    role: "Dubai Hills Buyer",
+    text: "Reviewing brochures, ROI breakdowns, and payment plans inside one app before ever opening a chat is a game changer.",
+    avatarSrc: "/images/avatars/fatima.png",
     avatarWidth: 176,
     avatarHeight: 176,
   },
@@ -360,100 +461,98 @@ export const TESTIMONIALS_ROW_1: TestimonialItem[] = [
 
 export const TESTIMONIALS_ROW_2: TestimonialItem[] = [
   {
-    id: "philipp",
-    name: "Philipp Foden",
-    role: "Architect",
-    text: "FinTap efficiently handles my financial transactions, allowing me to focus more on designing. It's quick, user-friendly, and reliable.",
-    avatarSrc: "/images/avatars/lehman.png",
+    id: "khaled-saud",
+    name: "Khaled Al Saud",
+    role: "RERA Verified Agent",
+    text: "Duseat gives verified agents direct access to serious global buyers looking for off-plan and ready villas in Dubai.",
+    avatarSrc: "/images/avatars/xayrulla.png",
     avatarWidth: 176,
     avatarHeight: 176,
   },
   {
-    id: "taylor",
-    name: "Taylor Swift",
-    role: "Singer",
-    text: "FinTap streamlines my financial transactions effortlessly as a singer, making payments quick and simple so I can focus on my music.",
-    avatarSrc: "/images/avatars/taylor.png",
+    id: "elizabeth",
+    name: "Elizabeth Harmon",
+    role: "UK Investor in Dubai",
+    text: "Investing from Europe used to mean endless WhatsApp spam. On Duseat, I review verified offers on my own schedule.",
+    avatarSrc: "/images/avatars/elizabeth.png",
     avatarWidth: 176,
     avatarHeight: 176,
   },
   {
-    id: "ilkay",
-    name: "Ilkay Gündogan",
-    role: "Painter",
-    text: "FinTap simplifies transactions for me as a painter, allowing more time to focus on my art. It's efficient, easy to use, and very reliable.",
-    avatarSrc: "/images/avatars/ilkay.png",
-    avatarWidth: 176,
-    avatarHeight: 176,
+    id: "omar-2",
+    name: "Omar Khalid",
+    role: "Smart Investments with DuSeat",
+    text: "DuSeat made my property investment journey in Dubai very smooth — transparent, secure, and stress-free.",
+    avatarSrc: "/images/duseat/avatar-omar.webp",
+    avatarWidth: 1024,
+    avatarHeight: 1280,
   },
   {
-    id: "fatima",
-    name: "Fatima Usman",
-    role: "3D Artist",
-    text: "As a 3D artist, where precision and detail are key, FinTap stands out for its streamlined and efficient approach to finance.",
-    avatarSrc: "/images/avatars/fatima.png",
-    avatarWidth: 176,
-    avatarHeight: 176,
+    id: "mohamed-2",
+    name: "Mohamed Youssef",
+    role: "Trusted Agents, Real Value",
+    text: "I love how DuSeat connects me directly with trusted agents. It saved me time and gave me peace of mind.",
+    avatarSrc: "/images/duseat/avatar-mohamed.webp",
+    avatarWidth: 1024,
+    avatarHeight: 666,
   },
   {
-    id: "cody",
-    name: "Cody Gakpo",
-    role: "Sportsman",
-    text: "FinTap offers a hassle-free way for me as a sportsman to manage payments and transfers. It's fast, efficient, and keeps up with my active lifestyle.",
-    avatarSrc: "/images/avatars/cody.png",
+    id: "khalifa-2",
+    name: "Khalifa Al Mansoori",
+    role: "Smart Insights, Big Returns",
+    text: "DuSeat gave me great insights into the UAE real estate market — I was able to make profitable decisions.",
+    avatarSrc: "/images/duseat/avatar-khalifa.webp",
+    avatarWidth: 1000,
+    avatarHeight: 1500,
+  },
+  {
+    id: "eddie",
+    name: "Eddie Howe",
+    role: "International Buyer",
+    text: "Got tailored Business Bay and JVC offers in under two hours, compared payment plans calmly, and closed directly with a verified agent.",
+    avatarSrc: "/images/avatars/eddie.png",
     avatarWidth: 176,
     avatarHeight: 176,
   },
   {
     id: "alexandra",
     name: "Alexandra McLean",
-    role: "Chef",
-    text: "FinTap makes handling payments in my busy kitchen as a chef straightforward and quick. It's efficient and user-friendly, exactly what I need.",
+    role: "Residential Investor",
+    text: "Being able to close a chat the moment you confirm your deal makes Duseat the most respectful real estate app in the UAE.",
     avatarSrc: "/images/avatars/alexandra.png",
-    avatarWidth: 176,
-    avatarHeight: 176,
-  },
-  {
-    id: "linus",
-    name: "Linus Torvalds",
-    role: "Software Engineer",
-    text: "FinTap streamlines financial transactions effortlessly, a real asset for a busy software engineer like me.",
-    avatarSrc: "/images/avatars/linus.png",
     avatarWidth: 176,
     avatarHeight: 176,
   },
 ];
 
-export const FOOTER_SOCIALS: SocialLinkItem[] = [
+export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
   {
-    id: "instagram",
-    label: "Instagram",
-    href: "https://instagram.com/boburjon_mavlonov",
-    iconSrc: "/svg/socials/instagram.svg",
+    title: "Platform",
+    links: [
+      { label: "Global Investor", href: DUSEAT_LINKS.globalInvestor },
+      { label: "Developer List", href: DUSEAT_LINKS.developerList },
+      { label: "About", href: DUSEAT_LINKS.about },
+      { label: "Pricing", href: "#plans" },
+      { label: "FAQ", href: "#faq" },
+    ],
   },
   {
-    id: "facebook",
-    label: "Facebook",
-    href: "https://www.facebook.com/bakhtiyor.rasulov.7",
-    iconSrc: "/svg/socials/facebook.svg",
+    title: "Resources",
+    links: [
+      { label: "Investor Guide", href: DUSEAT_LINKS.kbInvestor },
+      { label: "Agent Guide", href: DUSEAT_LINKS.kbAgent },
+      { label: "Market Insights", href: DUSEAT_LINKS.blog },
+      { label: "Investment Guides", href: DUSEAT_LINKS.blog },
+    ],
   },
   {
-    id: "x",
-    label: "X",
-    href: "https://x.com/bob_mavlonov",
-    iconSrc: "/svg/socials/x.svg",
-  },
-  {
-    id: "telegram",
-    label: "Telegram",
-    href: "https://telegram.com/boburjon_mavlonov",
-    iconSrc: "/svg/socials/telegram.svg",
-  },
-  {
-    id: "linkedin",
-    label: "LinkedIn",
-    href: "https://linkedin.com/in/boburjon",
-    iconSrc: "/svg/socials/linkedin.svg",
+    title: "Legal",
+    links: [
+      { label: "Terms", href: DUSEAT_LINKS.terms },
+      { label: "Privacy Policy", href: DUSEAT_LINKS.privacy },
+      { label: "Cookie Policy", href: DUSEAT_LINKS.cookies },
+      { label: "Triplex Portal", href: DUSEAT_LINKS.triplexPortal },
+    ],
   },
 ];
 

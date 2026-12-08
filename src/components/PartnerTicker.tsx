@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
-import { TICKER_LOGOS } from "@/data/content";
+import { UAE_MARKETS_TICKER } from "@/data/content";
 
 export function PartnerTicker() {
   return (
     <section
-      aria-label="Trusted partners"
+      aria-label="Top UAE Real Estate Markets"
       className="relative w-full overflow-hidden py-10 min-[810px]:py-14"
     >
       <div className="ticker-mask mx-auto w-full max-w-[1440px] overflow-hidden">
@@ -15,26 +14,16 @@ export function PartnerTicker() {
             <ul
               key={dupIndex}
               aria-hidden={dupIndex === 1}
-              className="flex shrink-0 items-center gap-[56px] pr-[56px] min-[810px]:gap-[88px] min-[810px]:pr-[88px]"
+              className="flex shrink-0 items-center gap-[56px] pr-[56px] min-[810px]:gap-[84px] min-[810px]:pr-[84px]"
             >
-              {TICKER_LOGOS.map((logo) => (
+              {UAE_MARKETS_TICKER.map((market) => (
                 <li
-                  key={`${dupIndex}-${logo.id}`}
-                  className="flex h-[72px] shrink-0 items-center justify-center overflow-visible"
+                  key={`${dupIndex}-${market.id}`}
+                  className="flex h-[56px] shrink-0 items-center justify-center"
                 >
-                  <Image
-                    src={logo.src}
-                    alt={dupIndex === 0 ? logo.alt : ""}
-                    width={logo.width}
-                    height={logo.height}
-                    unoptimized
-                    priority
-                    style={{
-                      width: `${logo.renderWidth}px`,
-                      height: `${logo.renderHeight}px`,
-                    }}
-                    className="object-contain opacity-95"
-                  />
+                  <span className="select-none text-[18px] font-bold tracking-[0.14em] text-[#C4C4C4] uppercase min-[810px]:text-[20px]">
+                    {market.label}
+                  </span>
                 </li>
               ))}
             </ul>
