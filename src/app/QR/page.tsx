@@ -58,7 +58,7 @@ export default function QRPage() {
       {/* Center Content */}
       <main className="flex flex-col items-center text-center">
         <motion.h1
-          initial={{ opacity: 0, y: 18, scale: 0.96 }}
+          initial={{ opacity: 0.001, y: 150, scale: 1 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ ...ENTRANCE_SPRING, delay: 0 }}
           className="max-w-[520px] text-[38px] font-semibold leading-[1.18] tracking-[-0.05em] text-black min-[810px]:text-[56px]"
@@ -68,14 +68,14 @@ export default function QRPage() {
         </motion.h1>
 
         <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.92 }}
+          initial={{ opacity: 0.001, y: 150, scale: 1 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ ...ENTRANCE_SPRING, delay: 0.2 }}
           drag
           dragMomentum={false}
           dragSnapToOrigin
           dragTransition={DRAG_TRANSITION}
-          whileTap={{ cursor: "grabbing", scale: 0.98 }}
+          whileTap={{ cursor: "grabbing" }}
           className="mt-10 cursor-grab select-none overflow-hidden rounded-[12px] bg-white shadow-[0_8px_28px_rgba(0,0,0,0.06)]"
         >
           <Image
