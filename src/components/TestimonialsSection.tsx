@@ -8,6 +8,7 @@ import {
   TESTIMONIALS_ROW_2,
   type TestimonialItem,
 } from "@/data/content";
+import { SmoothReveal } from "./SmoothReveal";
 
 const DRAG_TRANSITION = {
   bounceStiffness: 400,
@@ -68,7 +69,7 @@ export function TestimonialsSection() {
       className="relative z-10 w-full overflow-x-clip pb-32 pt-20 min-[1200px]:pb-44 min-[1200px]:pt-28"
     >
       {/* Badge & Heading */}
-      <div className="mx-auto flex flex-col items-center px-5 text-center">
+      <SmoothReveal className="mx-auto flex flex-col items-center px-5 text-center">
         <motion.div
           drag
           dragMomentum={false}
@@ -91,7 +92,7 @@ export function TestimonialsSection() {
           <span className="text-gradient-dark-fade block">What people say</span>
           <span className="text-gradient-dark-fade block">about us</span>
         </h2>
-      </div>
+      </SmoothReveal>
 
       {/* Dual Scroll-Scrubbed Rows */}
       <div className="mt-10 flex flex-col gap-6 overflow-hidden py-1">

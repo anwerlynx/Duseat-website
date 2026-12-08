@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { HOW_IT_WORKS_STEPS } from "@/data/content";
+import { SmoothReveal } from "./SmoothReveal";
 
 const PANEL_SPRING = {
   type: "spring" as const,
@@ -23,7 +24,7 @@ export function HowItWorksSection() {
       className="relative z-10 mx-auto w-full max-w-[1120px] px-5 py-20 min-[810px]:px-10 min-[1200px]:py-28"
     >
       {/* Header */}
-      <div className="mb-12 flex flex-col items-center text-center min-[1200px]:mb-16">
+      <SmoothReveal className="mb-12 flex flex-col items-center text-center min-[1200px]:mb-16">
         <p className="text-[13px] font-semibold tracking-[0.08em] text-[#0888FF] uppercase">
           How It Works
         </p>
@@ -35,7 +36,7 @@ export function HowItWorksSection() {
             investing simple
           </span>
         </h2>
-      </div>
+      </SmoothReveal>
 
       {/* Chrom-inspired 2-column Interactive Switcher + Live App Preview */}
       <div className="mx-auto grid w-full max-w-[1040px] grid-cols-1 items-center gap-8 min-[960px]:grid-cols-[1fr_1.05fr] min-[960px]:gap-10">

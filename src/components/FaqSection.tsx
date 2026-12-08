@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { DUSEAT_FAQS, DUSEAT_LINKS } from "@/data/content";
+import { SmoothReveal } from "./SmoothReveal";
 
 const ACCORDION_SPRING = {
   type: "spring" as const,
@@ -23,7 +24,7 @@ export function FaqSection() {
       {/* Chrom-inspired 2-column sticky FAQ layout */}
       <div className="mx-auto grid w-full max-w-[1040px] grid-cols-1 items-start gap-10 min-[960px]:grid-cols-[0.82fr_1.18fr] min-[960px]:gap-14">
         {/* Left Sticky Column */}
-        <div className="min-[960px]:sticky min-[960px]:top-[128px]">
+        <SmoothReveal className="min-[960px]:sticky min-[960px]:top-[128px]">
           <p className="text-[13px] font-semibold tracking-[0.08em] text-[#0888FF] uppercase">
             FAQs
           </p>
@@ -43,7 +44,7 @@ export function FaqSection() {
             </a>
             .
           </p>
-        </div>
+        </SmoothReveal>
 
         {/* Right Accordion Stack */}
         <div className="flex flex-col gap-3">

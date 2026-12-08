@@ -252,3 +252,18 @@ Extracted directly from the live production site `https://fintap.framer.website/
 - Marquee Partner Logos (8): `/svg/ticker/logo-1.svg` (`116×22`) through `/svg/ticker/logo-8.svg` (`71×28`)
 - Integration Logos (8 SVG + 1 JPG): `/svg/integrations/{zapier,framer,airtable,figma,telegram,twitter,chatgpt,stripe}.svg`
 - Footer Social Icons (5): `/svg/socials/{instagram,facebook,x,telegram,linkedin}.svg` (`32×32`)
+
+---
+
+## 6. Duseat Rebuild — Approved Reference Section Mapping
+
+While anchoring the overall Light (`#FCFCFC`) ↔ Dark (`#00010A`) design system, typography, and fixed 3D scroll-scrubbed Hero phone (`HeroStatsSection.tsx`) to FinTap, the Duseat site integrates specific approved Framer reference architectures populated exclusively with real `duseat.com` brand data, app screens, plans, and legal copy:
+
+- **Chrom (`chrom.framer.website`)**:
+  - **Floating Morphing Navbar (`Header.tsx`)**: Wide transparent top state (`max-w-[1120px]`) spring-morphing on scroll into a compact frosted glass pill (`max-w-[860px]`, `rounded-[20px]`, multi-layer elevation shadow) with soft ice-blue `#DBF4FF` `Download App` CTA; smoothly adapts to dark frosted glass in the `#00010A` Dark Zone.
+  - **Smooth Blur Reveal (`SmoothReveal.tsx`)**: Chrom blur-to-sharp entrance (`blur(8px) → blur(0px)`, `opacity: 0 → 1`, `y: 20 → 0`, cubic-bezier `[0.22, 1, 0.36, 1]`) applied across Light Zone headings and cards.
+  - **Pricing Plans (`PricingSection.tsx`)**: Outer `#F5F5F5` `rounded-[32px]` card shells with `54px` header bands, glowing `#0AB7F9` blurred orb behind the highlighted `Power Agent` (`Best Offer`) plan, recessed `#F5F5F5` price + pill CTA block, and `#0AB7F9` checkmarks across all 4 real Duseat AED monthly plans (`Free AED 0`, `Pro Agent AED 199`, `Elite Agent AED 349`, `Power Agent AED 429`).
+- **Plandex (`plandex.framer.website`)**:
+  - **Duseat Club Features (`LightFeaturesSection.tsx` — "Put the power in your hands")**: Alternating 2-column editorial layout pairing sky-blue cloud-gradient visual cards (`#DDF2FF → #A9DCFF → #77C6FF`), scroll-linked parallax real Duseat Club screens (`club-new-launch.webp`, `club-road-show.webp`, `club-market-insights.webp`, `club-agent-collab.webp`), and frosted floating callout chips.
+  - **Global UAE Investors (`IntegrationsSection.tsx` — "Built for global UAE investors")**: Plandex radial 6-card orbit (`#F7F9FB` canvas, 2 top floating cards + 2 left + 2 right) surrounding a centered scroll-scrubbed rising Duseat in-app chat iPhone (`screen-3.png`).
+

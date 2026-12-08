@@ -1,23 +1,20 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { DUSEAT_ADVANTAGES, type AdvantageItem } from "@/data/content";
-
-const DRAG_TRANSITION = {
-  bounceStiffness: 400,
-  bounceDamping: 30,
-};
+import { SmoothReveal } from "./SmoothReveal";
 
 const HOVER_SPRING = {
   type: "spring" as const,
-  stiffness: 500,
-  damping: 60,
-  mass: 1,
+  stiffness: 450,
+  damping: 42,
+  mass: 0.9,
 };
 
-function AdvantageIcon({ kind }: { kind: AdvantageItem["icon"] }) {
-  const cls = "h-[24px] w-[24px] text-[#0888FF]";
+function PlandexFeatureIcon({ kind }: { kind: AdvantageItem["icon"] }) {
+  const cls = "h-[20px] w-[20px] text-[#0888FF]";
   switch (kind) {
     case "free":
       return (
@@ -94,59 +91,115 @@ function AdvantageIcon({ kind }: { kind: AdvantageItem["icon"] }) {
   }
 }
 
+function OrbitCard({
+  item,
+  delay,
+}: {
+  item: AdvantageItem;
+  delay: number;
+}) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 26, filter: "blur(6px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -4, transition: HOVER_SPRING }}
+      className="flex flex-col rounded-[22px] border border-black/[0.04] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.035)]"
+    >
+      <div className="flex h-[38px] w-[38px] items-center justify-center rounded-[12px] bg-[#0888FF]/[0.1]">
+        <PlandexFeatureIcon kind={item.icon} />
+      </div>
+      <h3 className="mt-4 text-[17px] font-semibold leading-[1.25] tracking-[-0.02em] text-black">
+        {item.name}
+      </h3>
+      <p className="mt-2 text-[14px] font-medium leading-[1.5] tracking-[-0.015em] text-[#787878]">
+        {item.description}
+      </p>
+    </motion.article>
+  );
+}
+
 export function IntegrationsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 280,
+    damping: 38,
+    mass: 0.6,
+  });
+
+  // Plandex center phone gently glides upward on scroll
+  const phoneY = useTransform(smoothProgress, [0, 0.55], [70, 0]);
+
+  const topLeft = DUSEAT_ADVANTAGES[0];
+  const topRight = DUSEAT_ADVANTAGES[2];
+  const midLeft = DUSEAT_ADVANTAGES[1];
+  const botLeft = DUSEAT_ADVANTAGES[4];
+  const midRight = DUSEAT_ADVANTAGES[3];
+  const botRight = DUSEAT_ADVANTAGES[5];
+
   return (
     <section
-      aria-label="Why Investors Choose Duseat"
-      className="relative z-10 mx-auto flex w-full max-w-[1121px] flex-col items-center px-5 py-20 min-[810px]:px-10 min-[1200px]:py-28"
+      id="investors"
+      ref={sectionRef}
+      aria-label="Built for Global UAE Investors"
+      className="relative z-10 w-full overflow-hidden bg-[#F7F9FB] pt-20 min-[810px]:pt-28"
     >
-      {/* Draggable 3D Badge */}
-      <motion.div
-        drag
-        dragMomentum={false}
-        dragSnapToOrigin
-        dragTransition={DRAG_TRANSITION}
-        whileTap={{ cursor: "grabbing", scale: 0.96 }}
-        className="cursor-grab select-none"
-      >
-        <Image
-          src="/images/badge-integrations.png"
-          alt="Duseat platform highlights"
-          width={145}
-          height={144}
-          draggable={false}
-          className="pointer-events-none h-[56px] w-[56px] rounded-[14px] object-contain"
-        />
-      </motion.div>
+      <div className="mx-auto flex w-full max-w-[1160px] flex-col items-center px-5 min-[810px]:px-10">
+        {/* Plandex Pill + Two-Tone Heading */}
+        <SmoothReveal className="flex flex-col items-center text-center">
+          <span className="inline-flex rounded-full border border-black/[0.08] bg-white px-4 py-1 text-[13px] font-medium tracking-[-0.01em] text-[#787878]">
+            Global Investors
+          </span>
+          <h2 className="mt-4 text-[34px] font-semibold leading-[1.18] tracking-[-0.04em] min-[810px]:text-[42px] min-[1200px]:text-[46px]">
+            <span className="block text-black">Built for global</span>
+            <span className="block text-[#787878]">UAE investors</span>
+          </h2>
+        </SmoothReveal>
 
-      {/* Gradient Heading */}
-      <h2 className="mt-4 text-center text-[36px] font-medium leading-[1.2] tracking-[-0.05em] min-[810px]:text-[44px] min-[1200px]:text-[48px]">
-        <span className="text-gradient-dark-fade block">Built for global</span>
-        <span className="text-gradient-dark-fade block">UAE investors</span>
-      </h2>
+        {/* Plandex Radial Architecture: 2 Top Cards + Left Stack / Center Rising Duseat Phone / Right Stack */}
+        <div className="mt-12 w-full min-[1024px]:mt-14">
+          {/* Top Pair Centered Above Phone (Desktop) */}
+          <div className="mx-auto grid max-w-[660px] grid-cols-1 gap-5 min-[700px]:grid-cols-2 min-[1024px]:gap-7">
+            <OrbitCard item={topLeft} delay={0.04} />
+            <OrbitCard item={topRight} delay={0.1} />
+          </div>
 
-      {/* 3x2 Grid */}
-      <div className="mt-10 grid w-full max-w-[1041px] grid-cols-1 gap-5 min-[700px]:grid-cols-2 min-[1024px]:grid-cols-3 min-[1024px]:gap-6">
-        {DUSEAT_ADVANTAGES.map((item) => (
-          <motion.article
-            key={item.id}
-            whileHover={{ y: -2 }}
-            transition={HOVER_SPRING}
-            className="fintap-card-shadow group flex flex-col justify-start rounded-[16px] bg-white p-5 transition-shadow duration-200 hover:shadow-[0_8px_20px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.06)]"
-          >
-            <div className="flex items-center gap-3">
-              <div className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-[10px] bg-[#0888FF]/[0.08] transition-transform duration-200 ease-out group-hover:scale-110">
-                <AdvantageIcon kind={item.icon} />
-              </div>
-              <h3 className="text-[18px] font-medium leading-[1.2] tracking-[-0.03em] text-black">
-                {item.name}
-              </h3>
+          {/* Middle & Bottom Orbiting the Centered Real Duseat Chat Phone */}
+          <div className="mt-6 grid grid-cols-1 items-end gap-6 min-[1024px]:mt-8 min-[1024px]:grid-cols-[1fr_320px_1fr] min-[1024px]:gap-8">
+            {/* Left Stack */}
+            <div className="flex flex-col gap-6 min-[1024px]:pb-14">
+              <OrbitCard item={midLeft} delay={0.14} />
+              <OrbitCard item={botLeft} delay={0.2} />
             </div>
-            <p className="mt-3 text-[15px] font-medium leading-[1.4] tracking-[-0.03em] text-[#757575] min-[1024px]:text-[16px]">
-              {item.description}
-            </p>
-          </motion.article>
-        ))}
+
+            {/* Center Rising Real Duseat Chat Phone (Plandex Centerpiece) */}
+            <motion.div
+              style={{ y: phoneY }}
+              className="relative mx-auto flex w-[270px] justify-center pt-2 will-change-transform min-[1024px]:-mb-10 min-[1024px]:w-[310px]"
+            >
+              <Image
+                src="/images/duseat/screen-3.png"
+                alt="Duseat in-app chat with RERA verified agent and deal confirmation controls"
+                width={1080}
+                height={1920}
+                sizes="(min-width: 1024px) 310px, 270px"
+                className="h-auto w-full select-none object-contain object-top drop-shadow-[0_20px_38px_rgba(6,17,60,0.12)]"
+              />
+            </motion.div>
+
+            {/* Right Stack */}
+            <div className="flex flex-col gap-6 pb-12 min-[1024px]:pb-14">
+              <OrbitCard item={midRight} delay={0.16} />
+              <OrbitCard item={botRight} delay={0.22} />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
