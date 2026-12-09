@@ -1,15 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   DUSEAT_LINKS,
-  FOOTER_LINK_GROUPS,
   MOSAIC_LEFT_COLUMNS,
   MOSAIC_RIGHT_COLUMNS,
   type MosaicColumnSpec,
 } from "@/data/content";
+import { HabitlineFooter } from "./HabitlineFooter";
 
 const DRAG_TRANSITION = {
   bounceStiffness: 400,
@@ -63,14 +62,14 @@ function MosaicPyramid({
 
 export function DiscoverFooterSection() {
   return (
-    <div className="relative w-full overflow-x-clip pb-28 pt-24 min-[810px]:pb-14 min-[1200px]:pt-36">
+    <div className="relative w-full overflow-x-clip pt-24 min-[1200px]:pt-36">
       {/* CTA Stage with Flanking Mosaic Pyramids */}
       <section
         aria-label="Download Duseat via QR Code"
-        className="relative mx-auto flex min-h-[540px] w-full max-w-[1440px] flex-col items-center justify-center px-5 min-[810px]:px-10 min-[1180px]:min-h-[580px]"
+        className="relative mx-auto flex min-h-[540px] w-full max-w-[1440px] flex-col items-center justify-center px-5 pb-24 min-[810px]:px-10 min-[810px]:pb-28 min-[1180px]:min-h-[620px]"
       >
         {/* Flanking Pyramids (Desktop) */}
-        <div className="pointer-events-none absolute inset-x-10 bottom-0 top-0 hidden items-end justify-between min-[1180px]:flex">
+        <div className="pointer-events-none absolute inset-x-10 bottom-24 top-0 hidden items-end justify-between min-[1180px]:flex">
           <MosaicPyramid columns={MOSAIC_LEFT_COLUMNS} side="left" />
           <MosaicPyramid columns={MOSAIC_RIGHT_COLUMNS} side="right" />
         </div>
@@ -141,82 +140,8 @@ export function DiscoverFooterSection() {
         </div>
       </section>
 
-      {/* Duseat Footer */}
-      <footer className="relative z-10 mx-auto mt-20 flex w-full max-w-[1440px] flex-col gap-12 border-t border-white/[0.08] px-5 pt-12 min-[810px]:mt-28 min-[810px]:px-10">
-        <div className="flex flex-col justify-between gap-10 min-[900px]:flex-row">
-          {/* Brand Logo + Contact + Legal Disclaimer */}
-          <div className="flex max-w-[380px] flex-col gap-4">
-            <Link href="/" aria-label="Duseat Home" className="inline-block w-fit">
-              <Image
-                src="/svg/logo-duseat-dark.svg"
-                alt="Duseat"
-                width={136}
-                height={36}
-                unoptimized
-                className="h-[36px] w-[136px]"
-              />
-            </Link>
-
-            <a
-              href={DUSEAT_LINKS.email}
-              className="w-fit text-[14px] font-medium text-white/70 transition-colors hover:text-[#0888FF]"
-            >
-              {DUSEAT_LINKS.emailText}
-            </a>
-
-            <p className="text-[11px] font-normal uppercase leading-[1.6] tracking-[-0.02em] text-white/35">
-              BETA VERSION — DUSEAT IS CURRENTLY IN ITS TESTING AND DEVELOPMENT
-              PHASE. © 2025{" "}
-              <a
-                href={DUSEAT_LINKS.triplexPortal}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white/55 underline underline-offset-2 transition-colors hover:text-white"
-              >
-                TRIPLEX PORTAL
-              </a>{" "}
-              — ALL RIGHTS RESERVED | LICENSE NUMBER 1411520
-            </p>
-          </div>
-
-          {/* Structured Duseat Navigation Groups */}
-          <div className="grid grid-cols-2 gap-8 min-[600px]:grid-cols-3 min-[900px]:gap-14">
-            {FOOTER_LINK_GROUPS.map((group) => (
-              <div key={group.title} className="flex flex-col gap-3">
-                <p className="text-[12px] font-semibold tracking-[0.06em] text-white/40 uppercase">
-                  {group.title}
-                </p>
-                <ul className="flex flex-col gap-2.5">
-                  {group.links.map((item) => {
-                    const isExternal = item.href.startsWith("http") || item.href.startsWith("mailto:");
-                    return (
-                      <li key={item.label}>
-                        {isExternal ? (
-                          <a
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-[14px] font-medium text-white/65 transition-colors hover:text-white"
-                          >
-                            {item.label}
-                          </a>
-                        ) : (
-                          <Link
-                            href={item.href}
-                            className="text-[14px] font-medium text-white/65 transition-colors hover:text-white"
-                          >
-                            {item.label}
-                          </Link>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </footer>
+      {/* Habitline Reference Editorial Footer (consistent across Homepage & Subpages) */}
+      <HabitlineFooter />
     </div>
   );
 }

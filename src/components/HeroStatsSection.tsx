@@ -195,25 +195,59 @@ export function HeroStatsSection() {
       className="relative w-full overflow-x-clip"
       aria-label="Duseat Hero and Download Statistics"
     >
-      {/* Ambient Pastel Gradient Background */}
+      {/* WalletTemplate Reference Atmospheric Hero Background (Airy Cloud Canopy + Micro Grain + Radial Phone Aura) */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[920px] min-[810px]:h-[1080px]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[1120px] overflow-hidden min-[810px]:h-[1260px]"
         aria-hidden="true"
       >
-        <Image
-          src="/images/hero-gradient-bg.png"
-          alt=""
-          width={4000}
-          height={3000}
-          priority
-          sizes="100vw"
-          className="h-full w-full object-cover object-top"
-        />
+        {/* Top Ethereal Cloud Canopy (airy Wallet framing hugging the top sky & melting into clean #FCFCFC before headline) */}
         <div
-          className="absolute inset-x-0 bottom-0 h-[280px]"
+          className="absolute inset-x-0 top-0 h-[320px] min-[810px]:h-[430px]"
+          style={{
+            maskImage:
+              "linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.36) 40%, rgba(0, 0, 0, 0) 78%)",
+            WebkitMaskImage:
+              "linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.36) 40%, rgba(0, 0, 0, 0) 78%)",
+          }}
+        >
+          <Image
+            src="/images/hero-wallet-clouds.webp"
+            alt=""
+            width={2400}
+            height={1500}
+            priority
+            sizes="100vw"
+            className="h-full w-full scale-[1.02] object-cover object-top opacity-[0.44] brightness-[1.18] contrast-[0.9] saturate-[0.35]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(240, 249, 255, 0.32) 0%, rgba(252, 252, 252, 0.55) 55%, rgba(252, 252, 252, 1) 100%)",
+            }}
+          />
+        </div>
+
+        {/* Ultra-subtle fine editorial grain matching WalletTemplate paper texture */}
+        <div
+          className="absolute inset-0 opacity-[0.045]"
+          style={{
+            backgroundImage: "url('/images/hero-wallet-grain.png')",
+            backgroundRepeat: "repeat",
+            backgroundSize: "256px 256px",
+            maskImage:
+              "linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0) 100%)",
+            WebkitMaskImage:
+              "linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0) 100%)",
+          }}
+        />
+
+        {/* WalletTemplate Exact 470x597 Luminous Radial Aura behind the Rising Hero iPhone */}
+        <div
+          className="absolute left-1/2 top-[350px] h-[520px] w-[360px] -translate-x-1/2 rounded-[888px] blur-[58px] min-[810px]:top-[380px] min-[810px]:h-[597px] min-[810px]:w-[480px]"
           style={{
             background:
-              "linear-gradient(180deg, rgba(252, 252, 252, 0) 0%, rgb(252, 252, 252) 100%)",
+              "radial-gradient(ellipse at center, rgba(8, 136, 255, 0.24) 0%, rgba(56, 189, 248, 0.14) 48%, rgba(8, 136, 255, 0) 76%)",
           }}
         />
       </div>

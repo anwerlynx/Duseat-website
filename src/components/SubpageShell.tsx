@@ -2,10 +2,10 @@
 
 import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { Header } from "./Header";
-import { DUSEAT_LINKS, FOOTER_LINK_GROUPS } from "@/data/content";
+import { HabitlineFooter } from "./HabitlineFooter";
+import { DUSEAT_LINKS } from "@/data/content";
 
 interface SubpageShellProps {
   children: ReactNode;
@@ -128,10 +128,10 @@ export function SubpageShell({ children }: SubpageShellProps) {
 
           {/* Right Rising Duseat iPhone (Plandex exact 284px visible bezel starting 42px from top, clipping flush at bottom) */}
           <motion.div
-            initial={{ opacity: 0, y: 36 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0.001, y: 36, filter: "blur(8px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.16 }}
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="mt-10 flex max-h-[340px] shrink-0 justify-center overflow-hidden min-[900px]:mt-[42px] min-[900px]:max-h-none min-[900px]:self-start"
           >
             <div className="w-[308px] shrink-0 min-[900px]:w-[340px]">
@@ -148,98 +148,8 @@ export function SubpageShell({ children }: SubpageShellProps) {
         </div>
       </section>
 
-      {/* Clean Plandex Editorial White Footer */}
-      <footer className="w-full border-t border-black/[0.06] bg-white text-[#111111]">
-        <div className="mx-auto w-full max-w-[1100px] px-5 pb-12 pt-14 min-[810px]:px-10">
-          <div className="flex flex-col justify-between gap-10 min-[900px]:flex-row">
-            {/* Brand Logo + Contact */}
-            <div className="flex max-w-[340px] flex-col gap-4">
-              <Link
-                href="/"
-                aria-label="Duseat Home"
-                className="inline-block w-fit"
-              >
-                <Image
-                  src="/svg/logo-duseat-light.svg"
-                  alt="Duseat"
-                  width={136}
-                  height={36}
-                  unoptimized
-                  className="h-[34px] w-[128px]"
-                />
-              </Link>
-
-              <p className="text-[14px] font-normal leading-[1.6] tracking-[-0.01em] text-[#787878]">
-                Direct real estate matching connecting global property investors
-                with RERA-verified UAE agents.
-              </p>
-
-              <a
-                href={DUSEAT_LINKS.email}
-                className="inline-flex w-fit items-center rounded-full border border-black/[0.08] bg-[#FAFAFA] px-3.5 py-1.5 text-[13px] font-medium text-[#111111] transition-colors hover:border-black/20 hover:bg-white"
-              >
-                {DUSEAT_LINKS.emailText}
-              </a>
-            </div>
-
-            {/* Structured Duseat Navigation Groups */}
-            <div className="grid grid-cols-2 gap-8 min-[600px]:grid-cols-3 min-[900px]:gap-14">
-              {FOOTER_LINK_GROUPS.map((group) => (
-                <div key={group.title} className="flex flex-col gap-3">
-                  <p className="text-[14px] font-semibold tracking-[-0.02em] text-[#111111]">
-                    {group.title}
-                  </p>
-                  <ul className="flex flex-col gap-2.5">
-                    {group.links.map((item) => {
-                      const isExternal =
-                        item.href.startsWith("http") ||
-                        item.href.startsWith("mailto:");
-                      return (
-                        <li key={item.label}>
-                          {isExternal ? (
-                            <a
-                              href={item.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-[14px] font-medium text-[#787878] transition-colors hover:text-[#111111]"
-                            >
-                              {item.label}
-                            </a>
-                          ) : (
-                            <Link
-                              href={item.href}
-                              className="text-[14px] font-medium text-[#787878] transition-colors hover:text-[#111111]"
-                            >
-                              {item.label}
-                            </Link>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Bottom Legal Row */}
-          <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-black/[0.06] pt-6 text-[12px] font-medium text-[#8A8A8A] min-[810px]:flex-row min-[810px]:items-center">
-            <p>
-              © 2025{" "}
-              <a
-                href={DUSEAT_LINKS.triplexPortal}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#111111] underline-offset-2 hover:underline"
-              >
-                Triplex Portal
-              </a>
-              . All rights reserved.
-            </p>
-            <p>Beta Version · License Number 1411520</p>
-          </div>
-        </div>
-      </footer>
+      {/* Habitline Reference Editorial Footer */}
+      <HabitlineFooter />
     </div>
   );
 }
