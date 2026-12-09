@@ -195,36 +195,48 @@ export function HeroStatsSection() {
       className="relative w-full overflow-x-clip"
       aria-label="Duseat Hero and Download Statistics"
     >
-      {/* Iconic Palm Jumeirah Dubai Aerial Hero Backdrop (Light Mode Vibrant Turquoise / Dark Mode Twilight Grade) */}
+      {/* Native 2560px Retina Dubai Hero Backdrops — Sunlit Burj Al Arab Coastline (Light) & Midnight Burj Khalifa Reflections (Dark) */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-[820px] overflow-hidden min-[810px]:h-[960px]"
         aria-hidden="true"
       >
+        {/* Light Mode Hero: 2560x1707 Sunlit Burj Al Arab & Turquoise Arabian Gulf */}
         <Image
-          src="/images/hero-palm-jumeirah.webp"
+          src="/images/hero-dubai-day.webp"
           alt=""
-          width={1024}
-          height={683}
+          width={2560}
+          height={1707}
           priority
           unoptimized
-          className="h-full w-full scale-[1.02] object-cover object-[54%_34%] transition-[filter] duration-500 dark:brightness-[0.62] dark:contrast-[1.08] dark:saturate-[0.9] min-[768px]:object-[50%_38%]"
+          className="absolute inset-0 h-full w-full object-cover object-[34%_44%] dark:hidden min-[768px]:object-[50%_46%]"
         />
 
-        {/* Editorial Top-to-Center Readability Scrim keeping white Chrom navbar & headline razor-sharp over sunlit Palm Jumeirah */}
+        {/* Dark Mode Hero: 2560x1707 Midnight Downtown Dubai & Burj Khalifa Waterfront */}
+        <Image
+          src="/images/hero-dubai-night.webp"
+          alt=""
+          width={2560}
+          height={1707}
+          priority
+          unoptimized
+          className="absolute inset-0 hidden h-full w-full object-cover object-[55%_42%] dark:block min-[768px]:object-[50%_42%]"
+        />
+
+        {/* Light Mode Top Sky Scrim: keeps white Chrom navbar, headline & subtitle razor-sharp over sky & Burj Al Arab sail while preserving vivid turquoise Gulf below */}
         <div
-          className="absolute inset-0 transition-opacity duration-500 dark:opacity-0"
+          className="absolute inset-0 dark:hidden"
           style={{
             background:
-              "linear-gradient(180deg, rgba(3, 18, 32, 0.56) 0%, rgba(3, 22, 36, 0.38) 42%, rgba(3, 22, 36, 0.14) 74%, rgba(3, 22, 36, 0.04) 100%)",
+              "linear-gradient(180deg, rgba(4, 24, 48, 0.46) 0%, rgba(4, 28, 56, 0.34) 44%, rgba(4, 30, 58, 0.14) 68%, rgba(4, 30, 58, 0) 100%)",
           }}
         />
 
-        {/* Dark Mode Twilight Scrim melting Palm Jumeirah seamlessly into #09090B */}
+        {/* Dark Mode Twilight Scrim: enhances sky readability & melts water reflections seamlessly into #09090B */}
         <div
-          className="absolute inset-0 opacity-0 transition-opacity duration-500 dark:opacity-100"
+          className="absolute inset-0 hidden dark:block"
           style={{
             background:
-              "linear-gradient(180deg, rgba(3, 10, 26, 0.62) 0%, rgba(4, 14, 24, 0.42) 45%, rgba(9, 9, 11, 0.36) 78%, rgba(9, 9, 11, 0.85) 100%)",
+              "linear-gradient(180deg, rgba(3, 10, 26, 0.44) 0%, rgba(3, 12, 28, 0.16) 44%, rgba(9, 9, 11, 0.34) 76%, rgba(9, 9, 11, 0.92) 100%)",
           }}
         />
 
@@ -233,7 +245,7 @@ export function HeroStatsSection() {
           className="absolute left-1/2 top-[340px] h-[440px] w-[360px] -translate-x-1/2 rounded-full blur-[78px] min-[810px]:top-[360px] min-[810px]:h-[520px] min-[810px]:w-[540px]"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(1, 204, 210, 0.24) 0%, rgba(1, 204, 210, 0.08) 48%, rgba(1, 204, 210, 0) 74%)",
+              "radial-gradient(ellipse at center, rgba(1, 204, 210, 0.22) 0%, rgba(1, 204, 210, 0.07) 48%, rgba(1, 204, 210, 0) 74%)",
           }}
         />
 
@@ -268,14 +280,14 @@ export function HeroStatsSection() {
         <div className="absolute inset-x-0 bottom-0 h-[96px] bg-gradient-to-b from-transparent via-[#FCFCFC]/55 to-[#FCFCFC] transition-colors duration-500 dark:via-[#09090B]/70 dark:to-[#09090B]" />
       </div>
 
-      {/* Hero Copy Stage (All Elements & Proportions 100% Preserved, Crisp White over Dark Twilight Backdrop) */}
+      {/* Hero Copy Stage (All Elements & Proportions 100% Preserved, Crisp White over Dubai Backdrop) */}
       <div className="relative z-20 mx-auto flex max-w-[1360px] flex-col items-center px-5 pt-[118px] text-center min-[810px]:px-10 min-[810px]:pt-[176px]">
-        <h1 className="text-[40px] font-black uppercase leading-[1.15] tracking-[-0.05em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.28)] min-[600px]:text-[54px] min-[810px]:text-[62px] min-[1200px]:text-[74px] min-[1440px]:text-[86px] min-[1440px]:leading-[1.16]">
+        <h1 className="text-[40px] font-black uppercase leading-[1.15] tracking-[-0.05em] text-white drop-shadow-[0_4px_24px_rgba(3,10,36,0.34)] min-[600px]:text-[54px] min-[810px]:text-[62px] min-[1200px]:text-[74px] min-[1440px]:text-[86px] min-[1440px]:leading-[1.16]">
           <span className="block">SMART UAE REAL ESTATE.</span>
           <span className="block">TRUSTED AGENTS.</span>
         </h1>
 
-        <p className="mt-4 max-w-[340px] text-[16px] font-medium leading-[1.4] tracking-[-0.03em] text-white/80 min-[810px]:mt-5 min-[810px]:max-w-[580px] min-[810px]:text-[20px]">
+        <p className="mt-4 max-w-[340px] text-[16px] font-medium leading-[1.4] tracking-[-0.03em] text-white/90 drop-shadow-[0_2px_12px_rgba(3,10,36,0.35)] min-[810px]:mt-5 min-[810px]:max-w-[580px] min-[810px]:text-[20px]">
           Duseat connects global property investors with verified UAE real
           estate agents who compete to deliver tailored deals in Dubai.
         </p>
