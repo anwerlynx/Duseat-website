@@ -705,8 +705,8 @@ export function LatestRequestsSection() {
                 </div>
               </div>
 
-              {/* Exact Duseat App 3-Button Action Bar */}
-              <div className="mt-4 flex items-center gap-2">
+              {/* Clean 2-Button Action Bar */}
+              <div className="mt-4 flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => setSelectedRequest(req)}
@@ -720,18 +720,6 @@ export function LatestRequestsSection() {
                 >
                   Apply
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => setSelectedRequest(req)}
-                  aria-label={`More details for ${req.investorName}'s request`}
-                  className="flex h-[43px] w-[43px] shrink-0 cursor-pointer items-center justify-center rounded-[13px] bg-[#00C2CB] text-white transition-colors hover:bg-[#00B0B8] active:scale-[0.96]"
-                >
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <circle cx="6.5" cy="12" r="1.7" />
-                    <circle cx="12" cy="12" r="1.7" />
-                    <circle cx="17.5" cy="12" r="1.7" />
-                  </svg>
-                </button>
               </div>
             </motion.article>
           ))}
