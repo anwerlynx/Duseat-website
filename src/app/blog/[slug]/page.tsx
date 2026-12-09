@@ -87,13 +87,14 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
           {/* Lunera Exact Author + Date Strip */}
           <div className="mt-6 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-[40px] w-[40px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F2F4F7]">
+              <div className="flex h-[40px] w-[40px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F2F4F7] dark:bg-[#1A1A20]">
                 <Image
-                  src="/images/duseat/logo.png"
+                  src="/svg/logo-duseat-mark.svg"
                   alt="Duseat Research"
-                  width={40}
-                  height={40}
-                  className="h-[26px] w-[26px] object-contain"
+                  width={24}
+                  height={24}
+                  unoptimized
+                  className="h-[22px] w-[22px] object-contain"
                 />
               </div>
               <div>
