@@ -3,61 +3,76 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
-import {
-  LIGHT_FEATURE_CARDS,
-  type LightFeatureCardData,
-} from "@/data/content";
 import { SmoothReveal } from "./SmoothReveal";
 
-const ROW_METADATA: Record<
-  LightFeatureCardData["id"],
+interface ControlFeatureRow {
+  id: string;
+  heading: string;
+  body: string;
+  imageSrc: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  /** Exact framing inside the 400x400px rounded-[40px] Plandex sky square */
+  frameWidthClass: string;
+  offsetClass: string;
+}
+
+const PLANDEX_CONTROL_ROWS: ControlFeatureRow[] = [
   {
-    eyebrow: string;
-    heading: string;
-    body: string;
-    chipTitle: string;
-    chipDetail: string;
-  }
-> = {
-  "new-launch": {
-    eyebrow: "COMING SOON • OFF-PLAN",
-    heading: "Explore upcoming UAE off-plan launches with clarity",
-    body: "Discover curated Emaar, DAMAC, Nakheel, and Dubai waterfront launches directly inside Duseat Club. Connect with RERA-verified agents who understand your investment goals — never random listings.",
-    chipTitle: "Emaar Beachfront",
-    chipDetail: "Handover Q2 2026 • From 1.6M AED",
+    id: "new-launch",
+    heading: "Explore upcoming UAE off-plan launches",
+    body: "Discover curated Emaar, DAMAC, Nakheel, and Dubai waterfront launches directly inside Duseat Club. Connect with RERA-verified agents who understand your goals — never random listings.",
+    imageSrc: "/images/duseat/club-new-launch.webp",
+    imageAlt: "Duseat Club New Launch screen showcasing Emaar Properties waterfront release",
+    imageWidth: 459,
+    imageHeight: 996,
+    frameWidthClass: "w-[228px] min-[810px]:w-[244px]",
+    offsetClass: "pt-[22px]",
   },
-  "road-show": {
-    eyebrow: "COMING SOON • EVENTS",
-    heading: "Discover and register for verified investment roadshows",
-    body: "Developers and top UAE brokerages announce upcoming roadshows directly to a targeted global investor community so you can discover, RSVP, and attend verified investment events across the UAE and abroad.",
-    chipTitle: "Verified Roadshows",
-    chipDetail: "Dubai • London • Riyadh • Karachi",
+  {
+    id: "road-show",
+    heading: "Discover and attend verified roadshows",
+    body: "Developers and top UAE brokerages announce upcoming roadshows directly to a targeted global investor community so you can discover, RSVP, and attend verified investment events worldwide.",
+    imageSrc: "/images/duseat/club-road-show.webp",
+    imageAlt: "Duseat Club Road Shows screen featuring verified developer investment events",
+    imageWidth: 459,
+    imageHeight: 996,
+    frameWidthClass: "w-[236px] min-[810px]:w-[252px]",
+    offsetClass: "pt-[22px]",
   },
-  "market-insights": {
-    eyebrow: "COMING SOON • INTELLIGENCE",
-    heading: "Stay ahead of Dubai property trends and high-ROI zones",
-    body: "Explore interactive community maps across Dubai Hills, Business Bay, Dubai Marina, and JVC with real pricing trends, handover milestones, and yield benchmarks before you submit your offer request.",
-    chipTitle: "Dubai Hills Map",
-    chipDetail: "15+ Verified Projects Nearby",
+  {
+    id: "market-insights",
+    heading: "Stay ahead of Dubai property trends",
+    body: "Explore interactive community maps across Dubai Hills, Business Bay, Dubai Marina, and JVC with real pricing trends, handover milestones, and yield benchmarks before you submit your request.",
+    imageSrc: "/images/duseat/club-market-insights.webp",
+    imageAlt: "Duseat Club interactive Dubai Hills map showing nearby verified projects",
+    imageWidth: 459,
+    imageHeight: 996,
+    frameWidthClass: "w-[220px] min-[810px]:w-[230px]",
+    offsetClass: "pt-[22px]",
   },
-  "agent-collab": {
-    eyebrow: "COMING SOON • AGENT NETWORK",
-    heading: "Private agent-to-agent collaboration on real buyer demand",
-    body: "A verified private community where RERA-licensed UAE real estate agents share unmet investor requests, match exclusive inventory, and close high-value deals together seamlessly.",
-    chipTitle: "RERA Verified Network",
-    chipDetail: "Direct Agent-to-Agent Matching",
+  {
+    id: "agent-collab",
+    heading: "Private agent-to-agent deal matching",
+    body: "A verified private community inside Duseat Club where RERA-licensed UAE real estate agents share unmet investor requests, match exclusive inventory, and close high-value deals together.",
+    imageSrc: "/images/duseat/club-agent-collab.webp",
+    imageAlt: "Duseat Club Agent-to-Agent private feed with RERA verified agents",
+    imageWidth: 459,
+    imageHeight: 996,
+    frameWidthClass: "w-[224px] min-[810px]:w-[236px]",
+    offsetClass: "pt-[22px]",
   },
-};
+];
 
 function PlandexControlRow({
-  card,
+  row,
   index,
 }: {
-  card: LightFeatureCardData;
+  row: ControlFeatureRow;
   index: number;
 }) {
   const rowRef = useRef<HTMLDivElement>(null);
-  const meta = ROW_METADATA[card.id];
   const imageOnLeft = index % 2 === 0;
 
   const { scrollYProgress } = useScroll({
@@ -66,95 +81,79 @@ function PlandexControlRow({
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 300,
-    damping: 40,
+    stiffness: 280,
+    damping: 38,
     mass: 0.6,
   });
 
-  const phoneParallaxY = useTransform(smoothProgress, [0, 1], [28, -22]);
-  const chipParallaxY = useTransform(smoothProgress, [0, 1], [16, -28]);
+  const screenY = useTransform(smoothProgress, [0, 1], [14, -14]);
 
   return (
     <div
       ref={rowRef}
-      className="grid grid-cols-1 items-center gap-10 min-[900px]:grid-cols-2 min-[900px]:gap-16"
+      className="flex w-full flex-col items-center justify-center gap-10 min-[900px]:flex-row min-[900px]:gap-[80px]"
     >
-      {/* Plandex Sky-Blue Gradient Visual Canvas Card */}
+      {/* Plandex Exact 400x400px Rounded-[40px] Luminous Sky Visual Square */}
       <motion.div
-        initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
-        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className={`relative flex h-[440px] w-full items-center justify-center overflow-hidden rounded-[32px] p-6 min-[810px]:h-[480px] ${
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className={`relative flex h-[350px] w-full max-w-[400px] shrink-0 items-start justify-center overflow-hidden rounded-[36px] min-[810px]:h-[400px] min-[810px]:w-[400px] min-[810px]:rounded-[40px] ${
           imageOnLeft ? "min-[900px]:order-1" : "min-[900px]:order-2"
         }`}
         style={{
           background:
-            "linear-gradient(155deg, #DDF2FF 0%, #A9DCFF 48%, #77C6FF 100%)",
+            "linear-gradient(155deg, #D9F0FF 0%, #A9DCFF 48%, #77C6FF 100%)",
         }}
       >
-        {/* Soft Cloud Glow Sheen (Plandex Aesthetic) */}
+        {/* Soft Plandex Atmospheric Cloud Blooms */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-12 -top-12 h-[260px] w-[260px] rounded-full bg-white/55 blur-[50px]"
+          className="pointer-events-none absolute -left-16 -top-16 h-[240px] w-[260px] rounded-full bg-white/70 blur-[48px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-16 -right-12 h-[260px] w-[260px] rounded-full bg-[#0888FF]/25 blur-[60px]"
+          className="pointer-events-none absolute -right-12 top-1/3 h-[210px] w-[210px] rounded-full bg-white/40 blur-[54px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-16 -left-8 h-[200px] w-[240px] rounded-full bg-[#4EB6FF]/35 blur-[56px]"
         />
 
-        {/* Real Duseat App Screen with Scroll Parallax */}
+        {/* Real Duseat Club Screen — Large, Crisp, Zero Clutter */}
         <motion.div
-          style={{ y: phoneParallaxY }}
-          whileHover={{ scale: 1.03 }}
-          transition={{ type: "spring", stiffness: 360, damping: 32 }}
-          className="relative z-10 flex h-full w-full items-center justify-center will-change-transform"
+          style={{ y: screenY }}
+          className={`relative z-10 shrink-0 will-change-transform ${row.frameWidthClass} ${row.offsetClass}`}
         >
           <Image
-            src={card.imageSrc}
-            alt={`Duseat ${card.title} mobile app screen`}
-            width={card.imageWidth}
-            height={card.imageHeight}
-            sizes="(min-width: 900px) 230px, 60vw"
-            className="h-auto max-h-[400px] w-auto select-none rounded-[26px] object-contain shadow-[0_24px_48px_rgba(6,17,60,0.18)]"
+            src={row.imageSrc}
+            alt={row.imageAlt}
+            width={row.imageWidth}
+            height={row.imageHeight}
+            sizes="(min-width: 810px) 258px, 244px"
+            className="h-auto w-full select-none object-contain drop-shadow-[0_18px_36px_rgba(12,86,166,0.16)]"
           />
-        </motion.div>
-
-        {/* Floating Frosted UI Callout Pill (Plandex Detail) */}
-        <motion.div
-          style={{ y: chipParallaxY }}
-          className={`pointer-events-none absolute bottom-6 z-20 hidden rounded-[16px] border border-white/70 bg-white/90 px-4 py-2.5 shadow-[0_12px_32px_rgba(6,17,60,0.12)] backdrop-blur-md min-[600px]:block ${
-            imageOnLeft ? "right-6" : "left-6"
-          }`}
-        >
-          <p className="text-[13px] font-semibold leading-tight text-black">
-            {meta.chipTitle}
-          </p>
-          <p className="mt-0.5 text-[12px] font-medium text-[#646464]">
-            {meta.chipDetail}
-          </p>
         </motion.div>
       </motion.div>
 
-      {/* Editorial Copy Column */}
-      <SmoothReveal
-        delay={0.08}
-        className={`flex flex-col items-start text-left ${
+      {/* Plandex Exact 360px Editorial Copy Column (Zero Tags, Zero Eyebrows, 16px Gap) */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.65, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+        className={`flex w-full max-w-[360px] shrink-0 flex-col gap-[16px] text-left ${
           imageOnLeft ? "min-[900px]:order-2" : "min-[900px]:order-1"
         }`}
       >
-        <span className="inline-flex rounded-full border border-black/[0.08] bg-black/[0.03] px-3 py-1 text-[11px] font-semibold tracking-[0.06em] text-[#595959] uppercase">
-          {meta.eyebrow}
-        </span>
-
-        <h3 className="mt-4 max-w-[440px] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-black min-[810px]:text-[32px]">
-          {meta.heading}
+        <h3 className="text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-black min-[810px]:text-[26px]">
+          {row.heading}
         </h3>
-
-        <p className="mt-4 max-w-[460px] text-[15px] font-medium leading-[1.58] tracking-[-0.015em] text-[#787878] min-[810px]:text-[16px]">
-          {meta.body}
+        <p className="text-[16px] font-medium leading-[1.4] tracking-[-0.03em] text-[#787878]">
+          {row.body}
         </p>
-      </SmoothReveal>
+      </motion.div>
     </div>
   );
 }
@@ -164,23 +163,23 @@ export function LightFeaturesSection() {
     <section
       id="features"
       aria-label="Duseat Club Features"
-      className="relative z-10 mx-auto w-full max-w-[1120px] px-5 py-20 min-[810px]:px-10 min-[1200px]:py-32"
+      className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-col items-center px-5 py-[84px] min-[810px]:px-10 min-[810px]:py-[100px]"
     >
-      {/* Plandex "Put the power in your hands" Header */}
-      <SmoothReveal className="mx-auto mb-16 flex max-w-[540px] flex-col items-center text-center min-[1200px]:mb-24">
-        <span className="inline-flex rounded-full border border-black/[0.08] bg-white px-4 py-1 text-[13px] font-medium tracking-[-0.01em] text-[#787878]">
+      {/* Plandex Exact Header (Pill + Two-Tone H2) */}
+      <SmoothReveal className="flex flex-col items-center text-center">
+        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#787878]">
           Duseat Club
         </span>
-        <h2 className="mt-4 text-[34px] font-semibold leading-[1.18] tracking-[-0.04em] min-[810px]:text-[42px] min-[1200px]:text-[46px]">
+        <h2 className="mt-5 text-[32px] font-semibold leading-[1.2] tracking-[-0.03em] min-[810px]:text-[36px]">
           <span className="block text-black">Put the power</span>
           <span className="block text-[#787878]">in your hands</span>
         </h2>
       </SmoothReveal>
 
-      {/* Alternating 2-Column Editorial Rows */}
-      <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-20 min-[1200px]:gap-28">
-        {LIGHT_FEATURE_CARDS.map((card, index) => (
-          <PlandexControlRow key={card.id} card={card} index={index} />
+      {/* Plandex Exact Alternating Rows (840px row width, 120px vertical gap) */}
+      <div className="mt-14 flex w-full flex-col gap-16 min-[900px]:mt-16 min-[900px]:gap-[120px]">
+        {PLANDEX_CONTROL_ROWS.map((row, index) => (
+          <PlandexControlRow key={row.id} row={row} index={index} />
         ))}
       </div>
     </section>
