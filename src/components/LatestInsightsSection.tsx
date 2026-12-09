@@ -24,7 +24,7 @@ export function LatestInsightsSection() {
     >
       {/* Lunera Exact Centered Header (Floating Pill + Crisp 48px H2, Zero Subtitle Clutter) */}
       <SmoothReveal className="flex flex-col items-center text-center">
-        <span className="inline-flex items-center justify-center rounded-[40px] bg-white px-[12px] py-[6px] text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#595959] shadow-[0_4px_12px_rgba(0,0,0,0.08)] dark:border dark:border-white/10 dark:bg-[#111624] dark:text-white/75 dark:shadow-none">
+        <span className="inline-flex items-center justify-center rounded-[40px] bg-white px-[12px] py-[6px] text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#595959] shadow-[0_4px_12px_rgba(0,0,0,0.08)] dark:border dark:border-white/10 dark:bg-[#16161A] dark:text-white/75 dark:shadow-none">
           Blog
         </span>
 
@@ -51,10 +51,10 @@ export function LatestInsightsSection() {
           >
             <Link
               href={`/blog/${article.slug}`}
-              className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-black/[0.04] bg-[#FAFAFA] p-[8px] transition-all duration-300 hover:shadow-[0_14px_36px_rgba(0,0,0,0.06)] dark:border-white/[0.07] dark:bg-[#0E1320] dark:hover:border-white/[0.14]"
+              className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-black/[0.04] bg-[#FAFAFA] p-[8px] transition-all duration-300 hover:shadow-[0_14px_36px_rgba(0,0,0,0.06)] dark:border-white/[0.07] dark:bg-[#121215] dark:hover:border-white/[0.14]"
             >
               {/* Clean 230px Rounded-[20px] Cover Image — Zero Overlaid Tags */}
-              <div className="relative h-[230px] w-full overflow-hidden rounded-[20px] bg-[#EFEFEF] dark:bg-[#161C2C]">
+              <div className="relative h-[230px] w-full overflow-hidden rounded-[20px] bg-[#EFEFEF] dark:bg-[#1A1A1F]">
                 <Image
                   src={article.coverSrc}
                   alt={article.coverAlt}
@@ -83,7 +83,7 @@ export function LatestInsightsSection() {
       <div className="mt-12">
         <Link
           href="/blog"
-          className="inline-flex h-[42px] items-center justify-center rounded-[40px] bg-black px-[22px] text-[14px] font-medium tracking-[-0.01em] text-white shadow-[0_4px_8px_rgba(0,0,0,0.15)] transition-all duration-150 hover:bg-[#1E1E1E] active:scale-[0.98] dark:bg-white dark:text-[#0B0F1A] dark:hover:bg-white/90"
+          className="inline-flex h-[42px] items-center justify-center rounded-[40px] bg-black px-[22px] text-[14px] font-medium tracking-[-0.01em] text-white shadow-[0_4px_8px_rgba(0,0,0,0.15)] transition-all duration-150 hover:bg-[#1E1E1E] active:scale-[0.98] dark:bg-white dark:text-[#09090B] dark:hover:bg-white/90"
         >
           Read More
         </Link>

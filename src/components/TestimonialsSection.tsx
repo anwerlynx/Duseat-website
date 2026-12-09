@@ -17,7 +17,7 @@ const DRAG_TRANSITION = {
 
 function TestimonialCard({ item }: { item: TestimonialItem }) {
   return (
-    <article className="fintap-card-shadow flex w-[340px] shrink-0 flex-col rounded-[16px] bg-white p-5 transition-colors duration-300 dark:bg-[#0F1422] min-[810px]:w-[400px]">
+    <article className="fintap-card-shadow flex w-[340px] shrink-0 flex-col rounded-[16px] bg-white p-5 transition-colors duration-300 dark:bg-[#121215] min-[810px]:w-[400px]">
       <div className="flex items-center gap-3">
         <Image
           src={item.avatarSrc}

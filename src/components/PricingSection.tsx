@@ -70,8 +70,8 @@ export function PricingSection() {
               whileHover={{ y: -4, transition: CARD_SPRING }}
               className={`relative flex flex-col overflow-hidden rounded-[32px] p-0 transition-colors duration-300 ${
                 plan.highlighted
-                  ? "bg-white shadow-[0_14px_40px_rgba(0,194,203,0.16)] ring-1 ring-[#00C2CB]/30 dark:bg-[#0D1422] dark:shadow-[0_18px_44px_rgba(0,194,203,0.18)] dark:ring-[#00C2CB]/45"
-                  : "bg-[#F5F5F5] ring-1 ring-black/[0.04] dark:bg-[#0D121F] dark:ring-white/[0.08]"
+                  ? "bg-white shadow-[0_14px_40px_rgba(0,194,203,0.16)] ring-1 ring-[#00C2CB]/30 dark:bg-[#121215] dark:shadow-[0_18px_44px_rgba(0,194,203,0.14)] dark:ring-[#00C2CB]/45"
+                  : "bg-[#F5F5F5] ring-1 ring-black/[0.04] dark:bg-[#111114] dark:ring-white/[0.08]"
               }`}
             >
               {/* Chrom Highlighted Top Glow Orb (#00C2CB) */}
@@ -104,8 +104,8 @@ export function PricingSection() {
               <div
                 className={`relative z-10 flex flex-1 flex-col justify-between rounded-[32px] p-3 transition-colors duration-300 ${
                   plan.highlighted
-                    ? "bg-white/90 dark:bg-[#121A2B]/92"
-                    : "bg-white dark:bg-[#131928]"
+                    ? "bg-white/90 dark:bg-[#17171B]/95"
+                    : "bg-white dark:bg-[#16161A]"
                 }`}
               >
                 <div>
@@ -118,8 +118,8 @@ export function PricingSection() {
                   <div
                     className={`rounded-[24px] p-4 transition-colors duration-300 ${
                       plan.highlighted
-                        ? "border border-black/[0.05] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] dark:border-white/[0.08] dark:bg-[#0B101C]"
-                        : "bg-[#F5F5F5] dark:bg-[#0B101C]"
+                        ? "border border-black/[0.05] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] dark:border-white/[0.08] dark:bg-[#0D0D10]"
+                        : "bg-[#F5F5F5] dark:bg-[#0D0D10]"
                     }`}
                   >
                     <div className="flex items-center gap-2 px-1">
@@ -140,7 +140,7 @@ export function PricingSection() {
                       className={`mt-5 inline-flex h-[48px] w-full items-center justify-center rounded-full text-[15px] font-medium tracking-[-0.02em] transition-all duration-150 active:scale-[0.98] ${
                         plan.highlighted
                           ? "bg-[#F5F5F5] text-[#141414] hover:bg-[#00C2CB] hover:text-white dark:bg-[#00C2CB] dark:text-white dark:hover:bg-[#00B1B9]"
-                          : "bg-[#1C1C1E] text-white hover:bg-[#000000] dark:bg-white dark:text-[#0B0F1A] dark:hover:bg-white/90"
+                          : "bg-[#1C1C1E] text-white hover:bg-[#000000] dark:bg-white dark:text-[#09090B] dark:hover:bg-white/90"
                       }`}
                     >
                       {plan.ctaLabel}

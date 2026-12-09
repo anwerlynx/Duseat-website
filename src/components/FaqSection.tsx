@@ -34,7 +34,7 @@ export function FaqSection({ canvasIsDark }: FaqSectionProps = {}) {
         <span
           className={`inline-flex items-center justify-center rounded-full border px-3.5 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] transition-colors duration-300 ${
             darkSurface
-              ? "border-white/10 bg-[#111624] text-white/70"
+              ? "border-white/10 bg-[#16161A] text-white/70"
               : "border-black/[0.06] bg-white text-[#787878]"
           }`}
         >
@@ -77,8 +77,8 @@ export function FaqSection({ canvasIsDark }: FaqSectionProps = {}) {
               className={`overflow-hidden rounded-[22px] border transition-all duration-300 ${
                 darkSurface
                   ? isOpen
-                    ? "border-[#00C2CB]/45 bg-[#131B2D] shadow-[0_12px_32px_rgba(0,194,203,0.12)]"
-                    : "border-white/[0.08] bg-[#0F1422] hover:border-white/[0.16]"
+                    ? "border-[#00C2CB]/45 bg-[#18181D] shadow-[0_12px_32px_rgba(0,194,203,0.1)]"
+                    : "border-white/[0.08] bg-[#121215] hover:border-white/[0.16]"
                   : isOpen
                     ? "border-[#00C2CB]/35 bg-white shadow-[0_10px_30px_rgba(0,194,203,0.08)]"
                     : "border-black/[0.03] bg-[#FAFAFA] hover:border-black/[0.08]"

@@ -119,7 +119,7 @@ export function GlobalInvestorClient() {
           <SmoothReveal delay={0.08} y={20}>
             <div className="relative mx-auto w-full max-w-[560px]">
               {/* Primary Editorial Photo */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-black/[0.06] bg-[#0B0F1A] shadow-[0_22px_60px_rgba(8,15,35,0.12)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-black/[0.06] bg-[#09090B] shadow-[0_22px_60px_rgba(8,15,35,0.12)]">
                 <Image
                   src={GLOBAL_INVESTOR_HUB.heroImages.primary}
                   alt="Global investors exploring Dubai real estate investment corridors"
@@ -382,7 +382,7 @@ export function GlobalInvestorClient() {
                 </div>
 
                 {/* Right Editorial Visual Column */}
-                <div className="relative min-h-[260px] bg-[#0B0F1A] min-[960px]:min-h-full">
+                <div className="relative min-h-[260px] bg-[#09090B] min-[960px]:min-h-full">
                   <Image
                     src={activeRegion.coverImage}
                     alt={`${activeRegion.name} investors Dubai real estate overview`}
@@ -696,7 +696,7 @@ export function GlobalInvestorClient() {
                 <article className="group flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-black/[0.05] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0888FF]/25 hover:shadow-[0_18px_42px_rgba(8,136,255,0.08)]">
                   <div>
                     {/* Editorial Image Header */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0E1320]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#121215]">
                       <Image
                         src={spotlight.imageSrc}
                         alt={`Invest in Dubai real estate from ${spotlight.country}`}

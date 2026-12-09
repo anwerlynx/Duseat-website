@@ -3,7 +3,7 @@ import { Header } from "@/components/Header";
 
 export default function NotFound() {
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center justify-center bg-[#00010A] px-5 text-center">
+    <div className="relative flex min-h-screen w-full flex-col items-center justify-center bg-[#09090B] px-5 text-center">
       <Header isDark showMobileFloatingCta={false} />
 
       <main className="flex flex-col items-center">

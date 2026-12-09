@@ -81,7 +81,7 @@ export function HabitlineFooter() {
     <footer
       className={`relative z-10 w-full transition-colors duration-500 ${
         isDarkTheme
-          ? "bg-[#070A12] text-white"
+          ? "bg-[#070709] text-white"
           : "bg-white text-[#131515]"
       }`}
     >
@@ -145,7 +145,7 @@ export function HabitlineFooter() {
                 placeholder="Enter email address"
                 className={`h-[46px] w-full min-w-0 flex-1 rounded-full px-5 text-[14px] transition-all focus:outline-none focus:ring-2 min-[810px]:h-[50px] min-[810px]:px-6 min-[810px]:text-[15px] ${
                   isDarkTheme
-                    ? "border border-white/10 bg-[#121826] text-white placeholder:text-white/40 focus:border-[#00C2CB]/45 focus:bg-[#161E30] focus:ring-[#00C2CB]/25"
+                    ? "border border-white/10 bg-[#141418] text-white placeholder:text-white/40 focus:border-[#00C2CB]/45 focus:bg-[#1B1B20] focus:ring-[#00C2CB]/25"
                     : "bg-[#EFEFF1] text-[#131515] placeholder:text-[#8E9191] focus:bg-[#E8E9EC] focus:ring-[#131515]/15"
                 }`}
               />
@@ -291,7 +291,7 @@ export function HabitlineFooter() {
                 aria-label={social.label}
                 className={`flex h-[38px] w-[38px] items-center justify-center rounded-full transition-all duration-200 ${
                   isDarkTheme
-                    ? "bg-white/[0.08] text-white/75 hover:bg-white hover:text-[#070A12]"
+                    ? "bg-white/[0.08] text-white/75 hover:bg-white hover:text-[#070709]"
                     : "bg-[#F2F2F4] text-[#494D4D] hover:bg-[#131515] hover:text-white"
                 }`}
               >
@@ -303,7 +303,7 @@ export function HabitlineFooter() {
               aria-label="Scan Duseat QR Code"
               className={`flex h-[38px] w-[38px] items-center justify-center rounded-full transition-all duration-200 ${
                 isDarkTheme
-                  ? "bg-white/[0.08] text-white/75 hover:bg-white hover:text-[#070A12]"
+                  ? "bg-white/[0.08] text-white/75 hover:bg-white hover:text-[#070709]"
                   : "bg-[#F2F2F4] text-[#494D4D] hover:bg-[#131515] hover:text-white"
               }`}
             >

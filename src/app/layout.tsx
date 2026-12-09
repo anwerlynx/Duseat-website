@@ -5,6 +5,7 @@ import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { ProgressiveViewportBlur } from "@/components/ProgressiveViewportBlur";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { FloatingThemeToggle } from "@/components/ThemeToggleButton";
 import "./globals.css";
 
 const inter = Inter({
@@ -60,6 +61,7 @@ export default function RootLayout({
           <SmoothScrollProvider>
             {children}
             <ProgressiveViewportBlur />
+            <FloatingThemeToggle />
             <ScrollToTopButton />
           </SmoothScrollProvider>
         </ThemeProvider>

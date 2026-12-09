@@ -44,16 +44,16 @@ export function FinTapLanding() {
 
   /**
    * Signature inverted contrast polarity:
-   * - Light Mode: Upper Zone = Light (#FCFCFC)  -->  Lower Zone = Dark (#00010A)
-   * - Dark Mode:  Upper Zone = Dark  (#060911)  -->  Lower Zone = Light (#F5F7FA)
+   * - Light Mode: Upper Zone = Light (#FCFCFC)  -->  Lower Zone = Dark (#09090B)
+   * - Dark Mode:  Upper Zone = Dark  (#09090B)  -->  Lower Zone = Light (#FAFAFA)
    */
   const canvasIsDark = isDarkTheme ? !inLowerZone : inLowerZone;
   const activeCanvasBg = isDarkTheme
     ? inLowerZone
-      ? "#F5F7FA"
-      : "#060911"
+      ? "#FAFAFA"
+      : "#09090B"
     : inLowerZone
-      ? "#00010A"
+      ? "#09090B"
       : "#FCFCFC";
 
   useEffect(() => {
@@ -61,7 +61,7 @@ export function FinTapLanding() {
       "background-color 450ms cubic-bezier(0.22, 1, 0.36, 1)";
     document.body.style.backgroundColor = activeCanvasBg;
     return () => {
-      document.body.style.backgroundColor = isDarkTheme ? "#060911" : "#FCFCFC";
+      document.body.style.backgroundColor = isDarkTheme ? "#09090B" : "#FCFCFC";
     };
   }, [activeCanvasBg, isDarkTheme]);
 

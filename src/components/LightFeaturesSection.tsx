@@ -167,7 +167,7 @@ export function LightFeaturesSection() {
     >
       {/* Plandex Exact Header (Pill + Two-Tone H2) */}
       <SmoothReveal className="flex flex-col items-center text-center">
-        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#787878] dark:border-white/10 dark:bg-[#111624] dark:text-white/70">
+        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#787878] dark:border-white/10 dark:bg-[#16161A] dark:text-white/70">
           Duseat Club
         </span>
         <h2 className="mt-5 text-[32px] font-semibold leading-[1.2] tracking-[-0.03em] min-[810px]:text-[36px]">

@@ -46,7 +46,7 @@ export function SubpageShell({ children }: SubpageShellProps) {
   const { isDarkTheme } = useTheme();
 
   return (
-    <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-[#FCFCFC] text-[#111111] transition-colors duration-500 dark:bg-[#060911] dark:text-white">
+    <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-[#FCFCFC] text-[#111111] transition-colors duration-500 dark:bg-[#09090B] dark:text-white">
       <Header isDark={isDarkTheme} />
 
       <main className="subpage-main flex-1 pt-24 min-[810px]:pt-28">{children}</main>

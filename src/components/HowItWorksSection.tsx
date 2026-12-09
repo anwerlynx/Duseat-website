@@ -88,7 +88,7 @@ export function HowItWorksSection() {
     >
       {/* Reference Header (Pill + Two-Tone Heading) */}
       <SmoothReveal className="flex flex-col items-center text-center">
-        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#787878] dark:border-white/10 dark:bg-[#111624] dark:text-white/70">
+        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#787878] dark:border-white/10 dark:bg-[#16161A] dark:text-white/70">
           How It Works
         </span>
 
@@ -151,8 +151,8 @@ export function HowItWorksSection() {
                 aria-hidden="true"
                 className={`pointer-events-none absolute inset-x-0 h-[40px] ${
                   isPhoneTop
-                    ? "top-0 bg-gradient-to-b from-[#FAFAFA] via-[#FAFAFA]/55 to-transparent dark:from-[#0E1320] dark:via-[#0E1320]/65"
-                    : "bottom-0 bg-gradient-to-t from-[#FAFAFA] via-[#FAFAFA]/55 to-transparent dark:from-[#0E1320] dark:via-[#0E1320]/65"
+                    ? "top-0 bg-gradient-to-b from-[#FAFAFA] via-[#FAFAFA]/55 to-transparent dark:from-[#121215] dark:via-[#121215]/65"
+                    : "bottom-0 bg-gradient-to-t from-[#FAFAFA] via-[#FAFAFA]/55 to-transparent dark:from-[#121215] dark:via-[#121215]/65"
                 }`}
               />
             </div>
@@ -169,7 +169,7 @@ export function HowItWorksSection() {
                 delay: (index % 2) * 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="group relative flex h-[448px] w-full flex-col items-center overflow-hidden rounded-[30px] border border-black/[0.04] bg-[#FAFAFA] transition-colors duration-300 dark:border-white/[0.07] dark:bg-[#0E1320] min-[810px]:h-[462px]"
+              className="group relative flex h-[448px] w-full flex-col items-center overflow-hidden rounded-[30px] border border-black/[0.04] bg-[#FAFAFA] transition-colors duration-300 dark:border-white/[0.07] dark:bg-[#121215] min-[810px]:h-[462px]"
             >
               {isPhoneTop ? (
                 <>

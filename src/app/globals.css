@@ -13,8 +13,8 @@
   --color-brand-blue-card: #00c2cb;
   --color-brand-blue-tint: #eefcfc;
   --color-bg-light: #fcfcfc;
-  --color-bg-dark: #00010a;
-  --color-bg-obsidian: #060911;
+  --color-bg-dark: #09090b;
+  --color-bg-obsidian: #09090b;
   --color-surface-white: #ffffff;
   --color-mosaic-tile: #121212;
   --color-star: #ffc700;
@@ -41,7 +41,7 @@ body {
 html.dark,
 html.dark body {
   background-color: var(--color-bg-obsidian);
-  color: #f8fafc;
+  color: #f4f4f5;
 }
 
 /* Smooth Framer-style View Transition circular theme reveal */
@@ -86,7 +86,7 @@ html.lenis body {
 
 html.dark .fintap-card-shadow {
   box-shadow:
-    0px 10px 28px -8px rgba(0, 0, 0, 0.45),
+    0px 10px 28px -8px rgba(0, 0, 0, 0.52),
     0px 0px 0px 1px rgba(255, 255, 255, 0.08);
 }
 
@@ -94,20 +94,20 @@ html.dark .fintap-card-shadow {
 .fintap-dark-card {
   background: radial-gradient(
     173.81% 173.81% at 50% -4.76191%,
-    rgba(255, 255, 255, 0.09) 0%,
-    rgba(255, 255, 255, 0.05) 100%
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.035) 100%
   );
-  border: 1px solid #000000;
-  box-shadow: 0px 3px 7px 0px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0px 3px 12px 0px rgba(0, 0, 0, 0.28);
 }
 
 /* Inverted Light bento surface (shown in lower showcase when global theme is Dark) */
 .fintap-light-bento-card {
-  background: linear-gradient(180deg, #ffffff 0%, #f9fbfc 100%);
-  border: 1px solid rgba(15, 23, 42, 0.07);
+  background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
   box-shadow:
-    0px 1px 2px rgba(15, 23, 42, 0.04),
-    0px 16px 40px -16px rgba(15, 23, 42, 0.09);
+    0px 1px 2px rgba(0, 0, 0, 0.03),
+    0px 14px 36px -16px rgba(0, 0, 0, 0.07);
 }
 
 /* Gradient text fills matching reference */
@@ -124,7 +124,7 @@ html.dark .text-gradient-dark-fade {
 
 /* Always-dark gradient text (used in inverted light lower zone) */
 .text-gradient-dark-always {
-  background-image: linear-gradient(176.099deg, rgb(12, 16, 26) 30%, rgba(12, 16, 26, 0.48) 100%);
+  background-image: linear-gradient(176.099deg, rgb(12, 12, 14) 30%, rgba(12, 12, 14, 0.46) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -160,30 +160,30 @@ html.dark .text-gradient-dark-fade {
 
 /* Subpage dark-mode compatibility for light editorial subpages */
 html.dark .subpage-main [class*="bg-white"] {
-  background-color: #0e1320;
+  background-color: #121215;
 }
 html.dark .subpage-main [class*="bg-[#FAFAFA]"],
 html.dark .subpage-main [class*="bg-[#F6F7F9]"],
 html.dark .subpage-main [class*="bg-[#F5F5F5]"],
 html.dark .subpage-main [class*="bg-[#F7F8FA]"],
 html.dark .subpage-main [class*="bg-[#F2F2F4]"] {
-  background-color: #131928;
+  background-color: #18181c;
 }
 html.dark .subpage-main [class*="border-black/"] {
-  border-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 html.dark .subpage-main [class*="text-black"],
 html.dark .subpage-main [class*="text-[#111"],
 html.dark .subpage-main [class*="text-[#141"],
 html.dark .subpage-main [class*="text-[#1A1"],
 html.dark .subpage-main [class*="text-[#131515]"] {
-  color: #f8fafc;
+  color: #f4f4f5;
 }
 html.dark .subpage-main [class*="text-[#5"],
 html.dark .subpage-main [class*="text-[#6"],
 html.dark .subpage-main [class*="text-[#7"],
 html.dark .subpage-main [class*="text-[#4"] {
-  color: rgba(248, 250, 252, 0.68);
+  color: rgba(244, 244, 245, 0.66);
 }
 
 /* Horizontal ticker mask & infinite marquee */

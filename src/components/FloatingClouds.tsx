@@ -211,7 +211,7 @@ export function FloatingCloudAccent({
         className="absolute inset-x-0 bottom-0 h-[48%] transition-all duration-500"
         style={{
           background: darkFooter
-            ? "linear-gradient(180deg, rgba(7, 10, 18, 0) 0%, rgba(7, 10, 18, 0.72) 55%, rgb(7, 10, 18) 100%)"
+            ? "linear-gradient(180deg, rgba(7, 7, 9, 0) 0%, rgba(7, 7, 9, 0.72) 55%, rgb(7, 7, 9) 100%)"
             : "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 55%, rgb(255, 255, 255) 100%)",
         }}
       />

@@ -200,23 +200,23 @@ export function HeroStatsSection() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[820px] overflow-hidden min-[810px]:h-[960px]"
         aria-hidden="true"
       >
-        {/* Full-Bleed Motion-Blurred Dubai Luxury Skyline & Investor Twilight Photograph */}
+        {/* Iconic Dubai Marina Blue-Hour Golden Twilight Skyline */}
         <Image
-          src="/images/hero-duseat-habitline.webp"
+          src="/images/hero-duseat-skyline.webp"
           alt=""
           width={1344}
           height={756}
           priority
           sizes="100vw"
-          className="h-full w-full scale-[1.03] object-cover object-center"
+          className="h-full w-full scale-[1.03] object-cover object-[50%_75%]"
         />
 
-        {/* Subtle Top/Center Readability Vignette + #00C2CB Teal Atmospheric Depth */}
+        {/* Subtle Top/Center Readability Vignette letting the Dubai Marina twilight skyline shine */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(3, 14, 22, 0.42) 0%, rgba(3, 18, 28, 0.24) 48%, rgba(3, 18, 28, 0.14) 100%)",
+              "linear-gradient(180deg, rgba(6, 12, 20, 0.30) 0%, rgba(6, 14, 22, 0.14) 48%, rgba(6, 14, 22, 0.08) 100%)",
           }}
         />
 
@@ -225,12 +225,12 @@ export function HeroStatsSection() {
           className="absolute left-1/2 top-[340px] h-[440px] w-[360px] -translate-x-1/2 rounded-full blur-[72px] min-[810px]:top-[360px] min-[810px]:h-[520px] min-[810px]:w-[520px]"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(0, 194, 203, 0.32) 0%, rgba(0, 194, 203, 0.12) 48%, rgba(0, 194, 203, 0) 74%)",
+              "radial-gradient(ellipse at center, rgba(0, 194, 203, 0.28) 0%, rgba(0, 194, 203, 0.10) 48%, rgba(0, 194, 203, 0) 74%)",
           }}
         />
 
-        {/* Exact Habitline Curved Horizon Bowl Transition (#FCFCFC in Light, #060911 in Dark) */}
-        <div className="absolute -bottom-[24px] -left-[8%] right-[-8%] h-[210px] text-[#FCFCFC] blur-[22px] transition-colors duration-500 dark:text-[#060911] min-[810px]:-bottom-[32px] min-[810px]:h-[330px] min-[810px]:blur-[26px]">
+        {/* Exact Habitline Curved Horizon Bowl Transition (#FCFCFC in Light, #09090B in Dark) */}
+        <div className="absolute -bottom-[24px] -left-[8%] right-[-8%] h-[210px] text-[#FCFCFC] blur-[22px] transition-colors duration-500 dark:text-[#09090B] min-[810px]:-bottom-[32px] min-[810px]:h-[330px] min-[810px]:blur-[26px]">
           <svg
             viewBox="0 0 1920 530"
             preserveAspectRatio="none"
@@ -256,8 +256,8 @@ export function HeroStatsSection() {
           />
         </div>
 
-        {/* Crisp bottom melt seam matching active upper canvas (#FCFCFC light / #060911 dark) */}
-        <div className="absolute inset-x-0 bottom-0 h-[72px] bg-gradient-to-b from-transparent to-[#FCFCFC] transition-colors duration-500 dark:to-[#060911]" />
+        {/* Crisp bottom melt seam matching active upper canvas (#FCFCFC light / #09090B dark) */}
+        <div className="absolute inset-x-0 bottom-0 h-[72px] bg-gradient-to-b from-transparent to-[#FCFCFC] transition-colors duration-500 dark:to-[#09090B]" />
       </div>
 
       {/* Hero Copy Stage (All Elements & Proportions 100% Preserved, Crisp White over Dark Twilight Backdrop) */}
