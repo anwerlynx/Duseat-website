@@ -59,40 +59,49 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
 
   const isHeroOverlay = heroDarkTop && !scrolled && !mobileOpen && !isDark;
   const useLightInk = isDark || isHeroOverlay;
+  const showGlass = scrolled || mobileOpen || isHeroOverlay;
 
-  const lightCapsuleBg =
-    scrolled || mobileOpen
-      ? "rgba(255, 255, 255, 0.9)"
-      : "rgba(255, 255, 255, 0)";
-  const darkCapsuleBg =
-    scrolled || mobileOpen
-      ? "rgba(12, 14, 24, 0.86)"
-      : "rgba(12, 14, 24, 0)";
+  const capsuleBg = isDark
+    ? scrolled || mobileOpen
+      ? "rgba(12, 16, 26, 0.72)"
+      : "rgba(12, 16, 26, 0.36)"
+    : isHeroOverlay
+      ? "rgba(8, 22, 32, 0.34)"
+      : scrolled || mobileOpen
+        ? "rgba(255, 255, 255, 0.78)"
+        : "rgba(255, 255, 255, 0.62)";
 
-  const capsuleShadow =
-    scrolled || mobileOpen
-      ? isDark
-        ? "0px 8px 32px rgba(0, 0, 0, 0.45), inset 0px 0px 0px 1px rgba(255, 255, 255, 0.08)"
-        : "0px 0.6px 1.56px -1.5px rgba(0, 0, 0, 0.17), 0px 2.29px 5.95px -3px rgba(0, 0, 0, 0.14), 0px 10px 26px -4.5px rgba(0, 0, 0, 0.05), inset 0px 0px 0px 1px rgba(0, 0, 0, 0.05)"
-      : "0px 0px 0px rgba(0, 0, 0, 0)";
+  const capsuleShadow = isDark
+    ? "0px 10px 32px -8px rgba(0, 0, 0, 0.5), inset 0px 1px 0px rgba(255, 255, 255, 0.14), inset 0px 0px 0px 1px rgba(255, 255, 255, 0.08)"
+    : isHeroOverlay
+      ? "0px 10px 32px -10px rgba(0, 0, 0, 0.32), inset 0px 1px 0px rgba(255, 255, 255, 0.24), inset 0px 0px 0px 1px rgba(255, 255, 255, 0.14)"
+      : scrolled || mobileOpen
+        ? "0px 1px 2px rgba(0, 0, 0, 0.04), 0px 10px 28px -10px rgba(0, 0, 0, 0.09), inset 0px 1px 0px rgba(255, 255, 255, 0.92), inset 0px 0px 0px 1px rgba(0, 0, 0, 0.055)"
+        : "0px 1px 2px rgba(0, 0, 0, 0.02), inset 0px 1px 0px rgba(255, 255, 255, 0.8), inset 0px 0px 0px 1px rgba(0, 0, 0, 0.04)";
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex flex-col items-center px-4 pt-4 min-[810px]:px-6 min-[810px]:pt-6">
       <motion.nav
         aria-label="Primary Navigation"
         animate={{
-          maxWidth: scrolled ? 920 : 1140,
-          backgroundColor: isDark ? darkCapsuleBg : lightCapsuleBg,
+          maxWidth: scrolled ? 1040 : 1140,
+          backgroundColor: capsuleBg,
           boxShadow: capsuleShadow,
-          paddingLeft: scrolled || mobileOpen ? 16 : 8,
-          paddingRight: scrolled || mobileOpen ? 10 : 8,
-          paddingTop: scrolled || mobileOpen ? 8 : 6,
-          paddingBottom: scrolled || mobileOpen ? 8 : 6,
+          paddingLeft: 16,
+          paddingRight: 12,
+          paddingTop: 10,
+          paddingBottom: 10,
         }}
         transition={NAV_SPRING}
-        className={`pointer-events-auto flex w-full items-center justify-between rounded-[20px] ${
-          scrolled || mobileOpen ? "backdrop-blur-[20px]" : ""
-        }`}
+        style={
+          showGlass || !heroDarkTop
+            ? {
+                backdropFilter: "blur(14px) saturate(180%)",
+                WebkitBackdropFilter: "blur(14px) saturate(180%)",
+              }
+            : undefined
+        }
+        className="pointer-events-auto flex w-full items-center justify-between rounded-[20px]"
       >
         {/* Left: Duseat Logo */}
         <Link
@@ -124,8 +133,8 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
           />
         </Link>
 
-        {/* Center: Clean Chrom Navigation Links */}
-        <div className="hidden items-center gap-0.5 min-[900px]:flex min-[1080px]:gap-1.5">
+        {/* Center: Clean Chrom Navigation Links with Double-Layer Vertical Roll Hover */}
+        <div className="hidden items-center gap-1 min-[900px]:flex min-[1080px]:gap-2">
           {NAV_LINKS.map((link) => {
             const isActive =
               !link.href.includes("#") &&
@@ -134,35 +143,55 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-[10px] px-2.5 py-1.5 text-[14px] font-medium tracking-[-0.02em] transition-colors duration-150 ${
+                className={`group rounded-[10px] px-2.5 py-1.5 text-[14px] font-medium tracking-[-0.02em] transition-colors duration-200 ${
                   isActive
                     ? useLightInk
                       ? "bg-white/[0.14] text-white"
-                      : "bg-black/[0.06] text-black"
+                      : "bg-black/[0.05] text-black"
                     : useLightInk
-                      ? "text-white/85 hover:bg-white/[0.1] hover:text-white"
-                      : "text-[#3D3D3D] hover:bg-black/[0.04] hover:text-black"
+                      ? "text-white/85 hover:text-white"
+                      : "text-[#3D3D3D] hover:text-black"
                 }`}
               >
-                {link.label}
+                <span className="relative block h-[20px] overflow-hidden leading-[20px]">
+                  <span className="block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
+                    {link.label}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-full block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
+                  >
+                    {link.label}
+                  </span>
+                </span>
               </Link>
             );
           })}
         </div>
 
-        {/* Right: Chrom Soft Ice-Cyan Pill CTA + Mobile Menu Toggle */}
+        {/* Right: Chrom Frosted Cyan Pill CTA + Mobile Menu Toggle */}
         <div className="flex items-center gap-2">
           <Link
             href="/QR"
-            className={`inline-flex h-[38px] shrink-0 items-center justify-center rounded-[12px] px-4 text-[14px] font-semibold tracking-[-0.02em] transition-all duration-150 active:scale-[0.98] ${
+            className={`group inline-flex h-[40px] shrink-0 items-center justify-center rounded-[12px] px-4 text-[14px] font-semibold tracking-[-0.02em] transition-all duration-200 active:scale-[0.98] ${
               isDark
-                ? "bg-[#00C2CB]/20 text-[#45E4EC] hover:bg-[#00C2CB]/30"
+                ? "bg-[#00C2CB]/22 text-[#45E4EC] ring-1 ring-[#00C2CB]/25 hover:bg-[#00C2CB]/32"
                 : isHeroOverlay
-                  ? "bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-md hover:bg-white/25"
-                  : "bg-[#DCF8F9] text-[#009CA3] hover:bg-[#C6F2F4]"
+                  ? "bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25"
+                  : "bg-[#DCF8F9]/90 text-[#009CA3] ring-1 ring-[#00C2CB]/15 hover:bg-[#C6F2F4]"
             }`}
           >
-            Download App
+            <span className="relative block h-[20px] overflow-hidden leading-[20px]">
+              <span className="block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
+                Download App
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-full block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
+              >
+                Download App
+              </span>
+            </span>
           </Link>
 
           <button
@@ -170,11 +199,11 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className={`inline-flex h-[38px] w-[38px] items-center justify-center rounded-[12px] transition-colors min-[900px]:hidden ${
+            className={`inline-flex h-[40px] w-[40px] items-center justify-center rounded-[12px] transition-colors min-[900px]:hidden ${
               isDark
-                ? "bg-white/[0.08] text-white hover:bg-white/[0.14]"
+                ? "bg-white/[0.1] text-white hover:bg-white/[0.16]"
                 : isHeroOverlay
-                  ? "bg-white/15 text-white ring-1 ring-white/20 backdrop-blur-md hover:bg-white/25"
+                  ? "bg-white/15 text-white ring-1 ring-white/20 hover:bg-white/25"
                   : "bg-black/[0.05] text-[#1C1C1E] hover:bg-black/[0.09]"
             }`}
           >

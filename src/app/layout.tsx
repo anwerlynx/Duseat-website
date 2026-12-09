@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
+import { ProgressiveViewportBlur } from "@/components/ProgressiveViewportBlur";
 import "./globals.css";
 
 const inter = Inter({
@@ -47,6 +48,7 @@ export default function RootLayout({
       <body className="font-sans antialiased selection:bg-[#00C2CB]/20 selection:text-[#00A7AF]">
         <SmoothScrollProvider>
           {children}
+          <ProgressiveViewportBlur />
           <ScrollToTopButton />
         </SmoothScrollProvider>
       </body>
