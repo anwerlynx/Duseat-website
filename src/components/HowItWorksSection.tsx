@@ -12,9 +12,16 @@ interface StepCardSpec {
   screenWidth: number;
   screenHeight: number;
   screenAlt: string;
+  /**
+   * "bottom": Text on top, top half of iPhone emerging from bottom edge (faded at bottom).
+   * "top": Bottom half of iPhone hanging from top edge (faded at top), text on bottom.
+   * Alternating bottom/top pairs consecutive cards into one continuous iPhone on mobile
+   * while exposing the most informative half of each Duseat screen.
+   */
+  phoneAt: "bottom" | "top";
 }
 
-const PLANDEX_HOW_IT_WORKS_CARDS: StepCardSpec[] = [
+const HOW_IT_WORKS_CARDS: StepCardSpec[] = [
   {
     id: "post-request",
     title: "Post Your Request",
@@ -25,6 +32,7 @@ const PLANDEX_HOW_IT_WORKS_CARDS: StepCardSpec[] = [
     screenHeight: 1920,
     screenAlt:
       "Duseat app screen asking whether you are buying for living or investment",
+    phoneAt: "bottom",
   },
   {
     id: "tailored-offers",
@@ -35,7 +43,8 @@ const PLANDEX_HOW_IT_WORKS_CARDS: StepCardSpec[] = [
     screenWidth: 1080,
     screenHeight: 1920,
     screenAlt:
-      "Duseat app screen showing 17 competing offers from RERA verified agents",
+      "Duseat app screen showing 17 competing offers from RERA verified agents with Accept Offer controls",
+    phoneAt: "top",
   },
   {
     id: "compare-chat",
@@ -47,6 +56,7 @@ const PLANDEX_HOW_IT_WORKS_CARDS: StepCardSpec[] = [
     screenHeight: 1920,
     screenAlt:
       "Duseat in-app chat with RERA verified agent and deal confirmation controls",
+    phoneAt: "bottom",
   },
   {
     id: "confirm-track",
@@ -57,7 +67,8 @@ const PLANDEX_HOW_IT_WORKS_CARDS: StepCardSpec[] = [
     screenWidth: 1080,
     screenHeight: 1920,
     screenAlt:
-      "Duseat deal confirmation screen showing $4,000,000 agreed budget",
+      "Duseat deal confirmation summary with investor and agent match, rating stars, and request details",
+    phoneAt: "top",
   },
 ];
 
@@ -75,7 +86,7 @@ export function HowItWorksSection() {
       aria-label="How Duseat Makes Investing Simple"
       className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col items-center px-5 py-[84px] min-[810px]:px-10 min-[810px]:py-[100px]"
     >
-      {/* Plandex Reference Header (Exact Pill + Two-Tone Heading) */}
+      {/* Reference Header (Pill + Two-Tone Heading) */}
       <SmoothReveal className="flex flex-col items-center text-center">
         <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#787878]">
           How It Works
@@ -87,23 +98,19 @@ export function HowItWorksSection() {
         </h2>
       </SmoothReveal>
 
-      {/* Plandex Exact 2x2 Grid (960px container, 18px gap, 471x418px #FAFAFA cards, radius 30px) */}
+      {/* 2x2 Bento Grid (960px container, 18px gap, alternating top/bottom split-phone cards) */}
       <div className="mt-10 grid w-full max-w-[960px] grid-cols-1 gap-[18px] min-[810px]:grid-cols-2">
-        {PLANDEX_HOW_IT_WORKS_CARDS.map((card, index) => (
-          <motion.article
-            key={card.id}
-            initial={{ opacity: 0, y: 36 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              duration: 0.65,
-              delay: (index % 2) * 0.08,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="group relative flex h-[418px] w-full flex-col items-center overflow-hidden rounded-[30px] border border-black/[0.04] bg-[#FAFAFA]"
-          >
-            {/* Plandex Exact Text Block: 360px centered container, 40px padding so text left edge (96px) aligns with visible iPhone left edge (99px) */}
-            <div className="flex w-full max-w-[360px] shrink-0 flex-col gap-[8px] px-[32px] pb-[24px] pt-[36px] text-left min-[810px]:px-[40px] min-[810px]:pb-[26px] min-[810px]:pt-[40px]">
+        {HOW_IT_WORKS_CARDS.map((card, index) => {
+          const isPhoneTop = card.phoneAt === "top";
+
+          const textBlock = (
+            <div
+              className={`flex w-full max-w-[360px] shrink-0 flex-col gap-[8px] px-[32px] text-left min-[810px]:px-[40px] ${
+                isPhoneTop
+                  ? "pb-[34px] pt-[18px] min-[810px]:pb-[38px] min-[810px]:pt-[20px]"
+                  : "pb-[20px] pt-[34px] min-[810px]:pb-[22px] min-[810px]:pt-[38px]"
+              }`}
+            >
               <h3 className="text-[18px] font-medium leading-[1.25] tracking-[-0.03em] text-black">
                 {card.title}
               </h3>
@@ -111,14 +118,19 @@ export function HowItWorksSection() {
                 {card.description}
               </p>
             </div>
+          );
 
-            {/* Plandex Exact Phone Crop: 326px canvas (= exact 273px visible iPhone bezel), emerging flush from bottom edge */}
-            <motion.div
-              whileHover={{ y: -8 }}
-              transition={PHONE_HOVER_SPRING}
-              className="relative flex w-full flex-1 justify-center overflow-hidden"
+          const phoneStage = (
+            <div
+              className={`relative flex w-full flex-1 justify-center overflow-hidden ${
+                isPhoneTop ? "items-end" : "items-start"
+              }`}
             >
-              <div className="w-[304px] shrink-0 min-[810px]:w-[326px]">
+              <motion.div
+                whileHover={{ y: isPhoneTop ? 6 : -6 }}
+                transition={PHONE_HOVER_SPRING}
+                className="w-[304px] shrink-0 min-[810px]:w-[326px]"
+              >
                 <Image
                   src={card.screenSrc}
                   alt={card.screenAlt}
@@ -126,12 +138,53 @@ export function HowItWorksSection() {
                   height={card.screenHeight}
                   sizes="(min-width: 810px) 326px, 304px"
                   priority={index < 2}
-                  className="h-auto w-full select-none object-contain object-top transition-transform duration-500 ease-out group-hover:-translate-y-1.5"
+                  className={`h-auto w-full select-none object-contain transition-transform duration-500 ease-out ${
+                    isPhoneTop
+                      ? "object-bottom group-hover:translate-y-1.5"
+                      : "object-top group-hover:-translate-y-1.5"
+                  }`}
                 />
-              </div>
-            </motion.div>
-          </motion.article>
-        ))}
+              </motion.div>
+
+              {/* AppDrop soft #FAFAFA fade anchored flush to the cropped edge */}
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-x-0 h-[40px] ${
+                  isPhoneTop
+                    ? "top-0 bg-gradient-to-b from-[#FAFAFA] via-[#FAFAFA]/55 to-transparent"
+                    : "bottom-0 bg-gradient-to-t from-[#FAFAFA] via-[#FAFAFA]/55 to-transparent"
+                }`}
+              />
+            </div>
+          );
+
+          return (
+            <motion.article
+              key={card.id}
+              initial={{ opacity: 0, y: 36 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.65,
+                delay: (index % 2) * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="group relative flex h-[448px] w-full flex-col items-center overflow-hidden rounded-[30px] border border-black/[0.04] bg-[#FAFAFA] min-[810px]:h-[462px]"
+            >
+              {isPhoneTop ? (
+                <>
+                  {phoneStage}
+                  {textBlock}
+                </>
+              ) : (
+                <>
+                  {textBlock}
+                  {phoneStage}
+                </>
+              )}
+            </motion.article>
+          );
+        })}
       </div>
     </section>
   );
