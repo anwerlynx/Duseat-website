@@ -510,13 +510,13 @@ export function LatestRequestsSection() {
                 <button
                   type="button"
                   onClick={() => setSelectedRequest(req)}
-                  className="flex h-[42px] flex-1 cursor-pointer items-center justify-center rounded-[13px] border-[1.5px] border-[#00C4CC] bg-white text-[14px] font-semibold tracking-[-0.01em] text-[#00A5B0] transition-colors hover:bg-[#EEFCFD] active:scale-[0.98]"
+                  className="flex h-[42px] flex-1 cursor-pointer items-center justify-center rounded-[13px] border-[1.5px] border-[#00C2CB] bg-white text-[14px] font-semibold tracking-[-0.01em] text-[#00A5B0] transition-colors hover:bg-[#EEFCFD] active:scale-[0.98]"
                 >
                   View details
                 </button>
                 <Link
                   href="/QR"
-                  className="flex h-[42px] flex-1 items-center justify-center rounded-[13px] bg-[#00C4CC] text-[14px] font-semibold tracking-[-0.01em] text-white transition-colors hover:bg-[#00B2BA] active:scale-[0.98]"
+                  className="flex h-[42px] flex-1 items-center justify-center rounded-[13px] bg-[#00C2CB] text-[14px] font-semibold tracking-[-0.01em] text-white transition-colors hover:bg-[#00B2BA] active:scale-[0.98]"
                 >
                   Apply
                 </Link>
@@ -524,7 +524,7 @@ export function LatestRequestsSection() {
                   type="button"
                   onClick={() => setSelectedRequest(req)}
                   aria-label={`More options for ${req.investorName}'s request`}
-                  className="flex h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-[13px] bg-[#00C4CC] text-white transition-colors hover:bg-[#00B2BA] active:scale-[0.96]"
+                  className="flex h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-[13px] bg-[#00C2CB] text-white transition-colors hover:bg-[#00B2BA] active:scale-[0.96]"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <circle cx="6.5" cy="12" r="1.7" />

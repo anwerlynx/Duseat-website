@@ -15,7 +15,7 @@ export function DownloadButton({
   return (
     <Link
       href="/QR"
-      className={`inline-flex h-[46px] items-center justify-center gap-2.5 rounded-[14px] bg-[#0888FF] px-5 text-[16px] font-medium leading-[19px] tracking-[-0.01em] text-white transition-colors duration-150 hover:bg-[#0888FF]/90 active:bg-[#0075E3] select-none ${className}`}
+      className={`inline-flex h-[46px] items-center justify-center gap-2.5 rounded-[14px] bg-[#00C2CB] px-5 text-[16px] font-medium leading-[19px] tracking-[-0.01em] text-white transition-colors duration-150 hover:bg-[#00B1B9] active:bg-[#00A1A9] select-none ${className}`}
     >
       <span className="flex items-center gap-1.5" aria-hidden="true">
         <Image

@@ -44,7 +44,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${alsHauss.variable}`}>
-      <body className="font-sans antialiased selection:bg-[#0888FF]/20 selection:text-[#0888FF]">
+      <body className="font-sans antialiased selection:bg-[#00C2CB]/20 selection:text-[#00A7AF]">
         <SmoothScrollProvider>
           {children}
           <ScrollToTopButton />

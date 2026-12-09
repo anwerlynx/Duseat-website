@@ -87,7 +87,7 @@ export function SubpageShell({ children }: SubpageShellProps) {
                 href={DUSEAT_LINKS.appStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-[49px] items-center gap-2.5 rounded-[12px] bg-[#0888FF] px-4 text-white transition-all hover:bg-[#1993FF] active:scale-[0.98]"
+                className="inline-flex h-[49px] items-center gap-2.5 rounded-[12px] bg-[#00C2CB] px-4 text-white transition-all hover:bg-[#00B1B9] active:scale-[0.98]"
               >
                 <Image
                   src="/svg/icon-apple-white.svg"

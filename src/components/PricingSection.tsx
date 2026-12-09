@@ -20,7 +20,7 @@ function ChromCheckIcon() {
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
-      className="mt-0.5 h-[16px] w-[16px] shrink-0 text-[#0AB7F9]"
+      className="mt-0.5 h-[16px] w-[16px] shrink-0 text-[#00C2CB]"
     >
       <path
         d="M3.25 8.5L6.5 11.75L12.75 4.5"
@@ -70,7 +70,7 @@ export function PricingSection() {
               whileHover={{ y: -4, transition: CARD_SPRING }}
               className={`relative flex flex-col overflow-hidden rounded-[32px] p-0 ${
                 plan.highlighted
-                  ? "bg-white shadow-[0_14px_40px_rgba(10,183,249,0.14)] ring-1 ring-[#0AB7F9]/25"
+                  ? "bg-white shadow-[0_14px_40px_rgba(0,194,203,0.16)] ring-1 ring-[#00C2CB]/30"
                   : "bg-[#F5F5F5] ring-1 ring-black/[0.04]"
               }`}
             >
@@ -78,7 +78,7 @@ export function PricingSection() {
               {plan.highlighted && (
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -left-8 -top-20 h-[220px] w-[260px] rounded-full bg-[#0AB7F9] opacity-90 blur-[44px]"
+                  className="pointer-events-none absolute -left-8 -top-20 h-[220px] w-[260px] rounded-full bg-[#00C2CB] opacity-90 blur-[44px]"
                 />
               )}
 
@@ -143,7 +143,7 @@ export function PricingSection() {
                       href="/QR"
                       className={`mt-5 inline-flex h-[48px] w-full items-center justify-center rounded-full text-[15px] font-medium tracking-[-0.02em] transition-all duration-150 active:scale-[0.98] ${
                         plan.highlighted
-                          ? "bg-[#F5F5F5] text-[#141414] hover:bg-[#0888FF] hover:text-white"
+                          ? "bg-[#F5F5F5] text-[#141414] hover:bg-[#00C2CB] hover:text-white"
                           : "bg-[#1C1C1E] text-white hover:bg-[#000000]"
                       }`}
                     >

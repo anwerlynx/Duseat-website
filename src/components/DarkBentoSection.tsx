@@ -218,8 +218,8 @@ export function DarkBentoSection() {
 
           {/* Right Stacked Column: Card 3 (368px) + Card 4 (172px) */}
           <div className="flex flex-col gap-6">
-            {/* Card 3: Solid Brand Blue Card */}
-            <article className="relative flex min-h-[260px] flex-col justify-center overflow-hidden rounded-[24px] bg-[#0788FF] px-7 py-10 min-[810px]:h-[368px] min-[810px]:px-14">
+            {/* Card 3: Solid Brand Teal Card (#00C2CB) */}
+            <article className="relative flex min-h-[260px] flex-col justify-center overflow-hidden rounded-[24px] bg-[#00C2CB] px-7 py-10 min-[810px]:h-[368px] min-[810px]:px-14">
               <h3 className="max-w-[390px] text-[36px] font-semibold leading-[1.1] tracking-[-0.03em] text-white/50 min-[810px]:text-[44px] min-[1200px]:text-[50px]">
                 Designed for{" "}
                 <span className="text-white">smart control</span> of your UAE

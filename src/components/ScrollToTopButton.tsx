@@ -131,8 +131,8 @@ export function ScrollToTopButton() {
           }}
           className={`group fixed bottom-6 right-5 z-40 flex h-[46px] w-[46px] cursor-pointer items-center justify-center rounded-full backdrop-blur-xl transition-colors duration-300 min-[810px]:bottom-8 min-[810px]:right-8 ${
             onDarkSurface
-              ? "border border-white/[0.14] bg-[#12141A]/85 text-white shadow-[0_10px_32px_rgba(0,0,0,0.48)] hover:border-[#38BDF8]/55 hover:text-[#38BDF8]"
-              : "border border-black/[0.08] bg-white/88 text-[#111111] shadow-[0_8px_28px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.05)] hover:border-[#0888FF]/45 hover:text-[#0888FF]"
+              ? "border border-white/[0.14] bg-[#12141A]/85 text-white shadow-[0_10px_32px_rgba(0,0,0,0.48)] hover:border-[#3CE2EA]/55 hover:text-[#3CE2EA]"
+              : "border border-black/[0.08] bg-white/88 text-[#111111] shadow-[0_8px_28px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.05)] hover:border-[#00C2CB]/55 hover:text-[#00A7AF]"
           }`}
         >
           {/* Subtle GPU-animated scroll progress ring around button perimeter */}
@@ -158,7 +158,7 @@ export function ScrollToTopButton() {
               cy="23"
               r={RING_RADIUS}
               fill="none"
-              stroke={onDarkSurface ? "#38BDF8" : "#0888FF"}
+              stroke={onDarkSurface ? "#3CE2EA" : "#00C2CB"}
               strokeWidth="1.75"
               strokeLinecap="round"
               strokeDasharray={RING_CIRCUMFERENCE}

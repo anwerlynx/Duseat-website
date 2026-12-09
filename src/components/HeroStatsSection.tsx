@@ -247,7 +247,7 @@ export function HeroStatsSection() {
           className="absolute left-1/2 top-[350px] h-[520px] w-[360px] -translate-x-1/2 rounded-[888px] blur-[58px] min-[810px]:top-[380px] min-[810px]:h-[597px] min-[810px]:w-[480px]"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(8, 136, 255, 0.24) 0%, rgba(56, 189, 248, 0.14) 48%, rgba(8, 136, 255, 0) 76%)",
+              "radial-gradient(ellipse at center, rgba(0, 194, 203, 0.24) 0%, rgba(0, 194, 203, 0.12) 48%, rgba(0, 194, 203, 0) 76%)",
           }}
         />
       </div>
@@ -321,7 +321,7 @@ export function HeroStatsSection() {
       >
         <h2 className="text-[29px] font-semibold leading-[1.3] tracking-[-0.03em] text-black min-[810px]:text-[38px] min-[1200px]:text-[44px] min-[1440px]:text-[48px] min-[1440px]:leading-[1.3]">
           <span className="block">Trusted by more than</span>
-          <span className="block font-bold text-[#0888FF]">
+          <span className="block font-bold text-[#00C2CB]">
             10 000+ investors
           </span>
         </h2>

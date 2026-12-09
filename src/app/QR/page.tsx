@@ -117,7 +117,7 @@ export default function QRPage() {
             href={DUSEAT_LINKS.googlePlay}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-[46px] items-center gap-2.5 rounded-[14px] bg-[#0888FF] px-5 text-[15px] font-medium text-white transition-colors hover:bg-[#0888FF]/90"
+            className="inline-flex h-[46px] items-center gap-2.5 rounded-[14px] bg-[#00C2CB] px-5 text-[15px] font-medium text-white transition-colors hover:bg-[#00B1B9]"
           >
             <Image
               src="/svg/icon-play-white.svg"

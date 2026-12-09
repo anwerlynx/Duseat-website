@@ -64,10 +64,10 @@ export function FinTapLanding() {
           <LatestRequestsSection />
           <LightFeaturesSection />
           <IntegrationsSection />
-          <PricingSection />
-          <FaqSection />
-          <LatestInsightsSection />
           <TestimonialsSection />
+          <PricingSection />
+          <LatestInsightsSection />
+          <FaqSection />
         </div>
 
         {/* DARK ZONE (Triggers #FCFCFC -> #00010A theme transition) */}

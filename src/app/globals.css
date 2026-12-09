@@ -6,11 +6,11 @@
 }
 
 :root {
-  --color-brand-blue: #0888ff;
-  --color-brand-blue-hover: rgba(8, 136, 255, 0.9);
-  --color-brand-blue-pressed: #0075e3;
-  --color-brand-blue-card: #0788ff;
-  --color-brand-blue-tint: #f5faff;
+  --color-brand-blue: #00c2cb;
+  --color-brand-blue-hover: rgba(0, 194, 203, 0.9);
+  --color-brand-blue-pressed: #00a7af;
+  --color-brand-blue-card: #00c2cb;
+  --color-brand-blue-tint: #eefcfc;
   --color-bg-light: #fcfcfc;
   --color-bg-dark: #00010a;
   --color-surface-white: #ffffff;
@@ -76,7 +76,7 @@ html.lenis body {
 }
 
 .text-gradient-security-blue {
-  background-image: linear-gradient(176.099deg, rgb(95, 178, 255) 30%, rgba(96, 179, 255, 0.38) 100%);
+  background-image: linear-gradient(176.099deg, rgb(66, 227, 235) 30%, rgba(0, 194, 203, 0.42) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

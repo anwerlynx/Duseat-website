@@ -152,8 +152,8 @@ export function Header({ isDark }: HeaderProps) {
             href="/QR"
             className={`inline-flex h-[38px] shrink-0 items-center justify-center rounded-[12px] px-4 text-[14px] font-semibold tracking-[-0.02em] transition-all duration-150 active:scale-[0.98] ${
               isDark
-                ? "bg-[#0AB7F9]/20 text-[#52D1FF] hover:bg-[#0AB7F9]/30"
-                : "bg-[#DBF4FF] text-[#0598E6] hover:bg-[#C9EEFF]"
+                ? "bg-[#00C2CB]/20 text-[#45E4EC] hover:bg-[#00C2CB]/30"
+                : "bg-[#DCF8F9] text-[#009CA3] hover:bg-[#C6F2F4]"
             }`}
           >
             Download App

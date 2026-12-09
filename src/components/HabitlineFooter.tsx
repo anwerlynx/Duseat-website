@@ -125,7 +125,7 @@ export function HabitlineFooter() {
             </form>
 
             {subscribed && (
-              <p className="mt-3 text-[13px] font-medium text-[#0888FF]">
+              <p className="mt-3 text-[13px] font-medium text-[#00A7AF]">
                 You&apos;re subscribed to Duseat UAE market briefings.
               </p>
             )}
