@@ -195,39 +195,36 @@ export function HeroStatsSection() {
       className="relative w-full overflow-x-clip"
       aria-label="Duseat Hero and Download Statistics"
     >
-      {/* Modern Editorial Motion-Blur Hero Backdrop (Dedicated Desktop 16:9 + Mobile 9:16 High-Res) */}
+      {/* Iconic Palm Jumeirah Dubai Aerial Hero Backdrop (Light Mode Vibrant Turquoise / Dark Mode Twilight Grade) */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-[820px] overflow-hidden min-[810px]:h-[960px]"
         aria-hidden="true"
       >
-        {/* Desktop High-Res Horizontal Motion-Blur Dubai Architectural Streaks */}
         <Image
-          src="/images/hero-duseat-motion-desktop.webp"
+          src="/images/hero-palm-jumeirah.webp"
           alt=""
-          width={1344}
-          height={756}
+          width={1024}
+          height={683}
           priority
           unoptimized
-          className="hidden h-full w-full scale-[1.02] object-cover object-center min-[768px]:block"
+          className="h-full w-full scale-[1.02] object-cover object-[54%_34%] transition-[filter] duration-500 dark:brightness-[0.62] dark:contrast-[1.08] dark:saturate-[0.9] min-[768px]:object-[50%_38%]"
         />
 
-        {/* Mobile High-Res Vertical 9:16 Motion-Blur Dubai Towers */}
-        <Image
-          src="/images/hero-duseat-motion-mobile.webp"
-          alt=""
-          width={756}
-          height={1344}
-          priority
-          unoptimized
-          className="block h-full w-full scale-[1.02] object-cover object-[50%_54%] min-[768px]:hidden"
-        />
-
-        {/* Subtle Top Readability Vignette keeping white headline razor-sharp */}
+        {/* Editorial Top-to-Center Readability Scrim keeping white Chrom navbar & headline razor-sharp over sunlit Palm Jumeirah */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 transition-opacity duration-500 dark:opacity-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(3, 10, 26, 0.34) 0%, rgba(3, 12, 24, 0.14) 48%, rgba(3, 12, 24, 0.08) 100%)",
+              "linear-gradient(180deg, rgba(3, 18, 32, 0.56) 0%, rgba(3, 22, 36, 0.38) 42%, rgba(3, 22, 36, 0.14) 74%, rgba(3, 22, 36, 0.04) 100%)",
+          }}
+        />
+
+        {/* Dark Mode Twilight Scrim melting Palm Jumeirah seamlessly into #09090B */}
+        <div
+          className="absolute inset-0 opacity-0 transition-opacity duration-500 dark:opacity-100"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(3, 10, 26, 0.62) 0%, rgba(4, 14, 24, 0.42) 45%, rgba(9, 9, 11, 0.36) 78%, rgba(9, 9, 11, 0.85) 100%)",
           }}
         />
 
@@ -236,7 +233,7 @@ export function HeroStatsSection() {
           className="absolute left-1/2 top-[340px] h-[440px] w-[360px] -translate-x-1/2 rounded-full blur-[78px] min-[810px]:top-[360px] min-[810px]:h-[520px] min-[810px]:w-[540px]"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(1, 204, 210, 0.28) 0%, rgba(1, 204, 210, 0.10) 48%, rgba(1, 204, 210, 0) 74%)",
+              "radial-gradient(ellipse at center, rgba(1, 204, 210, 0.24) 0%, rgba(1, 204, 210, 0.08) 48%, rgba(1, 204, 210, 0) 74%)",
           }}
         />
 
@@ -254,7 +251,7 @@ export function HeroStatsSection() {
           </svg>
         </div>
 
-        {/* Light Mode Only: Soft Dreamy White Cloud Mist gently kissing the curved horizon (hidden in Dark Mode so no clipped grey sky appears) */}
+        {/* Light Mode Only: Soft Dreamy White Cloud Mist gently kissing the curved horizon */}
         <div className="absolute -bottom-[14px] inset-x-[-6%] h-[110px] opacity-90 transition-opacity duration-500 dark:hidden min-[810px]:h-[150px]">
           <Image
             src="/images/clouds/cloud-panoramic.webp"
