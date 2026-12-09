@@ -103,10 +103,10 @@ export function HabitlineFooter() {
                     : "/svg/logo-duseat-light.svg"
                 }
                 alt="Duseat"
-                width={136}
+                width={154}
                 height={36}
                 unoptimized
-                className="h-[34px] w-[128px]"
+                className="h-[32px] w-[137px] object-contain object-left"
               />
             </Link>
 

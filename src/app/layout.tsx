@@ -29,7 +29,10 @@ export const metadata: Metadata = {
   description:
     "Duseat connects global property investors with top-rated UAE real estate agents who compete to deliver the best investment opportunities in Dubai and across the UAE.",
   icons: {
-    icon: "/images/duseat/logo.png",
+    icon: [
+      { url: "/svg/logo-duseat-mark.svg", type: "image/svg+xml" },
+      { url: "/images/duseat/logo.png", type: "image/png" },
+    ],
     apple: "/images/duseat/logo.png",
   },
   openGraph: {

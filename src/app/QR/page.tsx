@@ -19,25 +19,34 @@ const DRAG_TRANSITION = {
 
 export default function QRPage() {
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center justify-center bg-[#FCFCFC] px-5">
-      {/* Top Bar: Duseat Logo + Circular Close Button */}
+    <div className="relative flex min-h-screen w-full flex-col items-center justify-center bg-[#FCFCFC] px-5 transition-colors duration-300 dark:bg-[#09090B]">
+      {/* Top Bar: Official Duseat Logo + Circular Close Button */}
       <header className="fixed inset-x-0 top-0 z-20 flex h-[88px] items-center justify-between px-6 min-[810px]:h-[100px] min-[810px]:px-14">
-        <Link href="/" aria-label="Duseat Home" className="inline-block">
+        <Link href="/" aria-label="Duseat Home" className="relative block h-[32px] w-[137px]">
           <Image
             src="/svg/logo-duseat-light.svg"
             alt="Duseat"
-            width={136}
+            width={154}
             height={36}
             unoptimized
             priority
-            className="h-[36px] w-[136px]"
+            className="h-[32px] w-[137px] object-contain object-left dark:hidden"
+          />
+          <Image
+            src="/svg/logo-duseat-dark.svg"
+            alt="Duseat"
+            width={154}
+            height={36}
+            unoptimized
+            priority
+            className="hidden h-[32px] w-[137px] object-contain object-left dark:block"
           />
         </Link>
 
         <Link
           href="/"
           aria-label="Close QR download view"
-          className="inline-flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#EFEFEF] text-black transition-colors duration-150 hover:bg-[#E4E4E4] active:scale-95"
+          className="inline-flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#EFEFEF] text-black transition-colors duration-150 hover:bg-[#E4E4E4] active:scale-95 dark:bg-white/[0.1] dark:text-white dark:hover:bg-white/[0.18]"
         >
           <svg
             width="16"
@@ -62,7 +71,7 @@ export default function QRPage() {
           initial={{ opacity: 0.001, y: 150, scale: 1 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ ...ENTRANCE_SPRING, delay: 0 }}
-          className="max-w-[520px] text-[38px] font-semibold leading-[1.18] tracking-[-0.05em] text-black min-[810px]:text-[56px]"
+          className="max-w-[520px] text-[38px] font-semibold leading-[1.18] tracking-[-0.05em] text-black dark:text-white min-[810px]:text-[56px]"
         >
           <span className="block">Download Duseat</span>
           <span className="block">on your phone</span>
@@ -101,7 +110,7 @@ export default function QRPage() {
             href={DUSEAT_LINKS.appStore}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-[46px] items-center gap-2.5 rounded-[14px] bg-black px-5 text-[15px] font-medium text-white transition-colors hover:bg-black/85"
+            className="inline-flex h-[46px] items-center gap-2.5 rounded-[14px] bg-black px-5 text-[15px] font-medium text-white transition-colors hover:bg-black/85 dark:bg-white dark:text-[#09090B] dark:hover:bg-white/90"
           >
             <Image
               src="/svg/icon-apple-white.svg"
@@ -109,7 +118,7 @@ export default function QRPage() {
               width={16}
               height={18}
               unoptimized
-              className="h-[16px] w-[14px]"
+              className="h-[16px] w-[14px] dark:invert"
             />
             <span>App Store</span>
           </a>

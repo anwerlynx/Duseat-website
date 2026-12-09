@@ -101,31 +101,31 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
         }}
         className="pointer-events-auto hidden w-full items-center justify-between border border-transparent min-[900px]:flex"
       >
-        {/* Left: Duseat Logo */}
+        {/* Left: Official Duseat Brand Lockup (Exact Undistorted Aspect Ratio) */}
         <Link
           href="/"
           aria-label="Duseat Home"
-          className="relative block h-[32px] w-[122px] shrink-0"
+          className="relative block h-[30px] w-[128px] shrink-0"
         >
           <Image
             src="/svg/logo-duseat-light.svg"
             alt="Duseat"
-            width={136}
+            width={154}
             height={36}
             unoptimized
             priority
-            className={`absolute inset-0 h-[32px] w-[122px] transition-opacity duration-300 ${
+            className={`absolute inset-0 h-[30px] w-[128px] object-contain object-left transition-opacity duration-300 ${
               useLightInk ? "opacity-0" : "opacity-100"
             }`}
           />
           <Image
             src="/svg/logo-duseat-dark.svg"
             alt="Duseat"
-            width={136}
+            width={154}
             height={36}
             unoptimized
             priority
-            className={`absolute inset-0 h-[32px] w-[122px] transition-opacity duration-300 ${
+            className={`absolute inset-0 h-[30px] w-[128px] object-contain object-left transition-opacity duration-300 ${
               useLightInk ? "opacity-100" : "opacity-0"
             }`}
           />
@@ -211,27 +211,27 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
           <Link
             href="/"
             aria-label="Duseat Home"
-            className="relative block h-[30px] w-[114px] shrink-0"
+            className="relative block h-[28px] w-[120px] shrink-0"
           >
             <Image
               src="/svg/logo-duseat-light.svg"
               alt="Duseat"
-              width={136}
+              width={154}
               height={36}
               unoptimized
               priority
-              className={`absolute inset-0 h-[30px] w-[114px] transition-opacity duration-300 ${
+              className={`absolute inset-0 h-[28px] w-[120px] object-contain object-left transition-opacity duration-300 ${
                 useLightInk ? "opacity-0" : "opacity-100"
               }`}
             />
             <Image
               src="/svg/logo-duseat-dark.svg"
               alt="Duseat"
-              width={136}
+              width={154}
               height={36}
               unoptimized
               priority
-              className={`absolute inset-0 h-[30px] w-[114px] transition-opacity duration-300 ${
+              className={`absolute inset-0 h-[28px] w-[120px] object-contain object-left transition-opacity duration-300 ${
                 useLightInk ? "opacity-100" : "opacity-0"
               }`}
             />

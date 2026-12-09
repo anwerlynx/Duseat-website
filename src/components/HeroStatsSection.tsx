@@ -33,7 +33,7 @@ function StarIcon() {
       width="18"
       height="18"
       viewBox="0 0 24 24"
-      fill="#FFC700"
+      fill="#FFD249"
       aria-hidden="true"
       className="h-[17px] w-[17px] shrink-0"
     >
