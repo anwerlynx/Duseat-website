@@ -76,7 +76,7 @@ export function HabitlineFooter() {
         {/* Top Row: Left Brand + Newsletter Form | Right 3 Structured Link Columns */}
         <div className="flex flex-col justify-between gap-12 min-[980px]:flex-row min-[980px]:gap-16">
           {/* Left Newsletter Column (Exact Habitline Proportions) */}
-          <div className="flex w-full max-w-[460px] flex-col">
+          <div className="flex w-full max-w-[480px] flex-col">
             <Link
               href="/"
               aria-label="Duseat Home"
@@ -92,17 +92,17 @@ export function HabitlineFooter() {
               />
             </Link>
 
-            <h3 className="mt-7 text-[21px] font-semibold leading-[1.25] tracking-[-0.03em] text-[#131515] min-[810px]:text-[22px]">
+            <h3 className="mt-7 text-[20px] font-semibold leading-[1.25] tracking-[-0.03em] text-[#131515] min-[810px]:text-[22px]">
               Stay ahead of the UAE market
             </h3>
-            <p className="mt-1.5 text-[15px] font-normal leading-[1.5] tracking-[-0.01em] text-[#5C6060]">
+            <p className="mt-1.5 text-[14.5px] font-normal leading-[1.5] tracking-[-0.01em] text-[#5C6060] min-[810px]:text-[15px]">
               No spam. Weekly Dubai ROI data &amp; verified agent insights.
             </p>
 
-            {/* Exact Habitline Pill Input + Rolling Black Subscribe Pill */}
+            {/* Exact Habitline Single-Row Pill Input + Rolling Black Subscribe Pill */}
             <form
               onSubmit={handleSubmit}
-              className="mt-6 flex flex-col gap-3 min-[520px]:flex-row min-[520px]:items-center"
+              className="mt-5 flex w-full flex-col gap-2.5 min-[360px]:flex-row min-[360px]:items-center"
             >
               <label htmlFor="duseat-newsletter-email" className="sr-only">
                 Email address
@@ -117,12 +117,12 @@ export function HabitlineFooter() {
                   if (subscribed) setSubscribed(false);
                 }}
                 placeholder="Enter email address"
-                className="h-[54px] w-full shrink-0 rounded-full bg-[#EFEFF1] px-6 text-[15px] text-[#131515] placeholder:text-[#8E9191] transition-all focus:bg-[#E8E9EC] focus:outline-none focus:ring-2 focus:ring-[#131515]/15 min-[520px]:flex-1"
+                className="h-[46px] w-full min-w-0 flex-1 rounded-full bg-[#EFEFF1] px-5 text-[14px] text-[#131515] placeholder:text-[#8E9191] transition-all focus:bg-[#E8E9EC] focus:outline-none focus:ring-2 focus:ring-[#131515]/15 min-[810px]:h-[50px] min-[810px]:px-6 min-[810px]:text-[15px]"
               />
               <RollingPillButton
                 type="submit"
                 label={subscribed ? "Subscribed" : "Subscribe"}
-                className="h-[54px] shrink-0 cursor-pointer px-8 text-[15px]"
+                className="h-[46px] shrink-0 cursor-pointer px-6 text-[14px] min-[810px]:h-[50px] min-[810px]:px-7 min-[810px]:text-[15px]"
               />
             </form>
 

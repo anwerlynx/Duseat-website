@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -234,7 +235,12 @@ export function LatestRequestsSection() {
   const [activeFilter, setActiveFilter] = useState<RequestFilter>("All");
   const [selectedRequest, setSelectedRequest] =
     useState<LiveInvestorRequest | null>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [stageWidth, setStageWidth] = useState(1160);
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const wheelLockRef = useRef<number>(0);
 
   const filteredRequests = useMemo(() => {
     if (activeFilter === "All") return LIVE_INVESTOR_REQUESTS;
@@ -243,15 +249,97 @@ export function LatestRequestsSection() {
     );
   }, [activeFilter]);
 
-  const scrollTrack = (direction: "prev" | "next") => {
-    const el = trackRef.current;
+  useEffect(() => {
+    const el = stageRef.current;
     if (!el) return;
-    const step = 388;
-    el.scrollBy({
-      left: direction === "next" ? step : -step,
-      behavior: "smooth",
-    });
+
+    const updateWidth = () => {
+      setStageWidth(el.clientWidth || 1160);
+    };
+    updateWidth();
+
+    const ro = new ResizeObserver(updateWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!selectedRequest) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedRequest(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedRequest]);
+
+  // Responsive card dimensions intentionally leave a crisp peek of the next card on the right
+  const isCompactViewport = stageWidth < 680;
+  const cardGap = isCompactViewport ? 12 : 16;
+  const cardWidth = isCompactViewport
+    ? Math.max(292, Math.min(320, stageWidth - 28))
+    : stageWidth >= 1040
+      ? 344
+      : 332;
+  const stride = cardWidth + cardGap;
+
+  const visibleCount = Math.max(1, Math.floor((stageWidth + cardGap) / stride));
+  const maxIndex = Math.max(0, filteredRequests.length - visibleCount);
+  const clampedIndex = Math.min(slideIndex, maxIndex);
+
+  const totalTrackWidth =
+    filteredRequests.length * cardWidth +
+    Math.max(0, filteredRequests.length - 1) * cardGap;
+  const maxOffset = Math.max(0, totalTrackWidth - stageWidth);
+  const targetOffset =
+    maxIndex === 0
+      ? 0
+      : clampedIndex >= maxIndex
+        ? maxOffset
+        : Math.min(clampedIndex * stride, maxOffset);
+
+  const canPrev = clampedIndex > 0;
+  const canNext = clampedIndex < maxIndex;
+
+  const goPrev = () => setSlideIndex((prev) => Math.max(0, Math.min(prev, maxIndex) - 1));
+  const goNext = () => setSlideIndex((prev) => Math.min(maxIndex, Math.min(prev, maxIndex) + 1));
+
+  // Strictly horizontal touch swipe — NEVER interferes with vertical page scroll
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const t = e.touches[0];
+    if (!t) return;
+    touchStartRef.current = { x: t.clientX, y: t.clientY };
   };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    const t = e.changedTouches[0];
+    if (!start || !t) return;
+
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.55) {
+      if (dx < 0 && canNext) goNext();
+      else if (dx > 0 && canPrev) goPrev();
+    }
+  };
+
+  // Deliberate horizontal-only two-finger trackpad swipe (never intercepts vertical deltaY)
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    const absX = Math.abs(e.deltaX);
+    const absY = Math.abs(e.deltaY);
+    if (absX < 28 || absX < absY * 1.8) return;
+
+    const now = Date.now();
+    if (now - wheelLockRef.current < 420) return;
+    wheelLockRef.current = now;
+
+    if (e.deltaX > 0 && canNext) goNext();
+    else if (e.deltaX < 0 && canPrev) goPrev();
+  };
+
+  const rangeStart = filteredRequests.length === 0 ? 0 : clampedIndex + 1;
+  const rangeEnd = Math.min(filteredRequests.length, clampedIndex + visibleCount);
 
   return (
     <section
@@ -280,8 +368,8 @@ export function LatestRequestsSection() {
         </p>
       </SmoothReveal>
 
-      {/* Clean Filter Pills + Habitline Prev/Next Controls */}
-      <div className="mt-9 flex w-full max-w-[1160px] flex-wrap items-center justify-between gap-4">
+      {/* Filter Pills + Always-Visible Left/Right Controls & Live Counter */}
+      <div className="mt-8 flex w-full max-w-[1160px] flex-col gap-3.5 min-[760px]:mt-9 min-[760px]:flex-row min-[760px]:items-center min-[760px]:justify-between">
         <div
           role="tablist"
           aria-label="Filter investor requests"
@@ -297,9 +385,9 @@ export function LatestRequestsSection() {
                 aria-selected={isActive}
                 onClick={() => {
                   setActiveFilter(filter);
-                  trackRef.current?.scrollTo({ left: 0, behavior: "smooth" });
+                  setSlideIndex(0);
                 }}
-                className={`cursor-pointer rounded-full px-4 py-2 text-[13.5px] font-medium tracking-[-0.01em] transition-all duration-200 ${
+                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-medium tracking-[-0.01em] transition-all duration-200 min-[810px]:px-4 min-[810px]:py-2 min-[810px]:text-[13.5px] ${
                   isActive
                     ? "bg-[#131515] text-white shadow-[0_4px_14px_rgba(19,21,21,0.18)]"
                     : "border border-black/[0.06] bg-white text-[#5C6060] hover:border-black/[0.14] hover:text-[#131515]"
@@ -311,78 +399,122 @@ export function LatestRequestsSection() {
           })}
         </div>
 
-        <div className="hidden items-center gap-2 min-[760px]:flex">
-          <button
-            type="button"
-            onClick={() => scrollTrack("prev")}
-            aria-label="Previous requests"
-            className="flex h-[40px] w-[40px] cursor-pointer items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#131515] shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-all hover:border-[#131515] hover:bg-[#131515] hover:text-white active:scale-[0.95]"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        {/* Always-Visible Prev / Next Controls + Clear Left-Right Hint */}
+        <div className="flex items-center justify-between gap-3 min-[760px]:justify-end">
+          <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#787878]">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="text-[#00B2BA]">
               <path
-                d="M10 3.5L5.5 8L10 12.5"
+                d="M5 4L1.5 8L5 12M11 4L14.5 8L11 12"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="1.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollTrack("next")}
-            aria-label="Next requests"
-            className="flex h-[40px] w-[40px] cursor-pointer items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#131515] shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-all hover:border-[#131515] hover:bg-[#131515] hover:text-white active:scale-[0.95]"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path
-                d="M6 3.5L10.5 8L6 12.5"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
+            <span>
+              {rangeStart === rangeEnd
+                ? `${rangeStart} of ${filteredRequests.length}`
+                : `${rangeStart}–${rangeEnd} of ${filteredRequests.length}`}{" "}
+              requests
+            </span>
+          </span>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={goPrev}
+              disabled={!canPrev}
+              aria-label="Previous requests"
+              className={`flex h-[38px] w-[38px] items-center justify-center rounded-full border transition-all min-[810px]:h-[40px] min-[810px]:w-[40px] ${
+                canPrev
+                  ? "cursor-pointer border-black/[0.09] bg-white text-[#131515] shadow-[0_2px_10px_rgba(0,0,0,0.04)] hover:border-[#131515] hover:bg-[#131515] hover:text-white active:scale-[0.94]"
+                  : "cursor-not-allowed border-black/[0.05] bg-black/[0.02] text-black/25"
+              }`}
+            >
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M10 3.5L5.5 8L10 12.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              disabled={!canNext}
+              aria-label="Next requests"
+              className={`flex h-[38px] w-[38px] items-center justify-center rounded-full border transition-all min-[810px]:h-[40px] min-[810px]:w-[40px] ${
+                canNext
+                  ? "cursor-pointer border-black/[0.09] bg-white text-[#131515] shadow-[0_2px_10px_rgba(0,0,0,0.04)] hover:border-[#131515] hover:bg-[#131515] hover:text-white active:scale-[0.94]"
+                  : "cursor-not-allowed border-black/[0.05] bg-black/[0.02] text-black/25"
+              }`}
+            >
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M6 3.5L10.5 8L6 12.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Horizontal Snap Carousel of Authentic Duseat Request Cards */}
-      <div className="relative mt-6 w-full max-w-[1160px]">
-        <div
-          ref={trackRef}
-          className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      {/* Zero-Scroll-Blocking GPU Carousel Stage (touch-pan-y + overflow-hidden -> vertical scroll NEVER snags) */}
+      <div
+        ref={stageRef}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onWheel={handleWheel}
+        className="relative mt-5 w-full max-w-[1160px] touch-pan-y overflow-hidden py-1.5"
+      >
+        <motion.div
+          animate={{ x: -targetOffset }}
+          transition={{
+            type: "spring",
+            stiffness: 320,
+            damping: 34,
+            mass: 0.9,
+          }}
+          style={{ gap: `${cardGap}px` }}
+          className="flex will-change-transform"
         >
           {filteredRequests.map((req, idx) => (
             <motion.article
               key={req.id}
-              layout
-              initial={{ opacity: 0.001, y: 24, scale: 0.985, filter: "blur(8px)" }}
+              initial={{ opacity: 0.001, y: 20, scale: 0.985, filter: "blur(8px)" }}
               whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-              viewport={{ once: true, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.12 }}
               transition={{
-                duration: 0.8,
-                delay: Math.min(idx, 3) * 0.06,
+                duration: 0.75,
+                delay: Math.min(idx, 3) * 0.05,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="flex w-[336px] shrink-0 snap-start flex-col justify-between rounded-[26px] border border-black/[0.05] bg-[#F6F7F9] p-5 shadow-[0_4px_20px_rgba(0,0,0,0.035)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)] min-[420px]:w-[376px]"
+              style={{ width: `${cardWidth}px` }}
+              className="flex shrink-0 flex-col justify-between rounded-[24px] border border-black/[0.05] bg-[#F6F7F9] p-4 shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-shadow duration-300 hover:shadow-[0_12px_30px_rgba(0,0,0,0.065)] min-[810px]:p-[18px]"
             >
               <div>
                 {/* Header Row: Avatar + Country Flag + Name/Verified/Online + Timestamp */}
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="relative h-[48px] w-[48px] shrink-0">
+                <div className="flex items-start justify-between gap-2.5">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="relative h-[44px] w-[44px] shrink-0">
                       <Image
                         src={req.avatarSrc}
                         alt={req.investorName}
                         width={96}
                         height={96}
-                        sizes="48px"
-                        className="h-[48px] w-[48px] rounded-full object-cover ring-2 ring-white shadow-sm"
+                        sizes="44px"
+                        className="h-[44px] w-[44px] rounded-full object-cover ring-2 ring-white shadow-sm"
                       />
                       <span
                         title={req.countryLabel}
-                        className="absolute -left-1 -top-0.5 block h-[14px] w-[20px] overflow-hidden rounded-[3px] ring-[1.5px] ring-white shadow-xs"
+                        className="absolute -left-1 -top-0.5 block h-[13px] w-[19px] overflow-hidden rounded-[3px] ring-[1.5px] ring-white shadow-xs"
                       >
                         <CountryFlagBadge code={req.country} />
                       </span>
@@ -390,20 +522,20 @@ export function LatestRequestsSection() {
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <h3 className="truncate text-[16px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#111111]">
+                        <h3 className="truncate text-[15px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#111111]">
                           {req.investorName}
                         </h3>
                         <VerifiedSealIcon />
                       </div>
-                      <p className="mt-1 flex items-center gap-1.5 text-[13px] font-medium leading-none text-[#8B919A]">
-                        <span className="h-[7px] w-[7px] rounded-full bg-[#16A34A]" />
+                      <p className="mt-1 flex items-center gap-1.5 text-[12.5px] font-medium leading-none text-[#8B919A]">
+                        <span className="h-[6.5px] w-[6.5px] rounded-full bg-[#16A34A]" />
                         <span>{req.onlineLabel}</span>
                       </p>
                     </div>
                   </div>
 
-                  <span className="inline-flex shrink-0 items-center gap-1 pt-0.5 text-[12.5px] font-medium text-[#9CA3AF]">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <span className="inline-flex shrink-0 items-center gap-1 pt-0.5 text-[12px] font-medium text-[#9CA3AF]">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.9" />
                       <path d="M12 7.5V12l3 1.8" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
                     </svg>
@@ -412,19 +544,19 @@ export function LatestRequestsSection() {
                 </div>
 
                 {/* Main Request Description */}
-                <p className="mt-4 line-clamp-3 min-h-[68px] text-[15.5px] font-semibold leading-[1.44] tracking-[-0.015em] text-[#111111]">
+                <p className="mt-3.5 line-clamp-3 min-h-[62px] text-[14.5px] font-semibold leading-[1.42] tracking-[-0.015em] text-[#111111]">
                   {req.summary}
                 </p>
 
                 {/* Note Line */}
-                <div className="mt-2.5 flex min-h-[38px] items-start gap-1.5 text-[13.5px] leading-[1.42] text-[#6B7280]">
+                <div className="mt-2 flex min-h-[36px] items-start gap-1.5 text-[12.5px] leading-[1.4] text-[#6B7280]">
                   <svg
-                    width="14"
-                    height="14"
+                    width="13"
+                    height="13"
                     viewBox="0 0 24 24"
                     fill="none"
                     aria-hidden="true"
-                    className="mt-[2px] h-[14px] w-[14px] shrink-0 text-[#B0B7C0]"
+                    className="mt-[2px] h-[13px] w-[13px] shrink-0 text-[#B0B7C0]"
                   >
                     <path
                       d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"
@@ -439,11 +571,11 @@ export function LatestRequestsSection() {
                   </p>
                 </div>
 
-                {/* Exact 3-Chip White Specs Row (Budget / Type / Method — zero truncation) */}
-                <div className="mt-4 grid grid-cols-[1.26fr_0.94fr_0.8fr] gap-2">
-                  <div className="rounded-[14px] bg-white px-2.5 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                    <div className="flex items-center gap-1 text-[11.5px] font-medium text-[#9CA3AF]">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                {/* Proportional 3-Chip White Specs Row (zero truncation on both 316px mobile & desktop) */}
+                <div className="mt-3.5 grid grid-cols-[1.32fr_0.92fr_0.76fr] gap-1.5">
+                  <div className="rounded-[12px] bg-white px-2.5 py-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                    <div className="flex items-center gap-1 text-[11px] font-medium text-[#9CA3AF]">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path
                           d="M9 5h6l-1 3h-4L9 5zM6 15a6 6 0 1 1 12 0c0 3.2-2.2 5-6 5s-6-1.8-6-5z"
                           stroke="currentColor"
@@ -453,14 +585,14 @@ export function LatestRequestsSection() {
                       </svg>
                       <span>Budget</span>
                     </div>
-                    <p className="mt-1 whitespace-nowrap text-[12px] font-semibold tracking-[-0.025em] text-[#111111]">
+                    <p className="mt-0.5 whitespace-nowrap text-[11.5px] font-semibold tracking-[-0.025em] text-[#111111]">
                       {req.budget}
                     </p>
                   </div>
 
-                  <div className="rounded-[14px] bg-white px-2.5 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                    <div className="flex items-center gap-1 text-[11.5px] font-medium text-[#9CA3AF]">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <div className="rounded-[12px] bg-white px-2.5 py-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                    <div className="flex items-center gap-1 text-[11px] font-medium text-[#9CA3AF]">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path
                           d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"
                           stroke="currentColor"
@@ -470,29 +602,29 @@ export function LatestRequestsSection() {
                       </svg>
                       <span>Type</span>
                     </div>
-                    <p className="mt-1 whitespace-nowrap text-[12px] font-semibold tracking-[-0.02em] text-[#111111]">
+                    <p className="mt-0.5 whitespace-nowrap text-[11.5px] font-semibold tracking-[-0.02em] text-[#111111]">
                       {req.type}
                     </p>
                   </div>
 
-                  <div className="rounded-[14px] bg-white px-2.5 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                    <div className="flex items-center gap-1 text-[11.5px] font-medium text-[#9CA3AF]">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <div className="rounded-[12px] bg-white px-2 py-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                    <div className="flex items-center gap-1 text-[11px] font-medium text-[#9CA3AF]">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <rect x="2.5" y="6" width="19" height="12" rx="2.2" stroke="currentColor" strokeWidth="1.8" />
                         <circle cx="12" cy="12" r="2.2" stroke="currentColor" strokeWidth="1.8" />
                       </svg>
                       <span>Method</span>
                     </div>
-                    <p className="mt-1 whitespace-nowrap text-[12px] font-semibold tracking-[-0.02em] text-[#111111]">
+                    <p className="mt-0.5 whitespace-nowrap text-[11.5px] font-semibold tracking-[-0.02em] text-[#111111]">
                       {req.method}
                     </p>
                   </div>
                 </div>
 
                 {/* Competing Offers Pill */}
-                <div className="mt-3.5">
-                  <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#D9F5F7] px-2.5 py-1.5 text-[12.5px] font-semibold text-[#00A5B0]">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <div className="mt-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-[9px] bg-[#D9F5F7] px-2.5 py-1 text-[12px] font-semibold text-[#00A5B0]">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <path
                         d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H11l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5v-7z"
                         stroke="currentColor"
@@ -506,17 +638,17 @@ export function LatestRequestsSection() {
               </div>
 
               {/* Exact Duseat App 3-Button Action Bar */}
-              <div className="mt-4 flex items-center gap-2">
+              <div className="mt-3.5 flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedRequest(req)}
-                  className="flex h-[42px] flex-1 cursor-pointer items-center justify-center rounded-[13px] border-[1.5px] border-[#00C2CB] bg-white text-[14px] font-semibold tracking-[-0.01em] text-[#00A5B0] transition-colors hover:bg-[#EEFCFD] active:scale-[0.98]"
+                  className="flex h-[39px] flex-1 cursor-pointer items-center justify-center rounded-[12px] border-[1.5px] border-[#00C2CB] bg-white text-[13.5px] font-semibold tracking-[-0.01em] text-[#00A5B0] transition-colors hover:bg-[#EEFCFD] active:scale-[0.98]"
                 >
                   View details
                 </button>
                 <Link
                   href="/QR"
-                  className="flex h-[42px] flex-1 items-center justify-center rounded-[13px] bg-[#00C2CB] text-[14px] font-semibold tracking-[-0.01em] text-white transition-colors hover:bg-[#00B2BA] active:scale-[0.98]"
+                  className="flex h-[39px] flex-1 items-center justify-center rounded-[12px] bg-[#00C2CB] text-[13.5px] font-semibold tracking-[-0.01em] text-white transition-colors hover:bg-[#00B2BA] active:scale-[0.98]"
                 >
                   Apply
                 </Link>
@@ -524,9 +656,9 @@ export function LatestRequestsSection() {
                   type="button"
                   onClick={() => setSelectedRequest(req)}
                   aria-label={`More options for ${req.investorName}'s request`}
-                  className="flex h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-[13px] bg-[#00C2CB] text-white transition-colors hover:bg-[#00B2BA] active:scale-[0.96]"
+                  className="flex h-[39px] w-[39px] shrink-0 cursor-pointer items-center justify-center rounded-[12px] bg-[#00C2CB] text-white transition-colors hover:bg-[#00B2BA] active:scale-[0.96]"
                 >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <circle cx="6.5" cy="12" r="1.7" />
                     <circle cx="12" cy="12" r="1.7" />
                     <circle cx="17.5" cy="12" r="1.7" />
@@ -535,129 +667,223 @@ export function LatestRequestsSection() {
               </div>
             </motion.article>
           ))}
-        </div>
+        </motion.div>
+
+        {/* Soft Directional Edge Gradients Signalling More Cards Left / Right */}
+        {canPrev && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-3 bg-gradient-to-r from-[#FCFCFC]/90 to-transparent min-[810px]:w-5"
+          />
+        )}
+        {canNext && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#FCFCFC] via-[#FCFCFC]/80 to-transparent min-[810px]:w-20"
+          />
+        )}
       </div>
 
-      {/* Quick Request Details Modal (Chrom Frosted Glass) */}
-      <AnimatePresence>
-        {selectedRequest && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setSelectedRequest(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-5 backdrop-blur-sm"
+      {/* Bottom Interactive Indicator Bar: Clickable Pill Dots + Clear Slide Hint */}
+      {maxIndex > 0 && (
+        <div className="mt-5 flex w-full max-w-[1160px] flex-col items-center justify-between gap-3 min-[640px]:flex-row">
+          <div
+            role="tablist"
+            aria-label="Request carousel pages"
+            className="flex items-center gap-1.5"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 16, filter: "blur(8px)" }}
-              animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, scale: 0.96, y: 10, filter: "blur(6px)" }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[460px] rounded-[28px] border border-black/[0.06] bg-white p-6 shadow-[0_24px_64px_rgba(0,0,0,0.22)]"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="relative h-[50px] w-[50px] shrink-0">
-                    <Image
-                      src={selectedRequest.avatarSrc}
-                      alt={selectedRequest.investorName}
-                      width={100}
-                      height={100}
-                      sizes="50px"
-                      className="h-[50px] w-[50px] rounded-full object-cover ring-2 ring-[#F2F4F7]"
-                    />
-                    <span className="absolute -left-1 -top-0.5 block h-[14px] w-[20px] overflow-hidden rounded-[3px] ring-[1.5px] ring-white">
-                      <CountryFlagBadge code={selectedRequest.country} />
-                    </span>
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <h3 className="text-[17px] font-semibold text-[#111111]">
-                        {selectedRequest.investorName}
-                      </h3>
-                      <VerifiedSealIcon />
-                    </div>
-                    <p className="text-[13px] font-medium text-[#787878]">
-                      {selectedRequest.countryLabel} · {selectedRequest.postedAgo}
-                    </p>
-                  </div>
-                </div>
-
+            {Array.from({ length: maxIndex + 1 }).map((_, dotIdx) => {
+              const isCurrent = dotIdx === clampedIndex;
+              return (
                 <button
+                  key={dotIdx}
                   type="button"
-                  onClick={() => setSelectedRequest(null)}
-                  aria-label="Close request details"
-                  className="flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-full bg-[#F3F4F6] text-[#52525B] transition-colors hover:bg-[#131515] hover:text-white"
+                  aria-label={`Go to request slide ${dotIdx + 1}`}
+                  aria-current={isCurrent ? "true" : undefined}
+                  onClick={() => setSlideIndex(dotIdx)}
+                  className={`h-[7px] cursor-pointer rounded-full transition-all duration-300 ${
+                    isCurrent
+                      ? "w-7 bg-[#00C2CB]"
+                      : "w-[7px] bg-black/[0.15] hover:bg-black/[0.32]"
+                  }`}
+                />
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={canNext ? goNext : () => setSlideIndex(0)}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[12.5px] font-medium text-[#5C6060] shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-colors hover:border-[#00C2CB]/40 hover:text-[#111111]"
+          >
+            <span>
+              {canNext
+                ? "Swipe or use arrows to browse more"
+                : "Back to first requests"}
+            </span>
+            <span aria-hidden="true" className="text-[#00B2BA]">
+              {canNext ? "→" : "←"}
+            </span>
+          </button>
+        </div>
+      )}
+
+      {/* Refined Request Details Modal (Portaled to document.body at z-[80] so it cleanly overlays Header & blur) */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {selectedRequest && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setSelectedRequest(null)}
+                className="fixed inset-0 z-[80] flex items-center justify-center bg-black/50 p-4 backdrop-blur-md min-[600px]:p-6"
+              >
+                <motion.div
+                  data-lenis-prevent
+                  initial={{ opacity: 0, scale: 0.94, y: 16, filter: "blur(8px)" }}
+                  animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, scale: 0.96, y: 10, filter: "blur(6px)" }}
+                  transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="max-h-[88vh] w-full max-w-[490px] overflow-y-auto rounded-[26px] border border-black/[0.06] bg-white p-5 shadow-[0_28px_72px_rgba(0,0,0,0.28)] min-[600px]:p-6"
                 >
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path
-                      d="M4 4l8 8M12 4l-8 8"
-                      stroke="currentColor"
-                      strokeWidth="1.9"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </button>
-              </div>
+                  {/* Modal Header */}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="relative h-[48px] w-[48px] shrink-0">
+                        <Image
+                          src={selectedRequest.avatarSrc}
+                          alt={selectedRequest.investorName}
+                          width={100}
+                          height={100}
+                          sizes="48px"
+                          className="h-[48px] w-[48px] rounded-full object-cover ring-2 ring-[#F2F4F7]"
+                        />
+                        <span className="absolute -left-1 -top-0.5 block h-[14px] w-[20px] overflow-hidden rounded-[3px] ring-[1.5px] ring-white">
+                          <CountryFlagBadge code={selectedRequest.country} />
+                        </span>
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-1.5">
+                          <h3 className="text-[16.5px] font-semibold tracking-[-0.02em] text-[#111111]">
+                            {selectedRequest.investorName}
+                          </h3>
+                          <VerifiedSealIcon />
+                        </div>
+                        <p className="mt-0.5 text-[12.5px] font-medium text-[#787878]">
+                          {selectedRequest.countryLabel} · {selectedRequest.postedAgo}
+                        </p>
+                      </div>
+                    </div>
 
-              <p className="mt-5 text-[16px] font-semibold leading-[1.48] text-[#111111]">
-                {selectedRequest.summary}
-              </p>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedRequest(null)}
+                      aria-label="Close request details"
+                      className="flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F3F4F6] text-[#52525B] transition-colors hover:bg-[#131515] hover:text-white"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path
+                          d="M4 4l8 8M12 4l-8 8"
+                          stroke="currentColor"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
 
-              <p className="mt-2.5 rounded-[14px] bg-[#F7F8FA] px-4 py-3 text-[13.5px] leading-[1.5] text-[#5C6060]">
-                <span className="font-semibold text-[#111111]">Investor Note: </span>
-                {selectedRequest.note}
-              </p>
+                  {/* Request Summary & Investor Note */}
+                  <p className="mt-4 text-[15px] font-semibold leading-[1.46] tracking-[-0.015em] text-[#111111] min-[600px]:text-[15.5px]">
+                    {selectedRequest.summary}
+                  </p>
 
-              <div className="mt-4 grid grid-cols-2 gap-2.5 text-[13px]">
-                <div className="rounded-[14px] border border-black/[0.05] bg-[#FAFAFA] px-3.5 py-2.5">
-                  <p className="text-[#8E939A]">Budget Range</p>
-                  <p className="mt-0.5 font-semibold text-[#111111]">
-                    {selectedRequest.budget}
+                  <p className="mt-2.5 rounded-[14px] bg-[#F7F8FA] px-3.5 py-2.5 text-[13px] leading-[1.48] text-[#5C6060]">
+                    <span className="font-semibold text-[#111111]">Investor Note: </span>
+                    {selectedRequest.note}
                   </p>
-                </div>
-                <div className="rounded-[14px] border border-black/[0.05] bg-[#FAFAFA] px-3.5 py-2.5">
-                  <p className="text-[#8E939A]">Payment Structure</p>
-                  <p className="mt-0.5 font-semibold text-[#111111]">
-                    {selectedRequest.preferredPlan}
-                  </p>
-                </div>
-                <div className="rounded-[14px] border border-black/[0.05] bg-[#FAFAFA] px-3.5 py-2.5">
-                  <p className="text-[#8E939A]">Target Areas</p>
-                  <p className="mt-0.5 font-semibold text-[#111111]">
-                    {selectedRequest.communities.join(", ")}
-                  </p>
-                </div>
-                <div className="rounded-[14px] border border-black/[0.05] bg-[#FAFAFA] px-3.5 py-2.5">
-                  <p className="text-[#8E939A]">Active Proposals</p>
-                  <p className="mt-0.5 font-semibold text-[#00A5B0]">
-                    {selectedRequest.offersCount} verified agent offers
-                  </p>
-                </div>
-              </div>
 
-              <div className="mt-6 flex flex-col gap-2.5 min-[460px]:flex-row">
-                <Link
-                  href="/QR"
-                  className="flex h-[46px] flex-1 items-center justify-center rounded-full bg-[#131515] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-black"
-                >
-                  Send Offer in Duseat App
-                </Link>
-                <a
-                  href={DUSEAT_LINKS.appStore}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-[46px] items-center justify-center rounded-full border border-black/[0.1] bg-white px-5 text-[14px] font-medium text-[#131515] transition-colors hover:bg-[#F5F5F7]"
-                >
-                  Get App
-                </a>
-              </div>
-            </motion.div>
-          </motion.div>
+                  {/* Proportional 3-Column Core Specs (zero overflow on mobile) */}
+                  <div className="mt-4 grid grid-cols-[1.32fr_0.92fr_0.76fr] gap-2">
+                    <div className="rounded-[14px] border border-black/[0.05] bg-[#FAFAFA] px-2.5 py-2.5 min-[600px]:px-3">
+                      <p className="text-[11px] text-[#8E939A] min-[600px]:text-[11.5px]">Budget</p>
+                      <p className="mt-0.5 whitespace-nowrap text-[12px] font-semibold tracking-[-0.02em] text-[#111111] min-[600px]:text-[13px]">
+                        {selectedRequest.budget}
+                      </p>
+                    </div>
+                    <div className="rounded-[14px] border border-black/[0.05] bg-[#FAFAFA] px-2.5 py-2.5 min-[600px]:px-3">
+                      <p className="text-[11px] text-[#8E939A] min-[600px]:text-[11.5px]">Purpose</p>
+                      <p className="mt-0.5 whitespace-nowrap text-[12px] font-semibold text-[#111111] min-[600px]:text-[13px]">
+                        {selectedRequest.type}
+                      </p>
+                    </div>
+                    <div className="rounded-[14px] border border-black/[0.05] bg-[#FAFAFA] px-2.5 py-2.5 min-[600px]:px-3">
+                      <p className="text-[11px] text-[#8E939A] min-[600px]:text-[11.5px]">Handover</p>
+                      <p className="mt-0.5 whitespace-nowrap text-[12px] font-semibold text-[#111111] min-[600px]:text-[13px]">
+                        {selectedRequest.method}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Full-Width Structured Rows */}
+                  <div className="mt-2.5 space-y-2 text-[13px]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-black/[0.05] bg-[#FAFAFA] px-3.5 py-2.5">
+                      <span className="text-[12px] text-[#8E939A]">Target Areas</span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {selectedRequest.communities.map((area) => (
+                          <span
+                            key={area}
+                            className="rounded-full bg-white px-2.5 py-0.5 text-[12px] font-semibold text-[#111111] ring-1 ring-black/[0.06]"
+                          >
+                            {area}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-black/[0.05] bg-[#FAFAFA] px-3.5 py-2.5">
+                      <span className="text-[12px] text-[#8E939A]">Payment Plan</span>
+                      <span className="font-semibold text-[#111111]">
+                        {selectedRequest.preferredPlan}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 rounded-[14px] border border-[#00C2CB]/20 bg-[#F0FDFE] px-3.5 py-2.5">
+                      <span className="text-[12px] font-medium text-[#008C94]">
+                        Active Proposals
+                      </span>
+                      <span className="font-semibold text-[#00A5B0]">
+                        {selectedRequest.offersCount} verified agent offers
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Action Buttons (proper 44px height on both mobile flex-col & desktop flex-row) */}
+                  <div className="mt-5 flex flex-col gap-2.5 min-[440px]:flex-row">
+                    <Link
+                      href="/QR"
+                      className="flex h-[44px] w-full shrink-0 items-center justify-center rounded-full bg-[#00C2CB] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#00B1B9] min-[440px]:w-auto min-[440px]:flex-1"
+                    >
+                      Send Offer in Duseat App
+                    </Link>
+                    <a
+                      href={DUSEAT_LINKS.appStore}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex h-[44px] w-full shrink-0 items-center justify-center rounded-full border border-black/[0.1] bg-white px-5 text-[14px] font-medium text-[#131515] transition-colors hover:bg-[#F5F5F7] min-[440px]:w-auto"
+                    >
+                      Get App
+                    </a>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }
