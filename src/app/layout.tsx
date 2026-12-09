@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { ProgressiveViewportBlur } from "@/components/ProgressiveViewportBlur";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
 const inter = Inter({
@@ -38,19 +39,30 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('duseat-theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.dataset.theme='dark';}else{document.documentElement.classList.remove('dark');document.documentElement.dataset.theme='light';}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${alsHauss.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${alsHauss.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="font-sans antialiased selection:bg-[#00C2CB]/20 selection:text-[#00A7AF]">
-        <SmoothScrollProvider>
-          {children}
-          <ProgressiveViewportBlur />
-          <ScrollToTopButton />
-        </SmoothScrollProvider>
+        <ThemeProvider>
+          <SmoothScrollProvider>
+            {children}
+            <ProgressiveViewportBlur />
+            <ScrollToTopButton />
+          </SmoothScrollProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

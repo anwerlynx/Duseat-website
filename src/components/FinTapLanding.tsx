@@ -16,22 +16,25 @@ import { SecurityShowcase } from "./SecurityShowcase";
 import { DarkBentoSection } from "./DarkBentoSection";
 import { DiscoverFooterSection } from "./DiscoverFooterSection";
 import { FloatingCloudAccent } from "./FloatingClouds";
+import { useTheme } from "./ThemeProvider";
 
 export function FinTapLanding() {
-  const darkZoneRef = useRef<HTMLDivElement>(null);
-  const [isDark, setIsDark] = useState(false);
+  const { isDarkTheme } = useTheme();
+  const lowerZoneRef = useRef<HTMLDivElement>(null);
+  const [inLowerZone, setInLowerZone] = useState(false);
 
   useEffect(() => {
-    const el = darkZoneRef.current;
+    const el = lowerZoneRef.current;
     if (!el) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsDark(entry.isIntersecting);
+        setInLowerZone(entry.isIntersecting);
       },
       {
         threshold: 0,
-        rootMargin: "0px 0px -15% 0px",
+        // Wait until the lower showcase rises well into the viewport so FAQ stays crisp
+        rootMargin: "-12% 0px -42% 0px",
       }
     );
 
@@ -39,25 +42,39 @@ export function FinTapLanding() {
     return () => observer.disconnect();
   }, []);
 
+  /**
+   * Signature inverted contrast polarity:
+   * - Light Mode: Upper Zone = Light (#FCFCFC)  -->  Lower Zone = Dark (#00010A)
+   * - Dark Mode:  Upper Zone = Dark  (#060911)  -->  Lower Zone = Light (#F5F7FA)
+   */
+  const canvasIsDark = isDarkTheme ? !inLowerZone : inLowerZone;
+  const activeCanvasBg = isDarkTheme
+    ? inLowerZone
+      ? "#F5F7FA"
+      : "#060911"
+    : inLowerZone
+      ? "#00010A"
+      : "#FCFCFC";
+
   useEffect(() => {
     document.body.style.transition =
       "background-color 450ms cubic-bezier(0.22, 1, 0.36, 1)";
-    document.body.style.backgroundColor = isDark ? "#00010A" : "#FCFCFC";
+    document.body.style.backgroundColor = activeCanvasBg;
     return () => {
-      document.body.style.backgroundColor = "#FCFCFC";
+      document.body.style.backgroundColor = isDarkTheme ? "#060911" : "#FCFCFC";
     };
-  }, [isDark]);
+  }, [activeCanvasBg, isDarkTheme]);
 
   return (
     <div
-      style={{ backgroundColor: isDark ? "#00010A" : "#FCFCFC" }}
+      style={{ backgroundColor: activeCanvasBg }}
       className="relative min-h-screen w-full overflow-x-clip transition-colors duration-500 ease-out"
     >
-      {/* Sticky Light/Dark Adaptive Header + Mobile Bottom Download Pill */}
-      <Header isDark={isDark} heroDarkTop showMobileFloatingCta />
+      {/* Sticky Adaptive Chrom Glass Header with Framer Theme Toggle */}
+      <Header isDark={canvasIsDark} heroDarkTop showMobileFloatingCta />
 
       <main className="relative z-10 w-full">
-        {/* LIGHT ZONE */}
+        {/* UPPER ZONE (Light in Light Mode, Obsidian Dark in Dark Mode) */}
         <div className="relative w-full">
           <HeroStatsSection />
           <PartnerTicker />
@@ -71,14 +88,14 @@ export function FinTapLanding() {
           <PricingSection />
           <LatestInsightsSection />
           <FloatingCloudAccent variant="split-right" />
-          <FaqSection />
+          <FaqSection canvasIsDark={canvasIsDark} />
         </div>
 
-        {/* DARK ZONE (Triggers #FCFCFC -> #00010A theme transition) */}
-        <div ref={darkZoneRef} className="relative w-full">
-          <SecurityShowcase />
-          <DarkBentoSection />
-          <DiscoverFooterSection />
+        {/* LOWER CONTRAST ZONE (Dark in Light Mode, Crisp Light in Dark Mode!) */}
+        <div ref={lowerZoneRef} className="relative w-full">
+          <SecurityShowcase inverted={isDarkTheme} />
+          <DarkBentoSection inverted={isDarkTheme} />
+          <DiscoverFooterSection inverted={isDarkTheme} />
         </div>
       </main>
     </div>

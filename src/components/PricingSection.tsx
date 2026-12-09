@@ -43,10 +43,10 @@ export function PricingSection() {
       {/* Chrom Two-Tone Heading */}
       <SmoothReveal className="mx-auto mb-14 flex max-w-[660px] flex-col items-center text-center">
         <h2 className="text-[38px] font-semibold leading-[1.12] tracking-[-0.04em] min-[810px]:text-[48px] min-[1200px]:text-[54px]">
-          <span className="block text-[#A0A0A0]">Choose the</span>
-          <span className="block text-[#141414]">Perfect Plan for You</span>
+          <span className="block text-[#A0A0A0] dark:text-white/45">Choose the</span>
+          <span className="block text-[#141414] dark:text-white">Perfect Plan for You</span>
         </h2>
-        <p className="mt-4 text-[16px] font-medium leading-[1.45] tracking-[-0.02em] text-[#757575] min-[810px]:text-[17px]">
+        <p className="mt-4 text-[16px] font-medium leading-[1.45] tracking-[-0.02em] text-[#757575] dark:text-white/60 min-[810px]:text-[17px]">
           100% free for investors. Flexible monthly agent subscriptions built
           for UAE real estate professionals.
         </p>
@@ -68,17 +68,17 @@ export function PricingSection() {
                 ease: [0.22, 1, 0.36, 1],
               }}
               whileHover={{ y: -4, transition: CARD_SPRING }}
-              className={`relative flex flex-col overflow-hidden rounded-[32px] p-0 ${
+              className={`relative flex flex-col overflow-hidden rounded-[32px] p-0 transition-colors duration-300 ${
                 plan.highlighted
-                  ? "bg-white shadow-[0_14px_40px_rgba(0,194,203,0.16)] ring-1 ring-[#00C2CB]/30"
-                  : "bg-[#F5F5F5] ring-1 ring-black/[0.04]"
+                  ? "bg-white shadow-[0_14px_40px_rgba(0,194,203,0.16)] ring-1 ring-[#00C2CB]/30 dark:bg-[#0D1422] dark:shadow-[0_18px_44px_rgba(0,194,203,0.18)] dark:ring-[#00C2CB]/45"
+                  : "bg-[#F5F5F5] ring-1 ring-black/[0.04] dark:bg-[#0D121F] dark:ring-white/[0.08]"
               }`}
             >
-              {/* Chrom Highlighted Top Glow Orb (#0AB7F9, blur 52px) */}
+              {/* Chrom Highlighted Top Glow Orb (#00C2CB) */}
               {plan.highlighted && (
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -left-8 -top-20 h-[220px] w-[260px] rounded-full bg-[#00C2CB] opacity-90 blur-[44px]"
+                  className="pointer-events-none absolute -left-8 -top-20 h-[220px] w-[260px] rounded-full bg-[#00C2CB] opacity-90 blur-[44px] dark:opacity-75"
                 />
               )}
 
@@ -86,54 +86,50 @@ export function PricingSection() {
               <div className="relative z-10 flex h-[54px] items-center justify-between px-6">
                 <h3
                   className={`text-[17px] font-medium tracking-[-0.02em] ${
-                    plan.highlighted ? "text-white" : "text-[#808080]"
+                    plan.highlighted
+                      ? "text-white"
+                      : "text-[#808080] dark:text-white/60"
                   }`}
                 >
                   {plan.name}
                 </h3>
                 {plan.badge && (
-                  <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-[#0284C7] shadow-[0_2px_8px_rgba(10,183,249,0.22)]">
+                  <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-[#008C94] shadow-[0_2px_8px_rgba(0,194,203,0.22)]">
                     {plan.badge}
                   </span>
                 )}
               </div>
 
-              {/* Chrom Inner Rounded White Card */}
+              {/* Chrom Inner Rounded Card */}
               <div
-                style={
+                className={`relative z-10 flex flex-1 flex-col justify-between rounded-[32px] p-3 transition-colors duration-300 ${
                   plan.highlighted
-                    ? {
-                        background:
-                          "linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgb(255, 255, 255) 18%)",
-                      }
-                    : undefined
-                }
-                className={`relative z-10 flex flex-1 flex-col justify-between rounded-[32px] p-3 ${
-                  plan.highlighted ? "" : "bg-white"
+                    ? "bg-white/90 dark:bg-[#121A2B]/92"
+                    : "bg-white dark:bg-[#131928]"
                 }`}
               >
                 <div>
                   {/* Description */}
-                  <p className="min-h-[44px] px-3 pb-4 pt-3 text-[14px] font-medium leading-[1.45] tracking-[-0.02em] text-[#6E6E73]">
+                  <p className="min-h-[44px] px-3 pb-4 pt-3 text-[14px] font-medium leading-[1.45] tracking-[-0.02em] text-[#6E6E73] dark:text-white/60">
                     {plan.description}
                   </p>
 
                   {/* Chrom Recessed Price + Pill CTA Box */}
                   <div
-                    className={`rounded-[24px] p-4 ${
+                    className={`rounded-[24px] p-4 transition-colors duration-300 ${
                       plan.highlighted
-                        ? "border border-black/[0.05] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
-                        : "bg-[#F5F5F5]"
+                        ? "border border-black/[0.05] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] dark:border-white/[0.08] dark:bg-[#0B101C]"
+                        : "bg-[#F5F5F5] dark:bg-[#0B101C]"
                     }`}
                   >
                     <div className="flex items-center gap-2 px-1">
-                      <span className="text-[18px] font-semibold text-[#9A9A9A]">
+                      <span className="text-[18px] font-semibold text-[#9A9A9A] dark:text-white/45">
                         AED
                       </span>
-                      <span className="text-[40px] font-bold leading-none tracking-[-0.04em] text-[#141414]">
+                      <span className="text-[40px] font-bold leading-none tracking-[-0.04em] text-[#141414] dark:text-white">
                         {numericPrice}
                       </span>
-                      <span className="flex flex-col text-[11px] font-medium leading-[1.2] text-[#8E8E93]">
+                      <span className="flex flex-col text-[11px] font-medium leading-[1.2] text-[#8E8E93] dark:text-white/45">
                         <span>UAE</span>
                         <span>/month</span>
                       </span>
@@ -143,8 +139,8 @@ export function PricingSection() {
                       href="/QR"
                       className={`mt-5 inline-flex h-[48px] w-full items-center justify-center rounded-full text-[15px] font-medium tracking-[-0.02em] transition-all duration-150 active:scale-[0.98] ${
                         plan.highlighted
-                          ? "bg-[#F5F5F5] text-[#141414] hover:bg-[#00C2CB] hover:text-white"
-                          : "bg-[#1C1C1E] text-white hover:bg-[#000000]"
+                          ? "bg-[#F5F5F5] text-[#141414] hover:bg-[#00C2CB] hover:text-white dark:bg-[#00C2CB] dark:text-white dark:hover:bg-[#00B1B9]"
+                          : "bg-[#1C1C1E] text-white hover:bg-[#000000] dark:bg-white dark:text-[#0B0F1A] dark:hover:bg-white/90"
                       }`}
                     >
                       {plan.ctaLabel}
@@ -156,7 +152,7 @@ export function PricingSection() {
                     {plan.features.map((feat) => (
                       <li
                         key={feat}
-                        className="flex items-start gap-2.5 text-[14px] font-medium leading-[1.35] tracking-[-0.02em] text-[#4A4A4F]"
+                        className="flex items-start gap-2.5 text-[14px] font-medium leading-[1.35] tracking-[-0.02em] text-[#4A4A4F] dark:text-white/75"
                       >
                         <ChromCheckIcon />
                         <span>{feat}</span>

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Header } from "./Header";
 import { HabitlineFooter } from "./HabitlineFooter";
+import { useTheme } from "./ThemeProvider";
 import { DUSEAT_LINKS } from "@/data/content";
 
 interface SubpageShellProps {
@@ -42,24 +43,31 @@ function GooglePlayColorIcon() {
 }
 
 export function SubpageShell({ children }: SubpageShellProps) {
+  const { isDarkTheme } = useTheme();
+
   return (
-    <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-[#FCFCFC] text-[#111111]">
-      <Header isDark={false} />
+    <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-[#FCFCFC] text-[#111111] transition-colors duration-500 dark:bg-[#060911] dark:text-white">
+      <Header isDark={isDarkTheme} />
 
-      <main className="flex-1 pt-24 min-[810px]:pt-28">{children}</main>
+      <main className="subpage-main flex-1 pt-24 min-[810px]:pt-28">{children}</main>
 
-      {/* Plandex Reference Full-Bleed Black App CTA (490px Desktop, architectural subtle grid + rising Duseat iPhone) */}
+      {/* Plandex Reference Full-Bleed Contrast CTA (Black in Light Mode, Crisp Porcelain Light in Dark Mode!) */}
       <section
         aria-label="Download Duseat App"
-        className="relative mt-20 w-full overflow-hidden bg-black text-white min-[900px]:h-[490px]"
+        className={`relative mt-20 w-full overflow-hidden transition-colors duration-500 min-[900px]:h-[490px] ${
+          isDarkTheme
+            ? "bg-[#F5F7FA] text-[#111111]"
+            : "bg-black text-white"
+        }`}
       >
-        {/* Subtle Plandex architectural grid lines fading into pure black */}
+        {/* Subtle Plandex architectural grid lines */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(255,255,255,0.065) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.065) 1px, transparent 1px)",
+            backgroundImage: isDarkTheme
+              ? "linear-gradient(to right, rgba(15,23,42,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.06) 1px, transparent 1px)"
+              : "linear-gradient(to right, rgba(255,255,255,0.065) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.065) 1px, transparent 1px)",
             backgroundSize: "48px 48px",
             maskImage:
               "radial-gradient(ellipse 68% 82% at 62% 52%, black 22%, transparent 82%)",
@@ -71,17 +79,25 @@ export function SubpageShell({ children }: SubpageShellProps) {
         <div className="relative z-10 mx-auto flex h-full w-full max-w-[1100px] flex-col items-center justify-between px-5 pt-16 text-center min-[810px]:px-10 min-[900px]:flex-row min-[900px]:items-center min-[900px]:pt-0 min-[900px]:text-left">
           {/* Left Copy & Official Store Badges */}
           <div className="flex max-w-[460px] flex-col items-center min-[900px]:items-start">
-            <h2 className="text-[32px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#F2F2F2] min-[900px]:text-[36px]">
+            <h2
+              className={`text-[32px] font-semibold leading-[1.2] tracking-[-0.025em] min-[900px]:text-[36px] ${
+                isDarkTheme ? "text-[#111111]" : "text-[#F2F2F2]"
+              }`}
+            >
               <span className="block">Start free on iOS &amp; Android.</span>
               <span className="block">Download Duseat today.</span>
             </h2>
 
-            <p className="mt-4 max-w-[420px] text-[16px] font-medium leading-[1.45] tracking-[-0.01em] text-white/65 min-[900px]:text-[17px]">
+            <p
+              className={`mt-4 max-w-[420px] text-[16px] font-medium leading-[1.45] tracking-[-0.01em] min-[900px]:text-[17px] ${
+                isDarkTheme ? "text-[#5C6470]" : "text-white/65"
+              }`}
+            >
               Connect with RERA-verified UAE agents — post your requirements
               once and receive tailored offers with zero cold calls.
             </p>
 
-            {/* Plandex Exact Blue App Store + White Google Play Badges */}
+            {/* App Store + Google Play Badges */}
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3 min-[900px]:justify-start">
               <a
                 href={DUSEAT_LINKS.appStore}
@@ -111,14 +127,26 @@ export function SubpageShell({ children }: SubpageShellProps) {
                 href={DUSEAT_LINKS.googlePlay}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-[49px] items-center gap-2.5 rounded-[12px] bg-white px-4 text-[#111111] transition-all hover:bg-white/90 active:scale-[0.98]"
+                className={`inline-flex h-[49px] items-center gap-2.5 rounded-[12px] px-4 transition-all active:scale-[0.98] ${
+                  isDarkTheme
+                    ? "bg-[#111111] text-white hover:bg-black"
+                    : "bg-white text-[#111111] hover:bg-white/90"
+                }`}
               >
                 <GooglePlayColorIcon />
                 <span className="flex flex-col text-left leading-none">
-                  <span className="text-[10px] font-medium tracking-[-0.01em] text-[#52525B]">
+                  <span
+                    className={`text-[10px] font-medium tracking-[-0.01em] ${
+                      isDarkTheme ? "text-white/70" : "text-[#52525B]"
+                    }`}
+                  >
                     Get it on
                   </span>
-                  <span className="mt-[2px] text-[15px] font-semibold tracking-[-0.02em] text-[#111111]">
+                  <span
+                    className={`mt-[2px] text-[15px] font-semibold tracking-[-0.02em] ${
+                      isDarkTheme ? "text-white" : "text-[#111111]"
+                    }`}
+                  >
                     Google Play
                   </span>
                 </span>
@@ -126,7 +154,7 @@ export function SubpageShell({ children }: SubpageShellProps) {
             </div>
           </div>
 
-          {/* Right Rising Duseat iPhone (Plandex exact 284px visible bezel starting 42px from top, clipping flush at bottom) */}
+          {/* Right Rising Duseat iPhone */}
           <motion.div
             initial={{ opacity: 0.001, y: 36, filter: "blur(8px)" }}
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}

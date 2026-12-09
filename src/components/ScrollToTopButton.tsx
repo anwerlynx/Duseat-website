@@ -91,12 +91,16 @@ export function ScrollToTopButton() {
       if (window.scrollY > 420) {
         probeTheme();
         if (settleTimer) window.clearTimeout(settleTimer);
-        settleTimer = window.setTimeout(probeTheme, 320);
+        settleTimer = window.setTimeout(probeTheme, 520);
       }
     });
     bodyObserver.observe(document.body, {
       attributes: true,
       attributeFilter: ["style", "class"],
+    });
+    bodyObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class", "data-theme"],
     });
 
     updateState();

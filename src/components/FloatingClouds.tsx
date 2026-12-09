@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 
 interface CloudBandProps {
   variant: "horizon" | "split-left" | "split-right" | "footer-mist";
+  darkFooter?: boolean;
   className?: string;
 }
 
@@ -13,7 +14,11 @@ interface CloudBandProps {
  * Ethereal drifting clouds inspired by Habitline.
  * Pure decorative GPU-accelerated parallax layers (pointer-events-none, aria-hidden).
  */
-export function FloatingCloudAccent({ variant, className = "" }: CloudBandProps) {
+export function FloatingCloudAccent({
+  variant,
+  darkFooter = false,
+  className = "",
+}: CloudBandProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -29,7 +34,7 @@ export function FloatingCloudAccent({ variant, className = "" }: CloudBandProps)
       <div
         ref={ref}
         aria-hidden="true"
-        className={`pointer-events-none relative -my-12 h-[150px] w-full overflow-hidden select-none min-[810px]:-my-16 min-[810px]:h-[210px] ${className}`}
+        className={`pointer-events-none relative -my-12 h-[150px] w-full overflow-hidden select-none transition-opacity duration-500 dark:opacity-20 min-[810px]:-my-16 min-[810px]:h-[210px] ${className}`}
       >
         <motion.div
           style={{ x: driftLeft, y: slowY }}
@@ -67,7 +72,7 @@ export function FloatingCloudAccent({ variant, className = "" }: CloudBandProps)
       <div
         ref={ref}
         aria-hidden="true"
-        className={`pointer-events-none relative -my-14 h-[140px] w-full overflow-hidden select-none min-[810px]:-my-20 min-[810px]:h-[200px] ${className}`}
+        className={`pointer-events-none relative -my-14 h-[140px] w-full overflow-hidden select-none transition-opacity duration-500 dark:opacity-20 min-[810px]:-my-20 min-[810px]:h-[200px] ${className}`}
       >
         <motion.div
           style={{ x: driftLeft }}
@@ -104,7 +109,7 @@ export function FloatingCloudAccent({ variant, className = "" }: CloudBandProps)
       <div
         ref={ref}
         aria-hidden="true"
-        className={`pointer-events-none relative -my-12 h-[140px] w-full overflow-hidden select-none min-[810px]:-my-16 min-[810px]:h-[190px] ${className}`}
+        className={`pointer-events-none relative -my-12 h-[140px] w-full overflow-hidden select-none transition-opacity duration-500 dark:opacity-20 min-[810px]:-my-16 min-[810px]:h-[190px] ${className}`}
       >
         <motion.div
           style={{ x: driftRight }}
@@ -136,11 +141,25 @@ export function FloatingCloudAccent({ variant, className = "" }: CloudBandProps)
     );
   }
 
-  // footer-mist: Soft Habitline panoramic cloud bank rising from the white footer into the dark prefooter
+  // footer-mist: Soft Habitline panoramic cloud bank rising from the footer into the prefooter
+  const cloudFilterClass = darkFooter
+    ? "invert brightness-[0.08] contrast-125 opacity-95"
+    : "";
+
   return (
     <div
       ref={ref}
       aria-hidden="true"
+      style={
+        darkFooter
+          ? {
+              maskImage:
+                "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 44%, rgb(0, 0, 0) 100%)",
+              WebkitMaskImage:
+                "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 44%, rgb(0, 0, 0) 100%)",
+            }
+          : undefined
+      }
       className={`pointer-events-none absolute inset-x-0 -top-[92px] z-20 h-[124px] overflow-hidden select-none min-[810px]:-top-[132px] min-[810px]:h-[172px] ${className}`}
     >
       {/* Left & Right secondary cloud wisps for continuous fullness across wide viewports */}
@@ -154,7 +173,7 @@ export function FloatingCloudAccent({ variant, className = "" }: CloudBandProps)
           width={812}
           height={470}
           sizes="56vw"
-          className="h-full w-full object-cover object-top"
+          className={`h-full w-full object-cover object-top transition-[filter] duration-500 ${cloudFilterClass}`}
         />
       </motion.div>
 
@@ -168,7 +187,7 @@ export function FloatingCloudAccent({ variant, className = "" }: CloudBandProps)
           width={749}
           height={448}
           sizes="56vw"
-          className="h-full w-full object-cover object-top"
+          className={`h-full w-full object-cover object-top transition-[filter] duration-500 ${cloudFilterClass}`}
         />
       </motion.div>
 
@@ -183,16 +202,17 @@ export function FloatingCloudAccent({ variant, className = "" }: CloudBandProps)
           width={1800}
           height={354}
           sizes="116vw"
-          className="h-full w-full object-cover object-top"
+          className={`h-full w-full object-cover object-top transition-[filter] duration-500 ${cloudFilterClass}`}
         />
       </motion.div>
 
-      {/* Soft pure-white base feather so cloud bottoms melt seamlessly into footer bg-white */}
+      {/* Soft base feather so cloud bottoms melt seamlessly into the active footer background */}
       <div
-        className="absolute inset-x-0 bottom-0 h-[54%]"
+        className="absolute inset-x-0 bottom-0 h-[48%] transition-all duration-500"
         style={{
-          background:
-            "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 55%, rgb(255, 255, 255) 100%)",
+          background: darkFooter
+            ? "linear-gradient(180deg, rgba(7, 10, 18, 0) 0%, rgba(7, 10, 18, 0.72) 55%, rgb(7, 10, 18) 100%)"
+            : "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 55%, rgb(255, 255, 255) 100%)",
         }}
       />
     </div>

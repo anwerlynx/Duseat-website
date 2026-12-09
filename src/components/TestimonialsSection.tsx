@@ -17,7 +17,7 @@ const DRAG_TRANSITION = {
 
 function TestimonialCard({ item }: { item: TestimonialItem }) {
   return (
-    <article className="fintap-card-shadow flex w-[340px] shrink-0 flex-col rounded-[16px] bg-white p-5 min-[810px]:w-[400px]">
+    <article className="fintap-card-shadow flex w-[340px] shrink-0 flex-col rounded-[16px] bg-white p-5 transition-colors duration-300 dark:bg-[#0F1422] min-[810px]:w-[400px]">
       <div className="flex items-center gap-3">
         <Image
           src={item.avatarSrc}
@@ -26,18 +26,18 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
           height={item.avatarHeight}
           sizes="44px"
           priority
-          className="h-[44px] w-[44px] shrink-0 rounded-full object-cover"
+          className="h-[44px] w-[44px] shrink-0 rounded-full object-cover ring-1 ring-black/[0.06] dark:ring-white/10"
         />
         <div className="min-w-0">
-          <p className="truncate text-[16px] font-medium leading-[1.35] tracking-[-0.03em] text-[#0C0C0C]">
+          <p className="truncate text-[16px] font-medium leading-[1.35] tracking-[-0.03em] text-[#0C0C0C] dark:text-white">
             {item.name}
           </p>
-          <p className="truncate text-[14px] font-normal leading-[1.2] tracking-[-0.02em] text-[#7A7A7A]">
+          <p className="truncate text-[14px] font-normal leading-[1.2] tracking-[-0.02em] text-[#7A7A7A] dark:text-white/50">
             {item.role}
           </p>
         </div>
       </div>
-      <p className="mt-3.5 text-[15px] font-medium leading-[1.4] tracking-[-0.02em] text-[#595959]">
+      <p className="mt-3.5 text-[15px] font-medium leading-[1.4] tracking-[-0.02em] text-[#595959] dark:text-white/75">
         {item.text}
       </p>
     </article>

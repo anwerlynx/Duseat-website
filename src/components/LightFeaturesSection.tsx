@@ -99,7 +99,7 @@ function PlandexControlRow({
         whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
         viewport={{ once: true, amount: 0.16 }}
         transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-        className={`relative flex h-[350px] w-full max-w-[400px] shrink-0 items-start justify-center overflow-hidden rounded-[36px] min-[810px]:h-[400px] min-[810px]:w-[400px] min-[810px]:rounded-[40px] ${
+        className={`relative flex h-[350px] w-full max-w-[400px] shrink-0 items-start justify-center overflow-hidden rounded-[36px] dark:ring-1 dark:ring-white/12 min-[810px]:h-[400px] min-[810px]:w-[400px] min-[810px]:rounded-[40px] ${
           imageOnLeft ? "min-[900px]:order-1" : "min-[900px]:order-2"
         }`}
         style={{
@@ -147,10 +147,10 @@ function PlandexControlRow({
           imageOnLeft ? "min-[900px]:order-2" : "min-[900px]:order-1"
         }`}
       >
-        <h3 className="text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-black min-[810px]:text-[26px]">
+        <h3 className="text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-black dark:text-white min-[810px]:text-[26px]">
           {row.heading}
         </h3>
-        <p className="text-[16px] font-medium leading-[1.4] tracking-[-0.03em] text-[#787878]">
+        <p className="text-[16px] font-medium leading-[1.4] tracking-[-0.03em] text-[#787878] dark:text-white/60">
           {row.body}
         </p>
       </motion.div>
@@ -167,12 +167,12 @@ export function LightFeaturesSection() {
     >
       {/* Plandex Exact Header (Pill + Two-Tone H2) */}
       <SmoothReveal className="flex flex-col items-center text-center">
-        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#787878]">
+        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#787878] dark:border-white/10 dark:bg-[#111624] dark:text-white/70">
           Duseat Club
         </span>
         <h2 className="mt-5 text-[32px] font-semibold leading-[1.2] tracking-[-0.03em] min-[810px]:text-[36px]">
-          <span className="block text-black">Put the power</span>
-          <span className="block text-[#787878]">in your hands</span>
+          <span className="block text-black dark:text-white">Put the power</span>
+          <span className="block text-[#787878] dark:text-white/50">in your hands</span>
         </h2>
       </SmoothReveal>
 

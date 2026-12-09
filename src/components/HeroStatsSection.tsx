@@ -55,7 +55,7 @@ function StorePill({ href, iconSrc, label, rating }: StorePillProps) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex h-[52px] w-full max-w-[300px] items-center justify-between rounded-full border border-black/10 bg-transparent px-4 py-2.5 transition-colors duration-150 hover:border-black/15 hover:bg-black/[0.03] active:bg-black/[0.02] min-[810px]:w-[220px] min-[1200px]:w-[260px] min-[1440px]:w-[300px]"
+      className="group flex h-[52px] w-full max-w-[300px] items-center justify-between rounded-full border border-black/10 bg-transparent px-4 py-2.5 transition-colors duration-150 hover:border-black/15 hover:bg-black/[0.03] active:bg-black/[0.02] dark:border-white/15 dark:bg-white/[0.04] dark:hover:border-white/25 dark:hover:bg-white/[0.08] min-[810px]:w-[220px] min-[1200px]:w-[260px] min-[1440px]:w-[300px]"
     >
       <span className="flex items-center gap-2.5">
         <Image
@@ -65,15 +65,15 @@ function StorePill({ href, iconSrc, label, rating }: StorePillProps) {
           height={30}
           unoptimized
           loading="eager"
-          className="h-[24px] w-[24px] shrink-0 object-contain"
+          className="h-[24px] w-[24px] shrink-0 object-contain transition-[filter] duration-300 dark:invert"
         />
-        <span className="font-hauss text-[17px] font-normal leading-[1.2] tracking-[-0.04em] text-black min-[810px]:text-[18px] min-[1440px]:text-[20px]">
+        <span className="font-hauss text-[17px] font-normal leading-[1.2] tracking-[-0.04em] text-black dark:text-white min-[810px]:text-[18px] min-[1440px]:text-[20px]">
           {label}
         </span>
       </span>
       <span className="flex items-center gap-1.5">
         <StarIcon />
-        <span className="font-hauss text-[16px] font-normal leading-none tracking-[-0.05em] text-black min-[1440px]:text-[18px]">
+        <span className="font-hauss text-[16px] font-normal leading-none tracking-[-0.05em] text-black dark:text-white min-[1440px]:text-[18px]">
           {rating}
         </span>
       </span>
@@ -229,22 +229,22 @@ export function HeroStatsSection() {
           }}
         />
 
-        {/* Exact Habitline Curved White Bowl / Circle Horizon Transition (1920x530 arc, blur 25px) */}
-        <div className="absolute -bottom-[24px] -left-[8%] right-[-8%] h-[210px] blur-[22px] min-[810px]:-bottom-[32px] min-[810px]:h-[330px] min-[810px]:blur-[26px]">
+        {/* Exact Habitline Curved Horizon Bowl Transition (#FCFCFC in Light, #060911 in Dark) */}
+        <div className="absolute -bottom-[24px] -left-[8%] right-[-8%] h-[210px] text-[#FCFCFC] blur-[22px] transition-colors duration-500 dark:text-[#060911] min-[810px]:-bottom-[32px] min-[810px]:h-[330px] min-[810px]:blur-[26px]">
           <svg
             viewBox="0 0 1920 530"
             preserveAspectRatio="none"
             className="h-full w-full"
           >
             <path
-              fill="#FCFCFC"
+              fill="currentColor"
               d="M0 0v530h1920V0C1267.73 332.947 347.537 138.728 0 0"
             />
           </svg>
         </div>
 
-        {/* Soft Dreamy White Cloud Mist gently kissing the bottom curved horizon */}
-        <div className="absolute -bottom-[14px] inset-x-[-6%] h-[110px] opacity-90 min-[810px]:h-[150px]">
+        {/* Soft Dreamy Cloud Mist gently kissing the bottom curved horizon */}
+        <div className="absolute -bottom-[14px] inset-x-[-6%] h-[110px] opacity-90 transition-opacity duration-500 dark:opacity-15 min-[810px]:h-[150px]">
           <Image
             src="/images/clouds/cloud-panoramic.webp"
             alt=""
@@ -256,14 +256,8 @@ export function HeroStatsSection() {
           />
         </div>
 
-        {/* Crisp #FCFCFC bottom melt seam so stats section transitions seamlessly */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-[72px]"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(252, 252, 252, 0) 0%, rgb(252, 252, 252) 100%)",
-          }}
-        />
+        {/* Crisp bottom melt seam matching active upper canvas (#FCFCFC light / #060911 dark) */}
+        <div className="absolute inset-x-0 bottom-0 h-[72px] bg-gradient-to-b from-transparent to-[#FCFCFC] transition-colors duration-500 dark:to-[#060911]" />
       </div>
 
       {/* Hero Copy Stage (All Elements & Proportions 100% Preserved, Crisp White over Dark Twilight Backdrop) */}
@@ -333,7 +327,7 @@ export function HeroStatsSection() {
             : "w-max gap-7 min-[1440px]:gap-10"
         }`}
       >
-        <h2 className="text-[29px] font-semibold leading-[1.3] tracking-[-0.03em] text-black min-[810px]:text-[38px] min-[1200px]:text-[44px] min-[1440px]:text-[48px] min-[1440px]:leading-[1.3]">
+        <h2 className="text-[29px] font-semibold leading-[1.3] tracking-[-0.03em] text-black transition-colors duration-300 dark:text-white min-[810px]:text-[38px] min-[1200px]:text-[44px] min-[1440px]:text-[48px] min-[1440px]:leading-[1.3]">
           <span className="block">Trusted by more than</span>
           <span className="block font-bold text-[#00C2CB]">
             10 000+ investors

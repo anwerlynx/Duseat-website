@@ -88,13 +88,13 @@ export function HowItWorksSection() {
     >
       {/* Reference Header (Pill + Two-Tone Heading) */}
       <SmoothReveal className="flex flex-col items-center text-center">
-        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#787878]">
+        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#787878] dark:border-white/10 dark:bg-[#111624] dark:text-white/70">
           How It Works
         </span>
 
         <h2 className="mt-5 max-w-[520px] text-[32px] font-semibold leading-[1.2] tracking-[-0.03em] min-[810px]:text-[36px]">
-          <span className="block text-black">How Duseat makes</span>
-          <span className="block text-[#787878]">investing simple</span>
+          <span className="block text-black dark:text-white">How Duseat makes</span>
+          <span className="block text-[#787878] dark:text-white/50">investing simple</span>
         </h2>
       </SmoothReveal>
 
@@ -111,10 +111,10 @@ export function HowItWorksSection() {
                   : "pb-[20px] pt-[34px] min-[810px]:pb-[22px] min-[810px]:pt-[38px]"
               }`}
             >
-              <h3 className="text-[18px] font-medium leading-[1.25] tracking-[-0.03em] text-black">
+              <h3 className="text-[18px] font-medium leading-[1.25] tracking-[-0.03em] text-black dark:text-white">
                 {card.title}
               </h3>
-              <p className="max-w-[280px] text-[16px] font-medium leading-[1.4] tracking-[-0.03em] text-[#787878]">
+              <p className="max-w-[280px] text-[16px] font-medium leading-[1.4] tracking-[-0.03em] text-[#787878] dark:text-white/55">
                 {card.description}
               </p>
             </div>
@@ -146,13 +146,13 @@ export function HowItWorksSection() {
                 />
               </motion.div>
 
-              {/* AppDrop soft #FAFAFA fade anchored flush to the cropped edge */}
+              {/* Soft fade anchored flush to the cropped edge matching active card surface */}
               <div
                 aria-hidden="true"
                 className={`pointer-events-none absolute inset-x-0 h-[40px] ${
                   isPhoneTop
-                    ? "top-0 bg-gradient-to-b from-[#FAFAFA] via-[#FAFAFA]/55 to-transparent"
-                    : "bottom-0 bg-gradient-to-t from-[#FAFAFA] via-[#FAFAFA]/55 to-transparent"
+                    ? "top-0 bg-gradient-to-b from-[#FAFAFA] via-[#FAFAFA]/55 to-transparent dark:from-[#0E1320] dark:via-[#0E1320]/65"
+                    : "bottom-0 bg-gradient-to-t from-[#FAFAFA] via-[#FAFAFA]/55 to-transparent dark:from-[#0E1320] dark:via-[#0E1320]/65"
                 }`}
               />
             </div>
@@ -169,7 +169,7 @@ export function HowItWorksSection() {
                 delay: (index % 2) * 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="group relative flex h-[448px] w-full flex-col items-center overflow-hidden rounded-[30px] border border-black/[0.04] bg-[#FAFAFA] min-[810px]:h-[462px]"
+              className="group relative flex h-[448px] w-full flex-col items-center overflow-hidden rounded-[30px] border border-black/[0.04] bg-[#FAFAFA] transition-colors duration-300 dark:border-white/[0.07] dark:bg-[#0E1320] min-[810px]:h-[462px]"
             >
               {isPhoneTop ? (
                 <>

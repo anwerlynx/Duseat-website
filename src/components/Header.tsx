@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
+import { ThemeToggleButton } from "./ThemeToggleButton";
 
 interface HeaderProps {
   isDark: boolean;
@@ -63,13 +64,13 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
 
   const capsuleBg = isDark
     ? scrolled || mobileOpen
-      ? "rgba(12, 16, 26, 0.72)"
-      : "rgba(12, 16, 26, 0.36)"
+      ? "rgba(12, 16, 26, 0.76)"
+      : "rgba(12, 16, 26, 0.42)"
     : isHeroOverlay
       ? "rgba(8, 22, 32, 0.34)"
       : scrolled || mobileOpen
         ? "rgba(255, 255, 255, 0.78)"
-        : "rgba(255, 255, 255, 0.62)";
+        : "rgba(255, 255, 255, 0.68)";
 
   const capsuleShadow = isDark
     ? "0px 10px 32px -8px rgba(0, 0, 0, 0.5), inset 0px 1px 0px rgba(255, 255, 255, 0.14), inset 0px 0px 0px 1px rgba(255, 255, 255, 0.08)"
@@ -107,7 +108,7 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
         <Link
           href="/"
           aria-label="Duseat Home"
-          className="relative block h-[32px] w-[122px] shrink-0"
+          className="relative block h-[32px] w-[114px] shrink-0 min-[420px]:w-[122px]"
         >
           <Image
             src="/svg/logo-duseat-light.svg"
@@ -116,7 +117,7 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
             height={36}
             unoptimized
             priority
-            className={`absolute inset-0 h-[32px] w-[122px] transition-opacity duration-300 ${
+            className={`absolute inset-0 h-[32px] w-[114px] transition-opacity duration-300 min-[420px]:w-[122px] ${
               useLightInk ? "opacity-0" : "opacity-100"
             }`}
           />
@@ -127,7 +128,7 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
             height={36}
             unoptimized
             priority
-            className={`absolute inset-0 h-[32px] w-[122px] transition-opacity duration-300 ${
+            className={`absolute inset-0 h-[32px] w-[114px] transition-opacity duration-300 min-[420px]:w-[122px] ${
               useLightInk ? "opacity-100" : "opacity-0"
             }`}
           />
@@ -169,11 +170,13 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
           })}
         </div>
 
-        {/* Right: Chrom Frosted Cyan Pill CTA + Mobile Menu Toggle */}
-        <div className="flex items-center gap-2">
+        {/* Right: Framer Sun/Moon Theme Toggle + Chrom Frosted Cyan Pill CTA + Mobile Menu Toggle */}
+        <div className="flex items-center gap-1.5 min-[420px]:gap-2">
+          <ThemeToggleButton surfaceDark={isDark} isHeroOverlay={isHeroOverlay} />
+
           <Link
             href="/QR"
-            className={`group inline-flex h-[40px] shrink-0 items-center justify-center rounded-[12px] px-4 text-[14px] font-semibold tracking-[-0.02em] transition-all duration-200 active:scale-[0.98] ${
+            className={`group inline-flex h-[40px] shrink-0 items-center justify-center rounded-[12px] px-3 text-[13.5px] font-semibold tracking-[-0.02em] transition-all duration-200 active:scale-[0.98] min-[420px]:px-4 min-[420px]:text-[14px] ${
               isDark
                 ? "bg-[#00C2CB]/22 text-[#45E4EC] ring-1 ring-[#00C2CB]/25 hover:bg-[#00C2CB]/32"
                 : isHeroOverlay

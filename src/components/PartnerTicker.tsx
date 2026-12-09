@@ -33,7 +33,7 @@ export function PartnerTicker() {
                       width: `${logo.renderWidth}px`,
                       height: `${logo.renderHeight}px`,
                     }}
-                    className="select-none object-contain opacity-95"
+                    className="select-none object-contain opacity-95 transition-[filter,opacity] duration-300 dark:opacity-85 dark:brightness-0 dark:invert"
                   />
                 </li>
               ))}

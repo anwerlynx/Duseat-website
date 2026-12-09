@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { DUSEAT_FAQS, DUSEAT_LINKS } from "@/data/content";
 import { SmoothReveal } from "./SmoothReveal";
+import { useTheme } from "./ThemeProvider";
 
 const ACCORDION_SPRING = {
   type: "spring" as const,
@@ -12,8 +13,15 @@ const ACCORDION_SPRING = {
   mass: 0.85,
 };
 
-export function FaqSection() {
+interface FaqSectionProps {
+  /** Active canvas polarity behind the FAQ section (also catches Light<->Dark scroll transitions) */
+  canvasIsDark?: boolean;
+}
+
+export function FaqSection({ canvasIsDark }: FaqSectionProps = {}) {
+  const { isDarkTheme } = useTheme();
   const [openId, setOpenId] = useState<string | null>(null);
+  const darkSurface = canvasIsDark ?? isDarkTheme;
 
   return (
     <section
@@ -21,19 +29,37 @@ export function FaqSection() {
       aria-label="Frequently Asked Questions"
       className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col items-center px-5 py-[88px] min-[810px]:px-10 min-[810px]:py-[112px]"
     >
-      {/* Plandex Reference Centered Header (Floating White Pill + Crisp Two-Tone H2) */}
+      {/* Plandex Reference Centered Header */}
       <SmoothReveal className="flex flex-col items-center text-center">
-        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3.5 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#787878]">
+        <span
+          className={`inline-flex items-center justify-center rounded-full border px-3.5 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] transition-colors duration-300 ${
+            darkSurface
+              ? "border-white/10 bg-[#111624] text-white/70"
+              : "border-black/[0.06] bg-white text-[#787878]"
+          }`}
+        >
           FAQs
         </span>
 
         <h2 className="mt-4 text-[32px] font-semibold leading-[1.2] tracking-[-0.03em] min-[810px]:text-[36px]">
-          <span className="block text-black">Got questions?</span>
-          <span className="block text-[#787878]">Here are the answers.</span>
+          <span
+            className={`block transition-colors duration-300 ${
+              darkSurface ? "text-white" : "text-black"
+            }`}
+          >
+            Got questions?
+          </span>
+          <span
+            className={`block transition-colors duration-300 ${
+              darkSurface ? "text-white/50" : "text-[#787878]"
+            }`}
+          >
+            Here are the answers.
+          </span>
         </h2>
       </SmoothReveal>
 
-      {/* Plandex Reference Centered Clean Accordion Stack (680px max, #FAFAFA rounded-[22px] rows) */}
+      {/* Plandex Reference Centered Clean Accordion Stack */}
       <div className="mt-10 flex w-full max-w-[680px] flex-col gap-[10px]">
         {DUSEAT_FAQS.map((item, idx) => {
           const isOpen = openId === item.id;
@@ -49,9 +75,13 @@ export function FaqSection() {
                 ease: [0.16, 1, 0.3, 1],
               }}
               className={`overflow-hidden rounded-[22px] border transition-all duration-300 ${
-                isOpen
-                  ? "border-[#00C2CB]/35 bg-white shadow-[0_10px_30px_rgba(0,194,203,0.08)]"
-                  : "border-black/[0.03] bg-[#FAFAFA] hover:border-black/[0.08]"
+                darkSurface
+                  ? isOpen
+                    ? "border-[#00C2CB]/45 bg-[#131B2D] shadow-[0_12px_32px_rgba(0,194,203,0.12)]"
+                    : "border-white/[0.08] bg-[#0F1422] hover:border-white/[0.16]"
+                  : isOpen
+                    ? "border-[#00C2CB]/35 bg-white shadow-[0_10px_30px_rgba(0,194,203,0.08)]"
+                    : "border-black/[0.03] bg-[#FAFAFA] hover:border-black/[0.08]"
               }`}
             >
               <button
@@ -60,7 +90,11 @@ export function FaqSection() {
                 aria-expanded={isOpen}
                 className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-[19px] text-left min-[810px]:px-6 min-[810px]:py-[20px]"
               >
-                <span className="text-[15.5px] font-medium leading-[1.35] tracking-[-0.02em] text-[#111111] min-[810px]:text-[16.5px]">
+                <span
+                  className={`text-[15.5px] font-medium leading-[1.35] tracking-[-0.02em] transition-colors duration-300 min-[810px]:text-[16.5px] ${
+                    darkSurface ? "text-white" : "text-[#111111]"
+                  }`}
+                >
                   {item.question}
                 </span>
                 <motion.span
@@ -68,7 +102,11 @@ export function FaqSection() {
                   transition={ACCORDION_SPRING}
                   aria-hidden="true"
                   className={`flex h-[24px] w-[24px] shrink-0 items-center justify-center transition-colors duration-200 ${
-                    isOpen ? "text-[#00C2CB]" : "text-[#9A9A9A]"
+                    isOpen
+                      ? "text-[#00C2CB]"
+                      : darkSurface
+                        ? "text-white/45"
+                        : "text-[#9A9A9A]"
                   }`}
                 >
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -92,7 +130,11 @@ export function FaqSection() {
                     transition={ACCORDION_SPRING}
                     className="overflow-hidden"
                   >
-                    <p className="px-5 pb-5 pt-0 text-[15px] font-normal leading-[1.6] tracking-[-0.01em] text-[#666666] min-[810px]:px-6 min-[810px]:pb-6">
+                    <p
+                      className={`px-5 pb-5 pt-0 text-[15px] font-normal leading-[1.6] tracking-[-0.01em] transition-colors duration-300 min-[810px]:px-6 min-[810px]:pb-6 ${
+                        darkSurface ? "text-white/70" : "text-[#666666]"
+                      }`}
+                    >
                       {item.answer}
                     </p>
                   </motion.div>
@@ -103,12 +145,20 @@ export function FaqSection() {
         })}
       </div>
 
-      {/* Plandex Reference Clean Centered Support Line */}
-      <p className="mt-9 text-center text-[14.5px] font-medium leading-[1.5] tracking-[-0.01em] text-[#8A8A8A]">
+      {/* Plandex Reference Clean Centered Support Line (always high-contrast against live canvas!) */}
+      <p
+        className={`mt-9 text-center text-[14.5px] font-medium leading-[1.5] tracking-[-0.01em] transition-colors duration-300 ${
+          darkSurface ? "text-white/65" : "text-[#6E6E73]"
+        }`}
+      >
         If you can&apos;t find the answer or need help, email us at{" "}
         <a
           href={DUSEAT_LINKS.email}
-          className="font-semibold text-[#111111] underline decoration-[#00C2CB]/45 underline-offset-4 transition-colors hover:text-[#00A7AF] hover:decoration-[#00C2CB]"
+          className={`font-semibold underline underline-offset-4 transition-colors duration-300 ${
+            darkSurface
+              ? "text-white decoration-[#45E4EC]/70 hover:text-[#45E4EC]"
+              : "text-[#111111] decoration-[#00C2CB]/55 hover:text-[#00A7AF] hover:decoration-[#00C2CB]"
+          }`}
         >
           {DUSEAT_LINKS.emailText}
         </a>

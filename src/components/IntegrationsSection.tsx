@@ -164,13 +164,13 @@ function PlandexOrbitCard({
       whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.16 }}
       transition={{ duration: 0.85, delay, ease: [0.16, 1, 0.3, 1] }}
-      className={`flex flex-col rounded-[30px] border border-black/[0.03] bg-white p-[20px] text-left ${className}`}
+      className={`flex flex-col rounded-[30px] border border-black/[0.03] bg-white p-[20px] text-left transition-colors duration-300 dark:border-white/[0.07] dark:bg-[#111726] ${className}`}
     >
       <PlandexDuotoneIcon kind={item.icon} />
-      <h3 className="mt-4 text-[16px] font-semibold leading-[1.25] tracking-[-0.02em] text-black">
+      <h3 className="mt-4 text-[16px] font-semibold leading-[1.25] tracking-[-0.02em] text-black dark:text-white">
         {item.title}
       </h3>
-      <p className="mt-1.5 text-[15px] font-medium leading-[1.4] tracking-[-0.03em] text-[#787878]">
+      <p className="mt-1.5 text-[15px] font-medium leading-[1.4] tracking-[-0.03em] text-[#787878] dark:text-white/60">
         {item.description}
       </p>
     </motion.article>
@@ -201,17 +201,17 @@ export function IntegrationsSection() {
       id="investors"
       ref={sectionRef}
       aria-label="Built for Global UAE Investors"
-      className="relative z-10 w-full overflow-hidden bg-[#FAFAFA] pt-[84px] min-[1100px]:pt-[120px]"
+      className="relative z-10 w-full overflow-hidden bg-[#FAFAFA] pt-[84px] transition-colors duration-500 dark:bg-[#0A0F1B] min-[1100px]:pt-[120px]"
     >
       <div className="mx-auto flex w-full max-w-[1160px] flex-col items-center px-5 min-[810px]:px-10">
         {/* Plandex Exact Header (Pill + Two-Tone H2) */}
         <SmoothReveal className="flex flex-col items-center text-center">
-          <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#787878]">
+          <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#787878] dark:border-white/10 dark:bg-[#111726] dark:text-white/70">
             Global Investors
           </span>
           <h2 className="mt-5 max-w-[420px] text-[32px] font-semibold leading-[1.2] tracking-[-0.02em] min-[810px]:text-[36px]">
-            <span className="block text-black">Built for global</span>
-            <span className="block text-[#787878]">UAE investors</span>
+            <span className="block text-black dark:text-white">Built for global</span>
+            <span className="block text-[#787878] dark:text-white/50">UAE investors</span>
           </h2>
         </SmoothReveal>
 
