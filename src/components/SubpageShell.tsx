@@ -156,15 +156,15 @@ export function SubpageShell({ children }: SubpageShellProps) {
 
           {/* Right Rising Duseat iPhone */}
           <motion.div
-            initial={{ opacity: 0.001, y: 36, filter: "blur(8px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0.001, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.16 }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="mt-10 flex max-h-[340px] shrink-0 justify-center overflow-hidden min-[900px]:mt-[42px] min-[900px]:max-h-none min-[900px]:self-start"
           >
             <div className="w-[308px] shrink-0 min-[900px]:w-[340px]">
               <Image
-                src="/images/duseat/screen-1.png"
+                src="/images/duseat/screen-1.webp"
                 alt="Duseat app deal confirmation screen on iPhone"
                 width={1080}
                 height={1920}

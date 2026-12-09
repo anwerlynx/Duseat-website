@@ -25,7 +25,6 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
           width={item.avatarWidth}
           height={item.avatarHeight}
           sizes="44px"
-          priority
           className="h-[44px] w-[44px] shrink-0 rounded-full object-cover ring-1 ring-black/[0.06] dark:ring-white/10"
         />
         <div className="min-w-0">

@@ -28,7 +28,7 @@ export function PartnerTicker() {
                     width={logo.width}
                     height={logo.height}
                     unoptimized
-                    priority
+                    loading="lazy"
                     style={{
                       width: `${logo.renderWidth}px`,
                       height: `${logo.renderHeight}px`,

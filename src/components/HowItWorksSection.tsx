@@ -27,7 +27,7 @@ const HOW_IT_WORKS_CARDS: StepCardSpec[] = [
     title: "Post Your Request",
     description:
       "Set your budget, Dubai communities, and investment goals in a minute.",
-    screenSrc: "/images/duseat/screen-5.png",
+    screenSrc: "/images/duseat/screen-5.webp",
     screenWidth: 1080,
     screenHeight: 1920,
     screenAlt:
@@ -39,7 +39,7 @@ const HOW_IT_WORKS_CARDS: StepCardSpec[] = [
     title: "Verified Agents Compete",
     description:
       "Receive tailored offers with ROI and payment plans within 1–3 hours.",
-    screenSrc: "/images/duseat/screen-4.png",
+    screenSrc: "/images/duseat/screen-4.webp",
     screenWidth: 1080,
     screenHeight: 1920,
     screenAlt:
@@ -51,7 +51,7 @@ const HOW_IT_WORKS_CARDS: StepCardSpec[] = [
     title: "Private In-App Chat",
     description:
       "Compare proposals without cold calls — agents cannot reach you first.",
-    screenSrc: "/images/duseat/screen-3.png",
+    screenSrc: "/images/duseat/screen-3.webp",
     screenWidth: 1080,
     screenHeight: 1920,
     screenAlt:
@@ -63,7 +63,7 @@ const HOW_IT_WORKS_CARDS: StepCardSpec[] = [
     title: "Confirm Your Deal",
     description:
       "Lock in your agreed budget inside Duseat and rate your agent.",
-    screenSrc: "/images/duseat/screen-1.png",
+    screenSrc: "/images/duseat/screen-1.webp",
     screenWidth: 1080,
     screenHeight: 1920,
     screenAlt:
@@ -136,8 +136,8 @@ export function HowItWorksSection() {
                   alt={card.screenAlt}
                   width={card.screenWidth}
                   height={card.screenHeight}
-                  sizes="(min-width: 810px) 326px, 304px"
-                  priority={index < 2}
+                  unoptimized
+                  loading="lazy"
                   className={`h-auto w-full select-none object-contain transition-transform duration-500 ease-out ${
                     isPhoneTop
                       ? "object-bottom group-hover:translate-y-1.5"
@@ -161,12 +161,12 @@ export function HowItWorksSection() {
           return (
             <motion.article
               key={card.id}
-              initial={{ opacity: 0.001, y: 28, scale: 0.985, filter: "blur(8px)" }}
-              whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+              initial={{ opacity: 0.001, y: 24, scale: 0.99 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.16 }}
               transition={{
-                duration: 0.85,
-                delay: (index % 2) * 0.08,
+                duration: 0.65,
+                delay: (index % 2) * 0.06,
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="group relative flex h-[448px] w-full flex-col items-center overflow-hidden rounded-[30px] border border-black/[0.04] bg-[#FAFAFA] transition-colors duration-300 dark:border-white/[0.07] dark:bg-[#121215] min-[810px]:h-[462px]"

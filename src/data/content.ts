@@ -194,7 +194,7 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
     title: "Post Your Request in a Minute",
     description:
       "Choose living or investment, set your budget, preferred Dubai communities, payment method, and ROI goals — 100% free for investors.",
-    screenSrc: "/images/duseat/screen-5.png",
+    screenSrc: "/images/duseat/screen-5.webp",
     screenWidth: 1080,
     screenHeight: 1920,
     screenAlt: "Duseat app screen asking whether you are buying for living or investment",
@@ -205,7 +205,7 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
     title: "Receive Tailored Offers from Verified Agents",
     description:
       "RERA-verified UAE agents browse your active request and compete with structured offers including price, project brochure, ROI, and payment plan.",
-    screenSrc: "/images/duseat/screen-4.png",
+    screenSrc: "/images/duseat/screen-4.webp",
     screenWidth: 1080,
     screenHeight: 1920,
     screenAlt: "Duseat app screen showing 17 competing offers from RERA verified agents",
@@ -216,7 +216,7 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
     title: "Compare, Chat & Close in One Place",
     description:
       "Review every offer privately first. Agents cannot call or WhatsApp you unless you accept their offer — open or close chats anytime.",
-    screenSrc: "/images/duseat/screen-3.png",
+    screenSrc: "/images/duseat/screen-3.webp",
     screenWidth: 1080,
     screenHeight: 1920,
     screenAlt: "Duseat in-app chat with RERA verified agent and deal confirmation actions",
@@ -227,7 +227,7 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
     title: "Confirm Your Deal & Rate Performance",
     description:
       "Lock in your agreed budget directly inside Duseat, automatically close other open threads, and rate your agent to keep quality high.",
-    screenSrc: "/images/duseat/screen-1.png",
+    screenSrc: "/images/duseat/screen-1.webp",
     screenWidth: 1080,
     screenHeight: 1920,
     screenAlt: "Duseat deal confirmation screen showing $4,000,000 agreed budget",

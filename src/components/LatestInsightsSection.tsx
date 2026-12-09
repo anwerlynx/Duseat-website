@@ -38,12 +38,12 @@ export function LatestInsightsSection() {
         {featured.map((article, index) => (
           <motion.div
             key={article.slug}
-            initial={{ opacity: 0.001, y: 24, scale: 0.985, filter: "blur(8px)" }}
-            whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+            initial={{ opacity: 0.001, y: 20, scale: 0.99 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.16 }}
             transition={{
-              duration: 0.85,
-              delay: index * 0.08,
+              duration: 0.65,
+              delay: index * 0.06,
               ease: [0.16, 1, 0.3, 1],
             }}
             whileHover={{ y: -4, transition: CARD_SPRING }}

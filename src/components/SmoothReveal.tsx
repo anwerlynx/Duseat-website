@@ -13,20 +13,23 @@ interface SmoothRevealProps {
   className?: string;
 }
 
+/**
+ * Pure GPU-composited reveal (opacity + transform only — zero CSS filter:blur()
+ * rasterization repaints on mobile GPUs).
+ */
 export function SmoothReveal({
   children,
   delay = 0,
-  y = 24,
-  blur = 10,
+  y = 20,
   className = "",
 }: SmoothRevealProps) {
   return (
     <motion.div
-      initial={{ opacity: 0.001, y, scale: 0.985, filter: `blur(${blur}px)` }}
-      whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.14 }}
+      initial={{ opacity: 0.001, y, scale: 0.99 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{
-        duration: 0.85,
+        duration: 0.65,
         delay,
         ease: CHROM_EASE,
       }}

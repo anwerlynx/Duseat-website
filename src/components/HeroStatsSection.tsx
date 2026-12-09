@@ -200,27 +200,32 @@ export function HeroStatsSection() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[820px] overflow-hidden min-[810px]:h-[960px]"
         aria-hidden="true"
       >
-        {/* Light Mode Hero: 2560x1707 Sunlit Burj Al Arab & Turquoise Arabian Gulf */}
-        <Image
-          src="/images/hero-dubai-day.webp"
-          alt=""
-          width={2560}
-          height={1707}
-          priority
-          unoptimized
-          className="absolute inset-0 h-full w-full object-cover object-[34%_44%] dark:hidden min-[768px]:object-[50%_46%]"
-        />
+        {/* Light Mode Hero: 1080px Retina Mobile (73KB) / 2560px Desktop (598KB) */}
+        <picture className="absolute inset-0 block h-full w-full dark:hidden">
+          <source media="(min-width: 768px)" srcSet="/images/hero-dubai-day.webp" />
+          <img
+            src="/images/hero-dubai-day-mobile.webp"
+            alt=""
+            width={2560}
+            height={1707}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-[34%_44%] min-[768px]:object-[50%_46%]"
+          />
+        </picture>
 
-        {/* Dark Mode Hero: 2560x1707 Midnight Downtown Dubai & Burj Khalifa Waterfront */}
-        <Image
-          src="/images/hero-dubai-night.webp"
-          alt=""
-          width={2560}
-          height={1707}
-          priority
-          unoptimized
-          className="absolute inset-0 hidden h-full w-full object-cover object-[55%_42%] dark:block min-[768px]:object-[50%_42%]"
-        />
+        {/* Dark Mode Hero: 1080px Retina Mobile (63KB) / 2560px Desktop (407KB) */}
+        <picture className="absolute inset-0 hidden h-full w-full dark:block">
+          <source media="(min-width: 768px)" srcSet="/images/hero-dubai-night.webp" />
+          <img
+            src="/images/hero-dubai-night-mobile.webp"
+            alt=""
+            width={2560}
+            height={1707}
+            decoding="async"
+            className="h-full w-full object-cover object-[55%_42%] min-[768px]:object-[50%_42%]"
+          />
+        </picture>
 
         {/* Light Mode Top Sky Scrim: keeps white Chrom navbar, headline & subtitle razor-sharp over sky & Burj Al Arab sail while preserving vivid turquoise Gulf below */}
         <div
@@ -240,17 +245,17 @@ export function HeroStatsSection() {
           }}
         />
 
-        {/* Subtle Duseat #01CCD2 Luminous Aura behind the Rising Hero Phone */}
+        {/* Subtle Duseat #01CCD2 Luminous Aura behind the Rising Hero Phone (pure radial-gradient, 0 GPU blur cost) */}
         <div
-          className="absolute left-1/2 top-[340px] h-[440px] w-[360px] -translate-x-1/2 rounded-full blur-[78px] min-[810px]:top-[360px] min-[810px]:h-[520px] min-[810px]:w-[540px]"
+          className="absolute left-1/2 top-[300px] h-[520px] w-[460px] -translate-x-1/2 rounded-full min-[810px]:top-[320px] min-[810px]:h-[620px] min-[810px]:w-[680px]"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(1, 204, 210, 0.22) 0%, rgba(1, 204, 210, 0.07) 48%, rgba(1, 204, 210, 0) 74%)",
+              "radial-gradient(ellipse at center, rgba(1, 204, 210, 0.2) 0%, rgba(1, 204, 210, 0.08) 38%, rgba(1, 204, 210, 0) 70%)",
           }}
         />
 
         {/* Curved Horizon Bowl Transition (#FCFCFC in Light, Seamless Obsidian #09090B in Dark) */}
-        <div className="absolute -bottom-[24px] -left-[8%] right-[-8%] h-[210px] text-[#FCFCFC] blur-[22px] transition-colors duration-500 dark:text-[#09090B] min-[810px]:-bottom-[32px] min-[810px]:h-[330px] min-[810px]:blur-[26px]">
+        <div className="absolute -bottom-[24px] -left-[8%] right-[-8%] h-[210px] text-[#FCFCFC] blur-[12px] transition-colors duration-500 dark:text-[#09090B] min-[810px]:-bottom-[32px] min-[810px]:h-[330px] min-[810px]:blur-[24px]">
           <svg
             viewBox="0 0 1920 530"
             preserveAspectRatio="none"
@@ -318,12 +323,12 @@ export function HeroStatsSection() {
           className="absolute left-1/2 top-0 -translate-x-1/2"
         >
           <Image
-            src="/images/duseat/screen-1.png"
+            src="/images/duseat/screen-1.webp"
             alt="Duseat mobile app showing confirmed $4,000,000 Dubai property investment deal with verified agent"
-            width={1080}
-            height={1920}
+            width={800}
+            height={1422}
             priority
-            sizes="(min-width: 1440px) 1248px, (min-width: 1200px) 1160px, (min-width: 810px) 838px, 390px"
+            unoptimized
             className="h-full w-full select-none object-contain"
           />
         </div>

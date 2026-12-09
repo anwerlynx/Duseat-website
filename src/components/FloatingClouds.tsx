@@ -70,7 +70,7 @@ export function FloatingCloudAccent({
 
         {/* Dark Mode Seamless Brand Aura (zero clipped sky edges) */}
         <div className="hidden h-full w-full items-center justify-center dark:flex">
-          <div className="h-[220px] w-[720px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(1,204,210,0.11)_0%,rgba(3,10,54,0.22)_46%,transparent_75%)] blur-[72px]" />
+          <div className="h-[220px] w-[720px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(1,204,210,0.11)_0%,rgba(3,10,54,0.22)_46%,transparent_75%)]" />
         </div>
       </div>
     );
@@ -115,7 +115,7 @@ export function FloatingCloudAccent({
 
         {/* Dark Mode Seamless Left Brand Aura */}
         <div className="hidden h-full w-full items-center dark:flex">
-          <div className="ml-[8%] h-[210px] w-[540px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(1,204,210,0.09)_0%,rgba(3,10,54,0.18)_50%,transparent_76%)] blur-[76px]" />
+          <div className="ml-[8%] h-[210px] w-[540px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(1,204,210,0.09)_0%,rgba(3,10,54,0.18)_50%,transparent_76%)]" />
         </div>
       </div>
     );
@@ -160,7 +160,7 @@ export function FloatingCloudAccent({
 
         {/* Dark Mode Seamless Right Brand Aura */}
         <div className="hidden h-full w-full items-center justify-end dark:flex">
-          <div className="mr-[8%] h-[200px] w-[540px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(1,204,210,0.09)_0%,rgba(3,10,54,0.18)_50%,transparent_76%)] blur-[76px]" />
+          <div className="mr-[8%] h-[200px] w-[540px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(1,204,210,0.09)_0%,rgba(3,10,54,0.18)_50%,transparent_76%)]" />
         </div>
       </div>
     );
@@ -178,7 +178,7 @@ export function FloatingCloudAccent({
         className={`pointer-events-none absolute inset-x-0 top-0 z-20 overflow-hidden select-none ${className}`}
       >
         <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#01CCD2]/35 to-transparent" />
-        <div className="mx-auto h-[84px] w-[64%] max-w-[780px] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(1,204,210,0.16)_0%,transparent_72%)] blur-[36px]" />
+        <div className="mx-auto h-[100px] w-[68%] max-w-[820px] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(1,204,210,0.16)_0%,transparent_72%)]" />
       </div>
     );
   }

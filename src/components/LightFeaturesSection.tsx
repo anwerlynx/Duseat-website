@@ -95,26 +95,30 @@ function PlandexControlRow({
     >
       {/* Plandex Exact 400x400px Rounded-[40px] Luminous Sky Visual Square */}
       <motion.div
-        initial={{ opacity: 0.001, y: 26, scale: 0.985, filter: "blur(8px)" }}
-        whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+        initial={{ opacity: 0.001, y: 22, scale: 0.99 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.16 }}
-        transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         className={`relative flex h-[350px] w-full max-w-[400px] shrink-0 items-start justify-center overflow-hidden rounded-[36px] bg-[linear-gradient(155deg,#E2FAFB_0%,#A9EFF2_48%,#54DCE2_100%)] dark:bg-[linear-gradient(155deg,#0D262B_0%,#09181D_52%,#061015_100%)] dark:ring-1 dark:ring-[#01CCD2]/20 min-[810px]:h-[400px] min-[810px]:w-[400px] min-[810px]:rounded-[40px] ${
           imageOnLeft ? "min-[900px]:order-1" : "min-[900px]:order-2"
         }`}
       >
-        {/* Soft Atmospheric Cloud Blooms in Brand Cyan (Light & Dark tuned) */}
+        {/* Pure Smooth Atmospheric Radial Blooms (0 CSS filter:blur() texture cost) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-16 -top-16 h-[240px] w-[260px] rounded-full bg-white/75 blur-[48px] dark:bg-[#01CCD2]/20"
+          className="pointer-events-none absolute inset-0 dark:hidden"
+          style={{
+            background:
+              "radial-gradient(circle at 12% 10%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 48%), radial-gradient(circle at 86% 42%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0) 46%), radial-gradient(circle at 18% 92%, rgba(0,194,203,0.34) 0%, rgba(0,194,203,0) 52%)",
+          }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-12 top-1/3 h-[210px] w-[210px] rounded-full bg-white/45 blur-[54px] dark:bg-[#030A36]/45"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-16 -left-8 h-[200px] w-[240px] rounded-full bg-[#00C2CB]/35 blur-[56px] dark:bg-[#01CCD2]/18"
+          className="pointer-events-none absolute inset-0 hidden dark:block"
+          style={{
+            background:
+              "radial-gradient(circle at 14% 12%, rgba(1,204,210,0.18) 0%, rgba(1,204,210,0) 50%), radial-gradient(circle at 84% 48%, rgba(3,10,54,0.45) 0%, rgba(3,10,54,0) 55%), radial-gradient(circle at 20% 90%, rgba(1,204,210,0.14) 0%, rgba(1,204,210,0) 52%)",
+          }}
         />
 
         {/* Real Duseat Club Screen — Large, Crisp, Zero Clutter */}
@@ -135,10 +139,10 @@ function PlandexControlRow({
 
       {/* Plandex Exact 360px Editorial Copy Column (Zero Tags, Zero Eyebrows, 16px Gap) */}
       <motion.div
-        initial={{ opacity: 0.001, y: 24, filter: "blur(8px)" }}
-        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        initial={{ opacity: 0.001, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.85, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.65, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
         className={`flex w-full max-w-[360px] shrink-0 flex-col gap-[16px] text-left ${
           imageOnLeft ? "min-[900px]:order-2" : "min-[900px]:order-1"
         }`}

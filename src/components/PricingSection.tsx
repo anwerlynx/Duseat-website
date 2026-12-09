@@ -59,12 +59,12 @@ export function PricingSection() {
           return (
             <motion.article
               key={plan.id}
-              initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{
-                duration: 0.65,
-                delay: index * 0.08,
+                duration: 0.55,
+                delay: index * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
               whileHover={{ y: -4, transition: CARD_SPRING }}
@@ -74,11 +74,15 @@ export function PricingSection() {
                   : "bg-[#F5F5F5] ring-1 ring-black/[0.04] dark:bg-[#111114] dark:ring-white/[0.08]"
               }`}
             >
-              {/* Chrom Highlighted Top Glow Orb (#00C2CB) */}
+              {/* Chrom Highlighted Top Glow Orb (#00C2CB, pure radial-gradient) */}
               {plan.highlighted && (
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -left-8 -top-20 h-[220px] w-[260px] rounded-full bg-[#00C2CB] opacity-90 blur-[44px] dark:opacity-75"
+                  className="pointer-events-none absolute -left-16 -top-24 h-[260px] w-[320px] rounded-full opacity-95 dark:opacity-80"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse at center, rgba(0, 194, 203, 0.95) 0%, rgba(0, 194, 203, 0.52) 45%, rgba(0, 194, 203, 0) 74%)",
+                  }}
                 />
               )}
 

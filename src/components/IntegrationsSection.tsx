@@ -259,7 +259,7 @@ export function IntegrationsSection() {
             className="absolute bottom-[-88px] left-1/2 w-[340px] -translate-x-1/2 will-change-transform"
           >
             <Image
-              src="/images/duseat/screen-3.png"
+              src="/images/duseat/screen-3.webp"
               alt="Duseat in-app chat with RERA verified agent and deal confirmation controls"
               width={1080}
               height={1920}
@@ -284,7 +284,7 @@ export function IntegrationsSection() {
 
           <div className="mt-6 -mb-14 w-[300px]">
             <Image
-              src="/images/duseat/screen-3.png"
+              src="/images/duseat/screen-3.webp"
               alt="Duseat in-app chat with RERA verified agent and deal confirmation controls"
               width={1080}
               height={1920}

@@ -16,12 +16,14 @@ export function DarkBentoSection({ inverted = false }: DarkBentoSectionProps) {
       aria-label="Duseat Platform Highlights"
       className="relative mx-auto w-full max-w-[1120px] px-5 py-16 min-[810px]:px-10 min-[1200px]:py-24"
     >
-      {/* Ambient Brand Cyan Halo Blur */}
+      {/* Ambient Brand Cyan Halo (pure radial-gradient, 0 GPU blur cost) */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[760px] w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-[1000px] blur-[100px] min-[810px]:h-[1089px] min-[810px]:w-[1040px] ${
-          inverted ? "bg-[#00C2CB]/10" : "bg-[#00C2CB]/10"
-        }`}
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[820px] w-[480px] -translate-x-1/2 -translate-y-1/2 min-[810px]:h-[1160px] min-[810px]:w-[1160px]"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(0, 194, 203, 0.12) 0%, rgba(0, 194, 203, 0.04) 42%, rgba(0, 194, 203, 0) 72%)",
+        }}
       />
 
       {/* FinTap Exact 1040px Bento Grid */}
@@ -57,7 +59,7 @@ export function DarkBentoSection({ inverted = false }: DarkBentoSectionProps) {
             className="relative mx-auto mt-10 w-[285px] shrink-0 will-change-transform min-[810px]:absolute min-[810px]:right-[48px] min-[810px]:top-[24px] min-[810px]:mx-0 min-[810px]:mt-0 min-[810px]:w-[386px]"
           >
             <Image
-              src="/images/duseat/screen-2.png"
+              src="/images/duseat/screen-2.webp"
               alt="Duseat app showing final agreed $5,000,000 deal confirmation with zero investor fees"
               width={1080}
               height={1920}
@@ -112,7 +114,7 @@ export function DarkBentoSection({ inverted = false }: DarkBentoSectionProps) {
               className="relative mx-auto mt-7 h-[338px] w-[290px] overflow-hidden will-change-transform transition-transform duration-500 ease-out group-hover:-translate-y-1.5 min-[810px]:mt-5 min-[810px]:h-[354px] min-[810px]:w-[324px]"
             >
               <Image
-                src="/images/duseat/screen-4.png"
+                src="/images/duseat/screen-4.webp"
                 alt="Real Duseat app Offers (17) sheet showing RERA verified agent proposal, property photos, brochure PDF, and Accept Offer button"
                 width={1080}
                 height={1920}

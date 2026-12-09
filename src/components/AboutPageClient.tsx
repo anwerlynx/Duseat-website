@@ -228,7 +228,6 @@ export function AboutPageClient() {
                   alt="Dubai waterfront architecture representing Duseat UAE real estate access"
                   fill
                   priority
-                  unoptimized
                   sizes="(max-width: 960px) 100vw, 680px"
                   className="object-cover object-center"
                 />
@@ -260,10 +259,14 @@ export function AboutPageClient() {
                       : "border-black/[0.06] bg-gradient-to-b from-[#E5F7F8] to-[#D6EFF2]"
                   }`}
                 >
-                  {/* Soft ambient Duseat turquoise glow */}
+                  {/* Soft ambient Duseat turquoise glow (pure radial-gradient, 0 GPU blur cost) */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-10 top-6 h-[160px] rounded-full bg-[#01CCD2]/20 blur-[50px]"
+                    className="pointer-events-none absolute inset-x-4 top-0 h-[220px]"
+                    style={{
+                      background:
+                        "radial-gradient(ellipse at center, rgba(1, 204, 210, 0.22) 0%, rgba(1, 204, 210, 0) 70%)",
+                    }}
                   />
 
                   {/* Rising Real Duseat iPhone Mockup */}
@@ -274,7 +277,7 @@ export function AboutPageClient() {
                     className="relative z-10 -mt-28 w-[240px] shrink-0 min-[640px]:w-[270px] min-[960px]:-mt-36 min-[960px]:w-[286px]"
                   >
                     <Image
-                      src="/images/duseat/screen-1.png"
+                      src="/images/duseat/screen-1.webp"
                       alt="Duseat mobile app deal confirmation screen"
                       width={1080}
                       height={1920}
@@ -365,7 +368,6 @@ export function AboutPageClient() {
                 src="/images/hero-dubai-night.webp"
                 alt="Downtown Dubai skyline reflecting verified real estate opportunities"
                 fill
-                unoptimized
                 sizes="(max-width: 960px) 100vw, 560px"
                 className="object-cover object-center"
               />
