@@ -1,0 +1,17 @@
+# Duseat
+
+> Duseat is a request-driven UAE real estate matchmaking platform operated by Triplex Portal (UAE Trade License No. 1411520, Dubai, Meydan, District 11). It connects global property investors across 65+ countries with RERA-verified UAE real estate agents across Dubai, Abu Dhabi, Sharjah, Ajman, and Ras Al Khaimah — 100% free for investors with zero cold calls.
+
+## Core Pages
+- [Home](https://duseat.com/): Platform overview, how Duseat works, live investor requests, agent plans, and app downloads (iOS & Android).
+- [Global Investors](https://duseat.com/globalinvestor): Country-specific UAE buying guides across 65+ countries and 6 continents, remote freehold ownership, DLD escrow, and Golden Visa FAQs.
+- [Global Agents](https://duseat.com/globalagents): RERA-verified UAE agent onboarding, structured global buyer briefs, 0% commission split, and monthly offer plans (Free, Pro, Elite, Power Agent).
+- [UAE Developers](https://duseat.com/developer): Directory of RERA & DLD escrow-registered UAE master developers including Emaar, DAMAC, Nakheel, Sobha, Meraas, Binghatti, Omniyat, and Majid Al Futtaim.
+- [Blog & Research](https://duseat.com/blog): UAE real estate market analysis, Dubai ROI breakdowns, Golden Visa guides, and request-based platform insights.
+- [About Duseat](https://duseat.com/about): Mission, corporate governance, regulatory role clarity, and Triplex Portal registry details.
+
+## Documentation & Legal
+- [Investor Knowledge Base](https://duseat.com/knowledge-base/investor): Deep guides on UAE freehold law, DLD escrow accounts, cross-border transfers, fees, taxes, and visas.
+- [Agent Knowledge Base](https://duseat.com/knowledge-base/agent): Agent operating handbook covering offer quality, chat rules, DuSeat Club rankings, and RERA compliance.
+- [Legal & Privacy Center](https://duseat.com/privacy-policy): Terms & Conditions, Privacy Policy, and Cookie Policy.
+- [Download App](https://duseat.com/QR): Direct iOS App Store and Google Play download links.

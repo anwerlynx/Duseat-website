@@ -10,7 +10,6 @@ import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-inter",
   display: "swap",
 });
@@ -21,6 +20,7 @@ const alsHauss = localFont({
   style: "normal",
   variable: "--font-als-hauss",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {

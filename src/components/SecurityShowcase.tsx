@@ -77,6 +77,7 @@ export function SecurityShowcase({ inverted = false }: SecurityShowcaseProps) {
           dragSnapToOrigin
           dragTransition={DRAG_TRANSITION}
           whileTap={{ cursor: "grabbing", scale: 0.96 }}
+          role="img"
           className="cursor-grab select-none"
           aria-label="Duseat zero-spam investor privacy shield"
         >

@@ -75,6 +75,7 @@ export function TestimonialsSection() {
           dragSnapToOrigin
           dragTransition={DRAG_TRANSITION}
           whileTap={{ cursor: "grabbing", scale: 0.96 }}
+          role="img"
           className="cursor-grab select-none"
           aria-label="Duseat verified investor testimonials"
         >

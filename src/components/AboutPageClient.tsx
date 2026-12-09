@@ -437,6 +437,7 @@ export function AboutPageClient() {
                       </div>
 
                       <div
+                        role="img"
                         className="flex items-center gap-0.5 text-[12.5px] text-[#FFD249]"
                         aria-label="5 out of 5 stars"
                       >

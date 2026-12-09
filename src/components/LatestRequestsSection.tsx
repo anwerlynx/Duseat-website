@@ -878,7 +878,7 @@ export function LatestRequestsSection() {
       {/* Centered Minimalist Pagination Dots */}
       {maxIndex > 0 && (
         <div
-          role="tablist"
+          role="group"
           aria-label="Request carousel pages"
           className="mt-6 flex items-center justify-center gap-2"
         >

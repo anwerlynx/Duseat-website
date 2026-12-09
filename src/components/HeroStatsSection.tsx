@@ -191,37 +191,37 @@ export function HeroStatsSection() {
 
   return (
     <section
-      style={{ height: `${spec.sectionHeight}px` }}
-      className="relative w-full overflow-x-clip"
+      className="relative h-[1580px] w-full overflow-x-clip min-[810px]:h-[1340px] min-[1200px]:h-[1500px] min-[1440px]:h-[1520px]"
       aria-label="Duseat Hero and Download Statistics"
     >
-      {/* Native 2560px Retina Dubai Hero Backdrops — Sunlit Burj Al Arab Coastline (Light) & Midnight Burj Khalifa Reflections (Dark) */}
+      {/* Retina Dubai Hero Backdrops — Sunlit Burj Al Arab Coastline (Light) & Midnight Burj Khalifa Reflections (Dark) */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-[820px] overflow-hidden min-[810px]:h-[960px]"
         aria-hidden="true"
       >
-        {/* Light Mode Hero: 1080px Retina Mobile (73KB) / 2560px Desktop (598KB) */}
+        {/* Light Mode Hero (LCP Primary) */}
         <picture className="absolute inset-0 block h-full w-full dark:hidden">
           <source media="(min-width: 768px)" srcSet="/images/hero-dubai-day.webp" />
           <img
             src="/images/hero-dubai-day-mobile.webp"
             alt=""
-            width={2560}
-            height={1707}
+            width={1920}
+            height={1280}
             fetchPriority="high"
             decoding="async"
             className="h-full w-full object-cover object-[34%_44%] min-[768px]:object-[50%_46%]"
           />
         </picture>
 
-        {/* Dark Mode Hero: 1080px Retina Mobile (63KB) / 2560px Desktop (407KB) */}
+        {/* Dark Mode Hero (lazy-loaded so Light Mode never wastes bandwidth on hidden backdrop) */}
         <picture className="absolute inset-0 hidden h-full w-full dark:block">
           <source media="(min-width: 768px)" srcSet="/images/hero-dubai-night.webp" />
           <img
             src="/images/hero-dubai-night-mobile.webp"
             alt=""
-            width={2560}
-            height={1707}
+            width={1920}
+            height={1280}
+            loading="lazy"
             decoding="async"
             className="h-full w-full object-cover object-[55%_42%] min-[768px]:object-[50%_42%]"
           />
@@ -273,10 +273,10 @@ export function HeroStatsSection() {
           <Image
             src="/images/clouds/cloud-panoramic.webp"
             alt=""
-            width={1800}
-            height={354}
-            priority
-            sizes="112vw"
+            width={1440}
+            height={283}
+            unoptimized
+            loading="lazy"
             className="h-full w-full object-cover object-top"
           />
         </div>
@@ -305,28 +305,20 @@ export function HeroStatsSection() {
       {/* Preserved FinTap 3D Scroll-Scrubbed Phone Container with Real Duseat App UI */}
       <motion.div
         style={{
-          top: `${spec.phoneBoxTop}px`,
-          height: `${spec.phoneBoxHeight}px`,
           transformPerspective: 1200,
           x: phoneX,
           y: phoneY,
           scale: phoneScale,
           rotateX: phoneRotateX,
         }}
-        className="pointer-events-none absolute inset-x-0 z-20 overflow-visible will-change-transform"
+        className="pointer-events-none absolute inset-x-0 top-[404px] z-20 h-[762px] overflow-visible will-change-transform min-[810px]:top-[451px] min-[810px]:h-[835px] min-[1200px]:top-[548px] min-[1200px]:h-[844px] min-[1440px]:top-[531px] min-[1440px]:h-[835px]"
       >
-        <div
-          style={{
-            width: `${spec.imgWidth}px`,
-            height: `${spec.imgHeight}px`,
-          }}
-          className="absolute left-1/2 top-0 -translate-x-1/2"
-        >
+        <div className="absolute left-1/2 top-0 h-[768px] w-[390px] -translate-x-1/2 min-[810px]:h-[1652px] min-[810px]:w-[838px] min-[1200px]:h-[2285px] min-[1200px]:w-[1160px] min-[1440px]:h-[2458px] min-[1440px]:w-[1248px]">
           <Image
             src="/images/duseat/screen-1.webp"
             alt="Duseat mobile app showing confirmed $4,000,000 Dubai property investment deal with verified agent"
-            width={800}
-            height={1422}
+            width={640}
+            height={1138}
             priority
             unoptimized
             className="h-full w-full select-none object-contain"
@@ -337,8 +329,6 @@ export function HeroStatsSection() {
       {/* Preserved FinTap 3D Unfolding Stats Block with Real Duseat Store Links */}
       <motion.div
         style={{
-          top: `${spec.statsTop}px`,
-          left: tier === "mobile" ? undefined : spec.statsLeft,
           x: tier === "mobile" ? 0 : "-50%",
           y: statsY,
           transformPerspective: 1200,
@@ -346,11 +336,7 @@ export function HeroStatsSection() {
           rotateX: statsRotateX,
           opacity: statsOpacity,
         }}
-        className={`absolute z-10 flex flex-col items-center text-center will-change-transform ${
-          tier === "mobile"
-            ? "inset-x-4 gap-6"
-            : "w-max gap-7 min-[1440px]:gap-10"
-        }`}
+        className="absolute inset-x-4 top-[1279px] z-10 flex flex-col items-center gap-6 text-center will-change-transform min-[810px]:inset-x-auto min-[810px]:left-[68%] min-[810px]:top-[933px] min-[810px]:w-max min-[810px]:gap-7 min-[1200px]:left-[68%] min-[1200px]:top-[1083px] min-[1440px]:left-[66%] min-[1440px]:top-[1042px] min-[1440px]:gap-10"
       >
         <h2 className="text-[29px] font-semibold leading-[1.3] tracking-[-0.03em] text-black transition-colors duration-300 dark:text-white min-[810px]:text-[38px] min-[1200px]:text-[44px] min-[1440px]:text-[48px] min-[1440px]:leading-[1.3]">
           <span className="block">Trusted by more than</span>
