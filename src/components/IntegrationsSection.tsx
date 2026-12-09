@@ -160,10 +160,10 @@ function PlandexOrbitCard({
 }) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24, scale: 0.96 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0.001, y: 24, scale: 0.97, filter: "blur(8px)" }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.16 }}
+      transition={{ duration: 0.85, delay, ease: [0.16, 1, 0.3, 1] }}
       className={`flex flex-col rounded-[30px] border border-black/[0.03] bg-white p-[20px] text-left ${className}`}
     >
       <PlandexDuotoneIcon kind={item.icon} />

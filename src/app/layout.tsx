@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import localFont from "next/font/local";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import "./globals.css";
 
 const inter = Inter({
@@ -41,9 +43,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${alsHauss.variable} scroll-smooth`}>
+    <html lang="en" className={`${inter.variable} ${alsHauss.variable}`}>
       <body className="font-sans antialiased selection:bg-[#0888FF]/20 selection:text-[#0888FF]">
-        {children}
+        <SmoothScrollProvider>
+          {children}
+          <ScrollToTopButton />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

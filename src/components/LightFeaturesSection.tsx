@@ -95,10 +95,10 @@ function PlandexControlRow({
     >
       {/* Plandex Exact 400x400px Rounded-[40px] Luminous Sky Visual Square */}
       <motion.div
-        initial={{ opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0.001, y: 26, scale: 0.985, filter: "blur(8px)" }}
+        whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+        viewport={{ once: true, amount: 0.16 }}
+        transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
         className={`relative flex h-[350px] w-full max-w-[400px] shrink-0 items-start justify-center overflow-hidden rounded-[36px] min-[810px]:h-[400px] min-[810px]:w-[400px] min-[810px]:rounded-[40px] ${
           imageOnLeft ? "min-[900px]:order-1" : "min-[900px]:order-2"
         }`}
@@ -139,10 +139,10 @@ function PlandexControlRow({
 
       {/* Plandex Exact 360px Editorial Copy Column (Zero Tags, Zero Eyebrows, 16px Gap) */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.65, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0.001, y: 24, filter: "blur(8px)" }}
+        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.85, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
         className={`flex w-full max-w-[360px] shrink-0 flex-col gap-[16px] text-left ${
           imageOnLeft ? "min-[900px]:order-2" : "min-[900px]:order-1"
         }`}
