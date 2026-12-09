@@ -323,10 +323,12 @@ export function LatestRequestsSection() {
   const [savedIds, setSavedIds] = useState<Record<string, boolean>>({});
   const [slideIndex, setSlideIndex] = useState(0);
   const [stageWidth, setStageWidth] = useState(1160);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
 
   const stageRef = useRef<HTMLDivElement>(null);
-  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const wheelLockRef = useRef<number>(0);
+  const didDragRef = useRef(false);
 
   const filteredRequests = useMemo(() => {
     if (activeFilter === "All") return LIVE_INVESTOR_REQUESTS;
@@ -391,39 +393,168 @@ export function LatestRequestsSection() {
   const goNext = () =>
     setSlideIndex((prev) => Math.min(maxIndex, Math.min(prev, maxIndex) + 1));
 
-  // Strictly horizontal touch swipe — never interferes with vertical page scroll
-  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    const t = e.touches[0];
-    if (!t) return;
-    touchStartRef.current = { x: t.clientX, y: t.clientY };
-  };
+  // Keep latest carousel bounds in a ref so native touch/wheel listeners never go stale
+  const navRef = useRef({ clampedIndex, maxIndex, stride });
+  useEffect(() => {
+    navRef.current = { clampedIndex, maxIndex, stride };
+  }, [clampedIndex, maxIndex, stride]);
 
-  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    const start = touchStartRef.current;
-    touchStartRef.current = null;
-    const t = e.changedTouches[0];
-    if (!start || !t) return;
+  // Native axis-locked mobile touch swipe + horizontal-only wheel/trackpad/Shift+wheel
+  // Vertical gestures ALWAYS pass straight through to native page scroll with ZERO interference!
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
 
-    const dx = t.clientX - start.x;
-    const dy = t.clientY - start.y;
-    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.55) {
-      if (dx < 0 && canNext) goNext();
-      else if (dx > 0 && canPrev) goPrev();
-    }
-  };
+    let touchStart: { x: number; y: number; time: number } | null = null;
+    let lockedAxis: "x" | "y" | null = null;
+    let lastDx = 0;
 
-  // Deliberate horizontal-only trackpad swipe (never intercepts vertical deltaY)
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    const absX = Math.abs(e.deltaX);
-    const absY = Math.abs(e.deltaY);
-    if (absX < 28 || absX < absY * 1.8) return;
+    const applyElastic = (dx: number) => {
+      const { clampedIndex: idx, maxIndex: max } = navRef.current;
+      const atStartEdge = idx === 0 && dx > 0;
+      const atEndEdge = idx >= max && dx < 0;
+      return atStartEdge || atEndEdge ? dx * 0.28 : dx;
+    };
 
-    const now = Date.now();
-    if (now - wheelLockRef.current < 420) return;
-    wheelLockRef.current = now;
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      touchStart = { x: t.clientX, y: t.clientY, time: Date.now() };
+      lockedAxis = null;
+      lastDx = 0;
+    };
 
-    if (e.deltaX > 0 && canNext) goNext();
-    else if (e.deltaX < 0 && canPrev) goPrev();
+    const onTouchMove = (e: TouchEvent) => {
+      if (!touchStart || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - touchStart.x;
+      const dy = t.clientY - touchStart.y;
+
+      if (lockedAxis === null) {
+        if (Math.hypot(dx, dy) < 7) return;
+        // Strict horizontal dominance required before locking X; otherwise lock Y for native vertical scroll
+        if (Math.abs(dx) > Math.abs(dy) * 1.18) {
+          lockedAxis = "x";
+          setIsDragging(true);
+        } else {
+          lockedAxis = "y";
+          return;
+        }
+      }
+
+      if (lockedAxis === "y") return;
+
+      // Locked horizontal: prevent page jitter while tracking finger 1:1
+      if (e.cancelable) e.preventDefault();
+      lastDx = dx;
+      setDragOffset(applyElastic(dx));
+    };
+
+    const finishTouch = () => {
+      if (!touchStart) return;
+      if (lockedAxis === "x") {
+        const dt = Math.max(1, Date.now() - touchStart.time);
+        const velocity = lastDx / dt;
+        const { clampedIndex: idx, maxIndex: max } = navRef.current;
+
+        if (lastDx < -34 || (lastDx < -14 && velocity < -0.32)) {
+          setSlideIndex(Math.min(max, idx + 1));
+        } else if (lastDx > 34 || (lastDx > 14 && velocity > 0.32)) {
+          setSlideIndex(Math.max(0, idx - 1));
+        }
+        setDragOffset(0);
+        setIsDragging(false);
+      }
+      touchStart = null;
+      lockedAxis = null;
+      lastDx = 0;
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      const absX = Math.abs(e.deltaX);
+      const absY = Math.abs(e.deltaY);
+      const isShiftHorizontal = e.shiftKey && absY > 6;
+      const isPureHorizontal = absX > 10 && absX > absY * 1.35;
+
+      // Never touch vertical wheel gestures
+      if (!isShiftHorizontal && !isPureHorizontal) return;
+
+      const delta = isShiftHorizontal ? e.deltaY : e.deltaX;
+      const { clampedIndex: idx, maxIndex: max } = navRef.current;
+      const goingNext = delta > 0;
+      const canMove = goingNext ? idx < max : idx > 0;
+
+      if (canMove && e.cancelable) {
+        e.preventDefault();
+      }
+
+      const now = Date.now();
+      if (now - wheelLockRef.current < 260) return;
+      if (!canMove) return;
+
+      wheelLockRef.current = now;
+      setSlideIndex(goingNext ? Math.min(max, idx + 1) : Math.max(0, idx - 1));
+    };
+
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchmove", onTouchMove, { passive: false });
+    el.addEventListener("touchend", finishTouch, { passive: true });
+    el.addEventListener("touchcancel", finishTouch, { passive: true });
+    el.addEventListener("wheel", onWheel, { passive: false });
+
+    return () => {
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchmove", onTouchMove);
+      el.removeEventListener("touchend", finishTouch);
+      el.removeEventListener("touchcancel", finishTouch);
+      el.removeEventListener("wheel", onWheel);
+    };
+  }, []);
+
+  // Desktop mouse click-and-drag horizontal scrubbing (ignores button/link clicks)
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    if ((e.target as HTMLElement)?.closest("button, a")) return;
+
+    const startX = e.clientX;
+    let moved = false;
+    let lastDx = 0;
+    didDragRef.current = false;
+
+    const onMouseMove = (moveEvent: MouseEvent) => {
+      const dx = moveEvent.clientX - startX;
+      if (!moved && Math.abs(dx) < 6) return;
+      moved = true;
+      didDragRef.current = true;
+      setIsDragging(true);
+      lastDx = dx;
+
+      const { clampedIndex: idx, maxIndex: max } = navRef.current;
+      const atEdge = (idx === 0 && dx > 0) || (idx >= max && dx < 0);
+      setDragOffset(atEdge ? dx * 0.28 : dx);
+    };
+
+    const onMouseUp = () => {
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mouseup", onMouseUp);
+
+      if (moved) {
+        const { clampedIndex: idx, maxIndex: max, stride: step } = navRef.current;
+        if (Math.abs(lastDx) > 40) {
+          const cardsDelta = Math.max(1, Math.round(Math.abs(lastDx) / step));
+          if (lastDx < 0) setSlideIndex(Math.min(max, idx + cardsDelta));
+          else setSlideIndex(Math.max(0, idx - cardsDelta));
+        }
+        setDragOffset(0);
+        setIsDragging(false);
+        setTimeout(() => {
+          didDragRef.current = false;
+        }, 80);
+      }
+    };
+
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mouseup", onMouseUp);
   };
 
   const toggleSave = (id: string) => {
@@ -534,22 +665,26 @@ export function LatestRequestsSection() {
         </div>
       </div>
 
-      {/* Zero-Scroll-Blocking GPU Carousel Stage */}
+      {/* Zero-Scroll-Blocking GPU Carousel Stage (Live Axis-Locked Touch + Mouse Drag + Horizontal Wheel) */}
       <div
         ref={stageRef}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        onWheel={handleWheel}
-        className="relative mt-6 w-full max-w-[1160px] touch-pan-y overflow-hidden py-2"
+        onMouseDown={handleMouseDown}
+        className={`relative mt-6 w-full max-w-[1160px] touch-pan-y select-none overflow-hidden py-2 ${
+          isDragging ? "cursor-grabbing" : "cursor-grab"
+        }`}
       >
         <motion.div
-          animate={{ x: -targetOffset }}
-          transition={{
-            type: "spring",
-            stiffness: 310,
-            damping: 34,
-            mass: 0.9,
-          }}
+          animate={{ x: -targetOffset + dragOffset }}
+          transition={
+            isDragging
+              ? { duration: 0 }
+              : {
+                  type: "spring",
+                  stiffness: 320,
+                  damping: 34,
+                  mass: 0.9,
+                }
+          }
           style={{ gap: `${cardGap}px` }}
           className="flex will-change-transform"
         >

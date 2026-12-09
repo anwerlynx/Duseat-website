@@ -81,15 +81,15 @@ export function SecurityShowcase({ inverted = false }: SecurityShowcaseProps) {
           aria-label="Duseat zero-spam investor privacy shield"
         >
           <div
-            className={`relative flex h-[60px] w-[60px] items-center justify-center rounded-[16px] border-[2px] border-[#00C2CB] shadow-[0_14px_34px_rgba(0,194,203,0.32)] min-[810px]:h-[72px] min-[810px]:w-[72px] min-[810px]:rounded-[20px] ${
+            className={`relative flex h-[62px] w-[62px] items-center justify-center rounded-[18px] border transition-colors duration-300 min-[810px]:h-[72px] min-[810px]:w-[72px] min-[810px]:rounded-[20px] ${
               inverted
-                ? "bg-gradient-to-b from-[#0C2B2E] to-[#081719]"
-                : "bg-gradient-to-b from-[#0E3337] to-[#071517]"
+                ? "border-[#01CCD2]/45 bg-gradient-to-br from-white via-[#EEFCFD] to-[#D8F8FA] shadow-[0_14px_34px_rgba(1,204,210,0.22)]"
+                : "border-[#01CCD2]/55 bg-gradient-to-br from-[#030A36] via-[#061D36] to-[#083842] shadow-[0_14px_38px_rgba(1,204,210,0.34)]"
             }`}
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-[14px] bg-[radial-gradient(circle_at_50%_0%,rgba(0,194,203,0.45)_0%,transparent_72%)] min-[810px]:rounded-[18px]"
+              className="pointer-events-none absolute inset-0 rounded-[17px] bg-[radial-gradient(circle_at_30%_0%,rgba(1,204,210,0.42)_0%,transparent_72%)] min-[810px]:rounded-[19px]"
             />
             <svg
               width="34"
@@ -97,23 +97,27 @@ export function SecurityShowcase({ inverted = false }: SecurityShowcaseProps) {
               viewBox="0 0 36 36"
               fill="none"
               aria-hidden="true"
-              className="relative z-10 h-[30px] w-[30px] min-[810px]:h-[36px] min-[810px]:w-[36px]"
+              className="relative z-10 h-[32px] w-[32px] min-[810px]:h-[38px] min-[810px]:w-[38px]"
             >
               <path
                 d="M18 4.5L29 8.8V17.4C29 24.3 24.3 29.7 18 32C11.7 29.7 7 24.3 7 17.4V8.8L18 4.5Z"
-                fill="url(#duseatShieldGrad)"
+                fill={inverted ? "url(#duseatShieldLight)" : "url(#duseatShieldDark)"}
               />
               <path
                 d="M13.5 18.2L16.7 21.4L23 14.8"
-                stroke="#071517"
+                stroke={inverted ? "#FFFFFF" : "#030A36"}
                 strokeWidth="2.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
               <defs>
-                <linearGradient id="duseatShieldGrad" x1="18" y1="4.5" x2="18" y2="32" gradientUnits="userSpaceOnUse">
+                <linearGradient id="duseatShieldDark" x1="18" y1="4.5" x2="18" y2="32" gradientUnits="userSpaceOnUse">
                   <stop stopColor="#8BF3F8" />
-                  <stop offset="1" stopColor="#00C2CB" />
+                  <stop offset="1" stopColor="#01CCD2" />
+                </linearGradient>
+                <linearGradient id="duseatShieldLight" x1="18" y1="4.5" x2="18" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#01CCD2" />
+                  <stop offset="1" stopColor="#030A36" />
                 </linearGradient>
               </defs>
             </svg>

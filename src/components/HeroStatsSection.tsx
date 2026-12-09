@@ -195,41 +195,52 @@ export function HeroStatsSection() {
       className="relative w-full overflow-x-clip"
       aria-label="Duseat Hero and Download Statistics"
     >
-      {/* Habitline Reference Hero Backdrop: Bespoke Motion-Blurred Dubai Real Estate Photo + Exact Curved White Horizon Arc */}
+      {/* Modern Editorial Motion-Blur Hero Backdrop (Dedicated Desktop 16:9 + Mobile 9:16 High-Res) */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-[820px] overflow-hidden min-[810px]:h-[960px]"
         aria-hidden="true"
       >
-        {/* Iconic Dubai Marina Blue-Hour Golden Twilight Skyline */}
+        {/* Desktop High-Res Horizontal Motion-Blur Dubai Architectural Streaks */}
         <Image
-          src="/images/hero-duseat-skyline.webp"
+          src="/images/hero-duseat-motion-desktop.webp"
           alt=""
           width={1344}
           height={756}
           priority
-          sizes="100vw"
-          className="h-full w-full scale-[1.03] object-cover object-[50%_75%]"
+          unoptimized
+          className="hidden h-full w-full scale-[1.02] object-cover object-center min-[768px]:block"
         />
 
-        {/* Subtle Top/Center Readability Vignette letting the Dubai Marina twilight skyline shine */}
+        {/* Mobile High-Res Vertical 9:16 Motion-Blur Dubai Towers */}
+        <Image
+          src="/images/hero-duseat-motion-mobile.webp"
+          alt=""
+          width={756}
+          height={1344}
+          priority
+          unoptimized
+          className="block h-full w-full scale-[1.02] object-cover object-[50%_54%] min-[768px]:hidden"
+        />
+
+        {/* Subtle Top Readability Vignette keeping white headline razor-sharp */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(6, 12, 20, 0.30) 0%, rgba(6, 14, 22, 0.14) 48%, rgba(6, 14, 22, 0.08) 100%)",
+              "linear-gradient(180deg, rgba(3, 10, 26, 0.34) 0%, rgba(3, 12, 24, 0.14) 48%, rgba(3, 12, 24, 0.08) 100%)",
           }}
         />
 
-        {/* Subtle Duseat #00C2CB Luminous Glow behind the Rising Hero Phone */}
+        {/* Subtle Duseat #01CCD2 Luminous Aura behind the Rising Hero Phone */}
         <div
-          className="absolute left-1/2 top-[340px] h-[440px] w-[360px] -translate-x-1/2 rounded-full blur-[72px] min-[810px]:top-[360px] min-[810px]:h-[520px] min-[810px]:w-[520px]"
+          className="absolute left-1/2 top-[340px] h-[440px] w-[360px] -translate-x-1/2 rounded-full blur-[78px] min-[810px]:top-[360px] min-[810px]:h-[520px] min-[810px]:w-[540px]"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(0, 194, 203, 0.28) 0%, rgba(0, 194, 203, 0.10) 48%, rgba(0, 194, 203, 0) 74%)",
+              "radial-gradient(ellipse at center, rgba(1, 204, 210, 0.28) 0%, rgba(1, 204, 210, 0.10) 48%, rgba(1, 204, 210, 0) 74%)",
           }}
         />
 
-        {/* Exact Habitline Curved Horizon Bowl Transition (#FCFCFC in Light, #09090B in Dark) */}
+        {/* Curved Horizon Bowl Transition (#FCFCFC in Light, Seamless Obsidian #09090B in Dark) */}
         <div className="absolute -bottom-[24px] -left-[8%] right-[-8%] h-[210px] text-[#FCFCFC] blur-[22px] transition-colors duration-500 dark:text-[#09090B] min-[810px]:-bottom-[32px] min-[810px]:h-[330px] min-[810px]:blur-[26px]">
           <svg
             viewBox="0 0 1920 530"
@@ -243,8 +254,8 @@ export function HeroStatsSection() {
           </svg>
         </div>
 
-        {/* Soft Dreamy Cloud Mist gently kissing the bottom curved horizon */}
-        <div className="absolute -bottom-[14px] inset-x-[-6%] h-[110px] opacity-90 transition-opacity duration-500 dark:opacity-15 min-[810px]:h-[150px]">
+        {/* Light Mode Only: Soft Dreamy White Cloud Mist gently kissing the curved horizon (hidden in Dark Mode so no clipped grey sky appears) */}
+        <div className="absolute -bottom-[14px] inset-x-[-6%] h-[110px] opacity-90 transition-opacity duration-500 dark:hidden min-[810px]:h-[150px]">
           <Image
             src="/images/clouds/cloud-panoramic.webp"
             alt=""
@@ -257,7 +268,7 @@ export function HeroStatsSection() {
         </div>
 
         {/* Crisp bottom melt seam matching active upper canvas (#FCFCFC light / #09090B dark) */}
-        <div className="absolute inset-x-0 bottom-0 h-[72px] bg-gradient-to-b from-transparent to-[#FCFCFC] transition-colors duration-500 dark:to-[#09090B]" />
+        <div className="absolute inset-x-0 bottom-0 h-[96px] bg-gradient-to-b from-transparent via-[#FCFCFC]/55 to-[#FCFCFC] transition-colors duration-500 dark:via-[#09090B]/70 dark:to-[#09090B]" />
       </div>
 
       {/* Hero Copy Stage (All Elements & Proportions 100% Preserved, Crisp White over Dark Twilight Backdrop) */}

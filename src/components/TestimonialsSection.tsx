@@ -77,15 +77,39 @@ export function TestimonialsSection() {
           dragTransition={DRAG_TRANSITION}
           whileTap={{ cursor: "grabbing", scale: 0.96 }}
           className="cursor-grab select-none"
+          aria-label="Duseat verified investor testimonials"
         >
-          <Image
-            src="/images/badge-testimonials.png"
-            alt="Testimonials icon"
-            width={144}
-            height={144}
-            draggable={false}
-            className="pointer-events-none h-[56px] w-[56px] rounded-[14px] object-contain"
-          />
+          <div className="relative flex h-[58px] w-[58px] items-center justify-center rounded-[16px] border border-[#01CCD2]/35 bg-gradient-to-br from-[#030A36] via-[#061C38] to-[#083A44] shadow-[0_14px_30px_rgba(1,204,210,0.22)] dark:border-[#01CCD2]/45 dark:from-[#0C262E] dark:via-[#071923] dark:to-[#030A36] dark:shadow-[0_14px_34px_rgba(1,204,210,0.28)] min-[810px]:h-[62px] min-[810px]:w-[62px] min-[810px]:rounded-[18px]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-[15px] bg-[radial-gradient(circle_at_30%_0%,rgba(1,204,210,0.38)_0%,transparent_70%)] min-[810px]:rounded-[17px]"
+            />
+            <svg
+              width="30"
+              height="30"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+              className="relative z-10 h-[28px] w-[28px] min-[810px]:h-[30px] min-[810px]:w-[30px]"
+            >
+              {/* Back Interlocking Bubble (Official White / Soft Cyan) */}
+              <path
+                d="M7 13.5C7 10.46 9.46 8 12.5 8H19.5C22.54 8 25 10.46 25 13.5V16C25 19.04 22.54 21.5 19.5 21.5H17.2L14 24.5V21.5H12.5C9.46 21.5 7 19.04 7 16V13.5Z"
+                fill="#FFFFFF"
+                fillOpacity="0.92"
+              />
+              {/* Front Accent Bubble (Official #01CCD2) */}
+              <path
+                d="M12.5 10.5H20.5C23.26 10.5 25.5 12.74 25.5 15.5V17C25.5 19.76 23.26 22 20.5 22H18.8L21.5 25V22H12.5C10.5 22 9 20.4 9 18.5V14C9 12.07 10.57 10.5 12.5 10.5Z"
+                fill="#01CCD2"
+                fillOpacity="0.82"
+              />
+              {/* Crisp 3 Message Dots */}
+              <circle cx="13.5" cy="16.2" r="1.35" fill="#030A36" />
+              <circle cx="17.2" cy="16.2" r="1.35" fill="#030A36" />
+              <circle cx="20.9" cy="16.2" r="1.35" fill="#030A36" />
+            </svg>
+          </div>
         </motion.div>
 
         <h2 className="mt-4 text-[36px] font-medium leading-[1.2] tracking-[-0.05em] min-[810px]:text-[44px] min-[1200px]:text-[48px]">
