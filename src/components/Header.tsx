@@ -22,7 +22,6 @@ const NAV_SPRING = {
 
 const NAV_LINKS = [
   { label: "How it Works", href: "/#how-it-works" },
-  { label: "Global Investors", href: "/globalinvestor" },
   { label: "Blog", href: "/blog" },
   { label: "Plans", href: "/#plans" },
   { label: "About", href: "/about" },
@@ -31,7 +30,6 @@ const NAV_LINKS = [
 const MOBILE_MENU_LINKS = [
   { label: "Home", href: "/" },
   { label: "How it Works", href: "/#how-it-works" },
-  { label: "Global Investors", href: "/globalinvestor" },
   { label: "Blog & Insights", href: "/blog" },
   { label: "Investor Guide", href: "/knowledge-base/investor" },
   { label: "Agent Guide", href: "/knowledge-base/agent" },

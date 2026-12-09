@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { SmoothReveal } from "@/components/SmoothReveal";
+import { useTheme } from "@/components/ThemeProvider";
 import { DUSEAT_LINKS } from "@/data/content";
 import {
   FEATURED_COUNTRIES,
@@ -12,6 +12,7 @@ import {
   GLOBAL_REGIONS,
   type ContinentId,
   type CountryGuideEntry,
+  type FeaturedCountrySpotlight,
 } from "@/data/global-and-developers";
 
 const PANEL_EASE = [0.22, 1, 0.36, 1] as const;
@@ -24,13 +25,28 @@ const ACCORDION_SPRING = {
 };
 
 export function GlobalInvestorClient() {
+  const { isDarkTheme } = useTheme();
   const [activeRegionId, setActiveRegionId] = useState<ContinentId>("asia");
   const [selectedCountry, setSelectedCountry] =
     useState<CountryGuideEntry | null>(GLOBAL_REGIONS[0].countries[0] ?? null);
+  const [countrySearch, setCountrySearch] = useState("");
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const [expandedSpotlightId, setExpandedSpotlightId] = useState<string | null>(
-    null,
-  );
+  const [activeSpotlight, setActiveSpotlight] =
+    useState<FeaturedCountrySpotlight | null>(null);
+
+  useEffect(() => {
+    if (!activeSpotlight) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveSpotlight(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeSpotlight]);
 
   const activeRegion =
     GLOBAL_REGIONS.find((region) => region.id === activeRegionId) ??
@@ -41,13 +57,51 @@ export function GlobalInvestorClient() {
     const nextRegion = GLOBAL_REGIONS.find((r) => r.id === regionId);
     setSelectedCountry(nextRegion?.countries[0] ?? null);
     setOpenFaqIndex(0);
+    setCountrySearch("");
+  };
+
+  // Live cross-continent search across all 65+ country guides
+  const searchResults = useMemo(() => {
+    const q = countrySearch.trim().toLowerCase();
+    if (!q) return null;
+    const hits: Array<{
+      regionId: ContinentId;
+      regionName: string;
+      country: CountryGuideEntry;
+    }> = [];
+    for (const region of GLOBAL_REGIONS) {
+      for (const country of region.countries) {
+        if (
+          country.name.toLowerCase().includes(q) ||
+          region.name.toLowerCase().includes(q)
+        ) {
+          hits.push({
+            regionId: region.id,
+            regionName: region.name,
+            country,
+          });
+        }
+      }
+    }
+    return hits;
+  }, [countrySearch]);
+
+  const handlePickSearchResult = (
+    regionId: ContinentId,
+    country: CountryGuideEntry
+  ) => {
+    setActiveRegionId(regionId);
+    setSelectedCountry(country);
+    setOpenFaqIndex(0);
+    setCountrySearch("");
   };
 
   const handleJumpToContinent = (continentName: string) => {
     const matched = GLOBAL_REGIONS.find(
-      (r) => r.name.toLowerCase() === continentName.toLowerCase(),
+      (r) => r.name.toLowerCase() === continentName.toLowerCase()
     );
     if (matched) {
+      setActiveSpotlight(null);
       handleSelectRegion(matched.id);
       const el = document.getElementById("region-explorer");
       if (el) {
@@ -57,166 +111,221 @@ export function GlobalInvestorClient() {
   };
 
   return (
-    <div className="w-full pb-10">
-      {/* Editorial Split Hero (Plandex / Chrom Light Aesthetic) */}
-      <section className="mx-auto w-full max-w-[1280px] px-4 pt-3 min-[810px]:px-10 min-[810px]:pt-6">
-        <div className="grid grid-cols-1 items-center gap-10 min-[1024px]:grid-cols-[1.08fr_0.92fr] min-[1024px]:gap-14">
-          {/* Left Column: Typography & CTAs */}
-          <SmoothReveal y={18}>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#00C2CB]/20 bg-[#E5FAFB] px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.04em] text-[#00C2CB] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00C2CB]" />
-              <span>{GLOBAL_INVESTOR_HUB.heroBadge}</span>
-            </div>
-
-            <h1 className="mt-5 text-[38px] font-semibold leading-[1.06] tracking-[-0.04em] text-[#111111] min-[640px]:text-[50px] min-[1160px]:text-[58px]">
-              <span className="text-gradient-dark-fade block">
-                Invest in Dubai from
-              </span>
-              <span className="block text-[#111111]">
-                Anywhere in the World
-              </span>
-            </h1>
-
-            <p className="mt-5 max-w-[560px] text-[16px] font-medium leading-[1.6] tracking-[-0.015em] text-[#6E6E73] min-[810px]:text-[18px]">
-              {GLOBAL_INVESTOR_HUB.heroSubtitle}
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+    <div className="w-full pb-8">
+      {/* 1. Architectural Editorial Hero (Cohesive Swiss / Framer Design Language) */}
+      <section className="mx-auto w-full max-w-[1180px] px-5 pt-4 min-[810px]:px-10 min-[810px]:pt-8">
+        <SmoothReveal y={14}>
+          {/* Quiet Breadcrumb & Corridor Status */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2 text-[13px] font-medium text-[#71717A] dark:text-white/45"
+            >
               <Link
-                href="/QR"
-                className="inline-flex h-[48px] items-center gap-2 rounded-full bg-[#00C2CB] px-6 text-[14.5px] font-semibold tracking-[-0.02em] text-white shadow-[0_12px_30px_rgba(0,194,203,0.28)] transition-all hover:bg-[#00C2CB] active:scale-[0.98]"
+                href="/"
+                className="transition-colors hover:text-[#111111] dark:hover:text-white"
               >
-                <span>Post Investment Request</span>
-                <span aria-hidden="true">&rarr;</span>
+                Home
               </Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-[#111111] dark:text-white">
+                Global Investors
+              </span>
+            </nav>
 
-              <a
-                href="#region-explorer"
-                className="inline-flex h-[48px] items-center gap-2 rounded-full border border-black/[0.08] bg-white px-6 text-[14.5px] font-semibold tracking-[-0.02em] text-[#111111] shadow-[0_4px_16px_rgba(0,0,0,0.03)] transition-colors hover:border-black/[0.16] hover:bg-[#FAFAFB]"
-              >
-                <span>Explore 6 Continents</span>
-              </a>
+            <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A8B0] dark:text-[#01CCD2]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00C2CB]" />
+              65+ Countries · 6 Continents
+            </span>
+          </div>
+
+          {/* Editorial 12-Column Display Header */}
+          <div className="mt-8 grid grid-cols-1 gap-7 min-[960px]:mt-10 min-[960px]:grid-cols-12 min-[960px]:items-end min-[960px]:gap-10">
+            <div className="min-[960px]:col-span-7">
+              <h1 className="text-[36px] font-semibold leading-[1.06] tracking-[-0.045em] text-[#111111] dark:text-white min-[600px]:text-[48px] min-[1024px]:text-[58px]">
+                <span className="block">Invest in Dubai from</span>
+                <span className="block text-[#00C2CB]">
+                  anywhere in the world.
+                </span>
+              </h1>
             </div>
 
-            {/* Trust Micro-Bar */}
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium text-[#6E6E73]">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#10B981]" />
-                0% Property &amp; Capital Gains Tax
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#00C2CB]" />
-                DLD Escrow Protected
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#111111]" />
-                Zero Cold Calls
-              </span>
-            </div>
-          </SmoothReveal>
+            <div className="flex flex-col items-start min-[960px]:col-span-5">
+              <p className="text-[15.5px] font-normal leading-[1.6] tracking-[-0.01em] text-[#52525B] dark:text-white/65 min-[810px]:text-[16.5px]">
+                {GLOBAL_INVESTOR_HUB.heroSubtitle}
+              </p>
 
-          {/* Right Column: Dual Editorial Photography Composition */}
-          <SmoothReveal delay={0.08} y={20}>
-            <div className="relative mx-auto w-full max-w-[560px]">
-              {/* Primary Editorial Photo */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-black/[0.06] bg-[#09090B] shadow-[0_22px_60px_rgba(0,0,0,0.12)]">
-                <Image
-                  src={GLOBAL_INVESTOR_HUB.heroImages.primary}
-                  alt="Global investors exploring Dubai real estate investment corridors"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 540px"
-                  className="object-cover object-center"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#050814]/75 via-transparent to-transparent"
-                />
-
-                {/* Top-Left Live Corridor Pill */}
-                <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/45 px-3.5 py-1.5 text-[12px] font-semibold text-white backdrop-blur-md">
-                  <span className="h-2 w-2 rounded-full bg-[#45E4EC]" />
-                  <span>{GLOBAL_INVESTOR_HUB.totalGuides} Active Country Guides</span>
-                </div>
-
-                {/* Bottom Caption Bar */}
-                <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
-                  <div className="rounded-[18px] border border-white/15 bg-black/50 px-4 py-3 text-white backdrop-blur-md">
-                    <p className="text-[11px] font-semibold tracking-[0.06em] text-[#8BF0F5] uppercase">
-                      Cross-Border Access
-                    </p>
-                    <p className="mt-0.5 text-[14px] font-semibold tracking-[-0.02em]">
-                      100% Remote Freehold Ownership
-                    </p>
-                  </div>
-
-                  {/* Secondary Inset Preview Thumbnail */}
-                  <div className="relative hidden h-[86px] w-[124px] shrink-0 overflow-hidden rounded-[16px] border-2 border-white/85 shadow-[0_12px_28px_rgba(0,0,0,0.3)] min-[480px]:block">
-                    <Image
-                      src={GLOBAL_INVESTOR_HUB.heroImages.secondary}
-                      alt="Dubai real estate architecture for international investors"
-                      fill
-                      sizes="124px"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/QR"
+                  className="inline-flex h-[44px] items-center gap-2 rounded-full bg-[#00C2CB] px-6 text-[14px] font-semibold tracking-[-0.015em] text-white transition-all hover:bg-[#00AEB6] active:scale-[0.98]"
+                >
+                  <span>Post Investment Request</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+                <a
+                  href="#region-explorer"
+                  className={`inline-flex h-[44px] items-center rounded-full border px-5 text-[14px] font-medium tracking-[-0.015em] transition-colors ${
+                    isDarkTheme
+                      ? "border-white/12 text-white/80 hover:border-white/25 hover:text-white"
+                      : "border-black/10 text-[#3F3F46] hover:border-black/25 hover:text-[#111111]"
+                  }`}
+                >
+                  Explore 6 Continents
+                </a>
               </div>
             </div>
-          </SmoothReveal>
-        </div>
+          </div>
 
-        {/* Animated Global Stats Strip */}
-        <div className="mt-10 grid grid-cols-2 gap-3.5 min-[810px]:mt-14 min-[810px]:grid-cols-4 min-[810px]:gap-5">
-          {GLOBAL_INVESTOR_HUB.stats.map((stat, idx) => (
-            <SmoothReveal key={stat.label} delay={idx * 0.06} y={14}>
-              <div className="flex h-full flex-col justify-between rounded-[24px] border border-black/[0.05] bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.035)] min-[810px]:p-6">
-                <p className="text-[30px] font-semibold leading-none tracking-[-0.04em] text-[#111111] min-[810px]:text-[36px]">
+          {/* Clean Hairline Architectural Metrics Strip */}
+          <div className="mt-10 grid grid-cols-2 border-y border-black/[0.07] dark:border-white/[0.08] min-[760px]:mt-12 min-[760px]:grid-cols-4">
+            {GLOBAL_INVESTOR_HUB.stats.map((stat, idx) => (
+              <div
+                key={stat.label}
+                className={`py-5 min-[760px]:py-6 ${
+                  idx % 2 === 1 ? "pl-5 min-[760px]:pl-7" : "pr-4"
+                } ${
+                  idx > 0
+                    ? "min-[760px]:border-l min-[760px]:border-black/[0.07] min-[760px]:pl-7 dark:min-[760px]:border-white/[0.08]"
+                    : ""
+                } ${
+                  idx >= 2
+                    ? "border-t border-black/[0.07] dark:border-white/[0.08] min-[760px]:border-t-0"
+                    : ""
+                }`}
+              >
+                <p className="text-[26px] font-semibold leading-none tracking-[-0.04em] tabular-nums text-[#111111] dark:text-white min-[810px]:text-[32px]">
                   {stat.value}
                 </p>
-                <div className="mt-3">
-                  <p className="text-[14px] font-semibold tracking-[-0.02em] text-[#111111]">
-                    {stat.label}
-                  </p>
-                  <p className="mt-0.5 text-[12.5px] leading-[1.45] text-[#6E6E73]">
-                    {stat.detail}
-                  </p>
-                </div>
+                <p className="mt-2 text-[13px] font-medium tracking-[-0.01em] text-[#71717A] dark:text-white/50">
+                  {stat.label}
+                </p>
               </div>
-            </SmoothReveal>
-          ))}
-        </div>
+            ))}
+          </div>
+        </SmoothReveal>
       </section>
 
-      {/* Interactive 6-Continent Region Explorer (RealDev Region Explorer Style) */}
+      {/* 2. Interactive 6-Continent & 65-Country Corridor Explorer */}
       <section
         id="region-explorer"
         aria-label="Global Region Explorer"
-        className="mx-auto mt-16 w-full max-w-[1280px] scroll-mt-24 px-4 min-[810px]:mt-24 min-[810px]:px-10"
+        className="mx-auto mt-14 w-full max-w-[1180px] scroll-mt-24 px-5 min-[810px]:mt-20 min-[810px]:px-10"
       >
         <SmoothReveal>
-          <div className="flex flex-col justify-between gap-5 min-[810px]:flex-row min-[810px]:items-end">
-            <div className="max-w-[620px]">
-              <p className="text-[12.5px] font-semibold tracking-[0.08em] text-[#00C2CB] uppercase">
-                6-Continent Region Explorer
+          <div className="flex flex-col justify-between gap-4 min-[810px]:flex-row min-[810px]:items-end">
+            <div className="max-w-[580px]">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A8B0] dark:text-[#01CCD2]">
+                6-Continent Corridor Explorer
               </p>
-              <h2 className="mt-2.5 text-[30px] font-semibold leading-[1.12] tracking-[-0.04em] text-[#111111] min-[810px]:text-[42px]">
-                Select your region for tailored UAE market insights
+              <h2 className="mt-2.5 text-[28px] font-semibold leading-[1.12] tracking-[-0.04em] text-[#111111] dark:text-white min-[810px]:text-[38px]">
+                Tailored UAE property insights by region
               </h2>
             </div>
-            <p className="max-w-[380px] text-[14.5px] leading-[1.6] text-[#6E6E73]">
-              Explore all 65 country and regional guides published on Duseat —
-              complete with cross-border legal protections, pain-point
-              solutions, and regional FAQs.
-            </p>
+
+            {/* Instant Global Country Search */}
+            <div className="relative w-full min-[810px]:w-[280px]">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A] dark:text-white/40"
+              >
+                <path
+                  d="M9 15.5C12.5899 15.5 15.5 12.5899 15.5 9C15.5 5.41015 12.5899 2.5 9 2.5C5.41015 2.5 2.5 5.41015 2.5 9C2.5 12.5899 5.41015 15.5 9 15.5Z"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                />
+                <path
+                  d="M13.8 13.8L17.5 17.5"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <input
+                type="text"
+                value={countrySearch}
+                onChange={(e) => setCountrySearch(e.target.value)}
+                placeholder="Search 65+ countries..."
+                aria-label="Search country investor guides"
+                className={`h-[42px] w-full rounded-full border pl-9 pr-8 text-[13.5px] font-medium transition-colors focus:border-[#00C2CB] focus:outline-none ${
+                  isDarkTheme
+                    ? "border-white/[0.1] bg-[#121215] text-white placeholder:text-white/35"
+                    : "border-black/[0.08] bg-white text-[#111111] placeholder:text-[#A1A1AA]"
+                }`}
+              />
+              {countrySearch && (
+                <button
+                  type="button"
+                  onClick={() => setCountrySearch("")}
+                  aria-label="Clear country search"
+                  className="absolute right-2.5 top-1/2 flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-[#71717A] hover:text-[#111111] dark:text-white/50 dark:hover:text-white"
+                >
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 3L9 9M9 3L3 9"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </button>
+              )}
+
+              {/* Instant Search Results Dropdown */}
+              {searchResults && (
+                <div
+                  className={`absolute inset-x-0 top-[48px] z-30 max-h-[260px] overflow-y-auto rounded-[18px] border p-1.5 shadow-[0_18px_45px_rgba(0,0,0,0.18)] ${
+                    isDarkTheme
+                      ? "border-white/[0.1] bg-[#141418]"
+                      : "border-black/[0.08] bg-white"
+                  }`}
+                >
+                  {searchResults.length > 0 ? (
+                    searchResults.map(({ regionId, regionName, country }) => (
+                      <button
+                        key={`${regionId}-${country.id}`}
+                        type="button"
+                        onClick={() =>
+                          handlePickSearchResult(regionId, country)
+                        }
+                        className={`flex w-full cursor-pointer items-center justify-between rounded-[12px] px-3 py-2 text-left text-[13.5px] transition-colors ${
+                          isDarkTheme
+                            ? "text-white hover:bg-white/[0.07]"
+                            : "text-[#111111] hover:bg-black/[0.04]"
+                        }`}
+                      >
+                        <span className="font-medium">{country.name}</span>
+                        <span className="text-[11.5px] text-[#71717A] dark:text-white/45">
+                          {regionName}
+                        </span>
+                      </button>
+                    ))
+                  ) : (
+                    <p className="px-3 py-3 text-[13px] text-[#71717A] dark:text-white/50">
+                      No country guide matched &ldquo;{countrySearch}&rdquo;.
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </SmoothReveal>
 
-        {/* Continent Tabs Strip */}
+        {/* Clean Continent Tabs Bar (Directly on Canvas) */}
         <div
           role="tablist"
           aria-label="Select investor continent"
-          className="mt-7 flex gap-2 overflow-x-auto pb-2 min-[960px]:flex-wrap min-[960px]:overflow-visible min-[960px]:pb-0"
+          className="mt-7 flex gap-1.5 overflow-x-auto border-b border-black/[0.07] pb-4 dark:border-white/[0.08] min-[960px]:flex-wrap min-[960px]:overflow-visible"
         >
           {GLOBAL_REGIONS.map((region) => {
             const isActive = region.id === activeRegion.id;
@@ -228,29 +337,31 @@ export function GlobalInvestorClient() {
                 aria-selected={isActive}
                 aria-controls={`region-panel-${region.id}`}
                 onClick={() => handleSelectRegion(region.id)}
-                className={`relative inline-flex shrink-0 items-center gap-2.5 rounded-full px-4 py-2.5 text-[14px] font-semibold tracking-[-0.02em] transition-colors ${
+                className={`relative inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-[13.5px] font-medium tracking-[-0.015em] transition-colors ${
                   isActive
                     ? "text-white"
-                    : "border border-black/[0.06] bg-white text-[#3D3D42] hover:border-black/[0.14] hover:text-[#111111]"
+                    : "text-[#52525B] hover:text-[#111111] dark:text-white/60 dark:hover:text-white"
                 }`}
               >
                 {isActive && (
                   <motion.span
-                    layoutId="activeContinentPill"
+                    layoutId="globalRegionPill"
                     transition={{
                       type: "spring",
                       stiffness: 420,
                       damping: 36,
                     }}
-                    className="absolute inset-0 rounded-full bg-[#111111] shadow-[0_8px_24px_rgba(17,17,17,0.18)]"
+                    className={`absolute inset-0 rounded-full ${
+                      isDarkTheme ? "bg-[#00C2CB]" : "bg-[#111111]"
+                    }`}
                   />
                 )}
                 <span className="relative z-10">{region.name}</span>
                 <span
-                  className={`relative z-10 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                  className={`relative z-10 text-[11.5px] tabular-nums ${
                     isActive
-                      ? "bg-white/15 text-white"
-                      : "bg-black/[0.05] text-[#6E6E73]"
+                      ? "text-white/75"
+                      : "text-[#A1A1AA] dark:text-white/35"
                   }`}
                 >
                   {region.countries.length}
@@ -260,198 +371,167 @@ export function GlobalInvestorClient() {
           })}
         </div>
 
-        {/* Animated Active Continent Content */}
+        {/* Active Continent Stage */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeRegion.id}
             id={`region-panel-${activeRegion.id}`}
             role="tabpanel"
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3, ease: PANEL_EASE }}
-            className="mt-6 space-y-6"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: PANEL_EASE }}
+            className="mt-9 space-y-14"
           >
-            {/* 1. Regional Header + Interactive Country Pills Card */}
-            <div className="overflow-hidden rounded-[28px] border border-black/[0.05] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.035)]">
-              <div className="grid grid-cols-1 min-[960px]:grid-cols-[1.25fr_0.75fr]">
-                {/* Left Narrative & Country Pills */}
-                <div className="p-6 min-[810px]:p-9">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="rounded-full bg-[#E5FAFB] px-3 py-1 text-[12px] font-semibold text-[#00C2CB]">
-                      {activeRegion.name} Hub
-                    </span>
-                    <span className="text-[13px] font-medium text-[#6E6E73]">
-                      {activeRegion.tagline}
-                    </span>
+            {/* A. 2-Column Split: Country Selector Index (Left) + Live Country Brief Card (Right) */}
+            <div className="grid grid-cols-1 items-start gap-8 min-[960px]:grid-cols-12 min-[960px]:gap-10">
+              {/* Left 7 Cols: Region Brief & Clean Country Chips */}
+              <div className="min-[960px]:col-span-7">
+                <p className="text-[12.5px] font-medium text-[#71717A] dark:text-white/45">
+                  {activeRegion.name} · {activeRegion.tagline}
+                </p>
+                <h3 className="mt-2 text-[24px] font-semibold leading-[1.18] tracking-[-0.035em] text-[#111111] dark:text-white min-[810px]:text-[30px]">
+                  {activeRegion.heroTitle}
+                </h3>
+                <p className="mt-3 text-[15px] leading-[1.65] text-[#52525B] dark:text-white/65">
+                  {activeRegion.heroSubtitle}
+                </p>
+
+                {/* Country Index */}
+                <div className="mt-7">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[11.5px] font-semibold uppercase tracking-[0.07em] text-[#8E8E93] dark:text-white/45">
+                      Select a Country in {activeRegion.name} (
+                      {activeRegion.countries.length})
+                    </p>
                   </div>
 
-                  <h3 className="mt-3.5 text-[26px] font-semibold leading-[1.15] tracking-[-0.04em] text-[#111111] min-[810px]:text-[32px]">
-                    {activeRegion.heroTitle}
-                  </h3>
-
-                  <p className="mt-3 text-[15px] leading-[1.65] text-[#55555B]">
-                    {activeRegion.narrative}
-                  </p>
-
-                  {/* Interactive Country Pills */}
-                  <div className="mt-6 border-t border-black/[0.06] pt-6">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-[12px] font-semibold tracking-[0.06em] text-[#6E6E73] uppercase">
-                        Countries &amp; Guides in {activeRegion.name} (
-                        {activeRegion.countries.length})
-                      </p>
-                      <span className="text-[12px] font-medium text-[#8A8A8F]">
-                        Click any country to preview its brief
-                      </span>
-                    </div>
-
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {activeRegion.countries.map((country) => {
-                        const isSelected = selectedCountry?.id === country.id;
-                        return (
-                          <button
-                            key={country.id}
-                            type="button"
-                            onClick={() => setSelectedCountry(country)}
-                            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all ${
-                              isSelected
-                                ? "bg-[#00C2CB] text-white shadow-[0_6px_18px_rgba(0,194,203,0.28)]"
-                                : "border border-black/[0.07] bg-[#FAFAFB] text-[#2C2C30] hover:border-[#00C2CB]/40 hover:bg-[#E5FAFB] hover:text-[#00C2CB]"
-                            }`}
-                          >
-                            <span>{country.name}</span>
-                            {country.faqCount > 0 && (
-                              <span
-                                className={`text-[11px] ${
-                                  isSelected
-                                    ? "text-white/80"
-                                    : "text-[#8A8A8F]"
-                                }`}
-                              >
-                                &bull; {country.faqCount} FAQs
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    {/* Selected Country Brief Preview Box */}
-                    <AnimatePresence mode="wait">
-                      {selectedCountry && (
-                        <motion.div
-                          key={selectedCountry.id}
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -6 }}
-                          transition={{ duration: 0.22, ease: PANEL_EASE }}
-                          className="mt-4 rounded-[20px] border border-[#00C2CB]/20 bg-gradient-to-br from-[#F0FDFE] via-white to-white p-5"
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {activeRegion.countries.map((country) => {
+                      const isSelected = selectedCountry?.id === country.id;
+                      return (
+                        <button
+                          key={country.id}
+                          type="button"
+                          onClick={() => setSelectedCountry(country)}
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-all ${
+                            isSelected
+                              ? "border-[#00C2CB] bg-[#00C2CB] text-white"
+                              : isDarkTheme
+                                ? "border-white/[0.09] bg-[#121215] text-white/75 hover:border-[#00C2CB]/45 hover:text-white"
+                                : "border-black/[0.08] bg-white text-[#27272A] hover:border-[#00C2CB]/50 hover:text-[#00A8B0]"
+                          }`}
                         >
-                          <div className="flex flex-col justify-between gap-4 min-[680px]:flex-row min-[680px]:items-center">
-                            <div className="max-w-[540px]">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="rounded-full bg-[#00C2CB]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#00C2CB]">
-                                  {selectedCountry.name}
-                                </span>
-                                <span className="text-[12px] font-medium text-[#6E6E73]">
-                                  {selectedCountry.faqCount} Verified FAQs in
-                                  Duseat Guide
-                                </span>
-                              </div>
-                              <h4 className="mt-2 text-[16px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#111111]">
-                                {selectedCountry.title}
-                              </h4>
-                              <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#5B5B62]">
-                                {selectedCountry.subtitle}
-                              </p>
-                            </div>
-
-                            <Link
-                              href="/QR"
-                              className="inline-flex h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#111111] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#00C2CB]"
-                            >
-                              <span>Invest from {selectedCountry.name}</span>
-                              <span aria-hidden="true">&rarr;</span>
-                            </Link>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                </div>
-
-                {/* Right Editorial Visual Column */}
-                <div className="relative min-h-[260px] bg-[#09090B] min-[960px]:min-h-full">
-                  <Image
-                    src={activeRegion.coverImage}
-                    alt={`${activeRegion.name} investors Dubai real estate overview`}
-                    fill
-                    sizes="(max-width: 960px) 100vw, 460px"
-                    className="object-cover object-center"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#050814]/88 via-[#050814]/35 to-transparent"
-                  />
-                  <div className="absolute inset-x-5 bottom-5 rounded-[20px] border border-white/15 bg-black/55 p-4 text-white backdrop-blur-md">
-                    <p className="text-[11px] font-semibold tracking-[0.06em] text-[#8BF0F5] uppercase">
-                      {activeRegion.name} Summary
-                    </p>
-                    <p className="mt-1.5 line-clamp-3 text-[13.5px] leading-[1.55] text-white/85">
-                      {activeRegion.heroSubtitle}
-                    </p>
-                    <Link
-                      href="/QR"
-                      className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#45E4EC] transition-colors hover:text-white"
-                    >
-                      <span>Post a request for {activeRegion.name}</span>
-                      <span aria-hidden="true">&rarr;</span>
-                    </Link>
+                          <span>{country.name}</span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
+
+              {/* Right 5 Cols: Live Selected Country Brief Card */}
+              <div className="min-[960px]:col-span-5">
+                <AnimatePresence mode="wait">
+                  {selectedCountry && (
+                    <motion.div
+                      key={selectedCountry.id}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.22, ease: PANEL_EASE }}
+                      className={`rounded-[24px] border p-6 min-[810px]:p-7 ${
+                        isDarkTheme
+                          ? "border-white/[0.09] bg-[#121215]"
+                          : "border-black/[0.07] bg-white shadow-[0_14px_38px_rgba(3,10,54,0.05)]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[12px] font-semibold uppercase tracking-[0.07em] text-[#00A8B0] dark:text-[#01CCD2]">
+                          {selectedCountry.name} Corridor
+                        </span>
+                        {selectedCountry.faqCount > 0 && (
+                          <span className="text-[12px] font-medium tabular-nums text-[#8E8E93] dark:text-white/45">
+                            {selectedCountry.faqCount} Verified FAQs
+                          </span>
+                        )}
+                      </div>
+
+                      <h4 className="mt-3 text-[19px] font-semibold leading-[1.3] tracking-[-0.025em] text-[#111111] dark:text-white">
+                        {selectedCountry.title}
+                      </h4>
+
+                      <p className="mt-2.5 text-[14px] leading-[1.6] text-[#52525B] dark:text-white/65">
+                        {selectedCountry.subtitle}
+                      </p>
+
+                      {/* 3 Clean Protection Checks */}
+                      <ul className="mt-5 space-y-2 border-t border-black/[0.06] pt-4 text-[13px] font-medium text-[#3F3F46] dark:border-white/[0.08] dark:text-white/75">
+                        {[
+                          "100% Remote Freehold Ownership",
+                          "DLD Escrow-Protected Transactions",
+                          "Verified Agents · Zero Cold Calls",
+                        ].map((point) => (
+                          <li key={point} className="flex items-center gap-2">
+                            <svg
+                              width="14"
+                              height="14"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              aria-hidden="true"
+                              className="shrink-0 text-[#00C2CB]"
+                            >
+                              <path
+                                d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                                stroke="currentColor"
+                                strokeWidth="1.7"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <Link
+                        href="/QR"
+                        className="mt-6 inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#00C2CB] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#00AEB6]"
+                      >
+                        <span>Invest from {selectedCountry.name}</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </Link>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
 
-            {/* 2. Side-by-Side Cross-Border Challenges -> How Duseat Solves Them */}
-            <div className="grid grid-cols-1 gap-5 min-[900px]:grid-cols-2">
+            {/* B. Clean 2-Column Comparison: Cross-Border Friction vs Verified Duseat Workflow */}
+            <div className="grid grid-cols-1 gap-5 min-[860px]:grid-cols-2">
               {/* Challenges Card */}
-              <div className="rounded-[26px] border border-black/[0.05] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.035)] min-[810px]:p-8">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FFF2F0] text-[#E5484D]">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M8 5.2V8.4M8 11.1H8.01M14 8C14 11.3137 11.3137 14 8 14C4.68629 14 2 11.3137 2 8C2 4.68629 4.68629 2 8 2C11.3137 2 14 4.68629 14 8Z"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
-                  <span className="text-[12px] font-semibold tracking-[0.06em] text-[#B42318] uppercase">
-                    Cross-Border Friction
-                  </span>
-                </div>
-
-                <h4 className="mt-3.5 text-[22px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111111]">
+              <div
+                className={`rounded-[24px] border p-7 min-[810px]:p-8 ${
+                  isDarkTheme
+                    ? "border-white/[0.08] bg-[#121215]"
+                    : "border-black/[0.06] bg-white"
+                }`}
+              >
+                <p className="text-[12px] font-semibold uppercase tracking-[0.07em] text-[#71717A] dark:text-white/45">
+                  Cross-Border Friction
+                </p>
+                <h4 className="mt-2 text-[21px] font-semibold leading-[1.24] tracking-[-0.03em] text-[#111111] dark:text-white">
                   {activeRegion.challengesTitle}
                 </h4>
-
-                <ul className="mt-5 space-y-3.5">
+                <ul className="mt-5 space-y-3">
                   {activeRegion.challenges.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-[14.5px] leading-[1.55] text-[#55555B]"
+                      className="flex items-start gap-2.5 text-[14.5px] leading-[1.55] text-[#52525B] dark:text-white/65"
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E5484D]"
+                        className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#A1A1AA] dark:bg-white/35"
                       />
                       <span>{item}</span>
                     </li>
@@ -459,58 +539,42 @@ export function GlobalInvestorClient() {
                 </ul>
               </div>
 
-              {/* Solutions Card */}
-              <div className="rounded-[26px] border border-[#00C2CB]/20 bg-gradient-to-br from-[#EEFCFD] via-white to-white p-6 shadow-[0_8px_30px_rgba(0,194,203,0.06)] min-[810px]:p-8">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#00C2CB] text-white">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M3.5 8.3L6.4 11.2L12.5 4.8"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                  <span className="text-[12px] font-semibold tracking-[0.06em] text-[#00C2CB] uppercase">
-                    Verified Duseat Workflow
-                  </span>
-                </div>
-
-                <h4 className="mt-3.5 text-[22px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111111]">
+              {/* Solutions Contrast Card */}
+              <div
+                className={`rounded-[24px] border p-7 text-white min-[810px]:p-8 ${
+                  isDarkTheme
+                    ? "border-[#00C2CB]/25 bg-[#16171C]"
+                    : "border-black/[0.08] bg-[#111114]"
+                }`}
+              >
+                <p className="text-[12px] font-semibold uppercase tracking-[0.07em] text-[#01CCD2]">
+                  Verified Duseat Workflow
+                </p>
+                <h4 className="mt-2 text-[21px] font-semibold leading-[1.24] tracking-[-0.03em] text-white">
                   {activeRegion.solutionsTitle}
                 </h4>
-
-                <ul className="mt-5 space-y-3.5">
+                <ul className="mt-5 space-y-3">
                   {activeRegion.solutions.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-[14.5px] leading-[1.55] text-[#2B2B30]"
+                      className="flex items-start gap-2.5 text-[14.5px] leading-[1.55] text-white/75"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#00C2CB]/12 text-[#00C2CB]">
-                        <svg
-                          width="11"
-                          height="11"
-                          viewBox="0 0 12 12"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M2.5 6.3L4.8 8.6L9.5 3.6"
-                            stroke="currentColor"
-                            strokeWidth="1.7"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </span>
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                        className="mt-[3px] shrink-0 text-[#01CCD2]"
+                      >
+                        <path
+                          d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                          stroke="currentColor"
+                          strokeWidth="1.7"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -518,111 +582,95 @@ export function GlobalInvestorClient() {
               </div>
             </div>
 
-            {/* 3. Why Dubai Highlights Bento Grid */}
-            <div className="rounded-[28px] border border-black/[0.05] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.035)] min-[810px]:p-8">
+            {/* C. Numbered 4-Column Hairline Strip: Why Dubai for {Region} */}
+            <div className="border-t border-black/[0.07] pt-10 dark:border-white/[0.08]">
               <div className="flex flex-col justify-between gap-2 min-[720px]:flex-row min-[720px]:items-end">
                 <div>
-                  <p className="text-[12px] font-semibold tracking-[0.06em] text-[#00C2CB] uppercase">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A8B0] dark:text-[#01CCD2]">
                     Why Dubai for {activeRegion.name}
                   </p>
-                  <h4 className="mt-1.5 text-[24px] font-semibold tracking-[-0.035em] text-[#111111]">
+                  <h4 className="mt-1.5 text-[24px] font-semibold tracking-[-0.035em] text-[#111111] dark:text-white">
                     Core Investment Fundamentals
                   </h4>
                 </div>
                 <Link
                   href="/developer"
-                  className="text-[13.5px] font-semibold text-[#00C2CB] transition-colors hover:text-[#111111]"
+                  className="text-[13.5px] font-semibold text-[#00A8B0] transition-colors hover:text-[#111111] dark:text-[#01CCD2] dark:hover:text-white"
                 >
                   Browse UAE Master Developers &rarr;
                 </Link>
               </div>
 
-              <div className="mt-6 grid grid-cols-1 gap-4 min-[680px]:grid-cols-2 min-[1080px]:grid-cols-4">
-                {activeRegion.whyDubaiHighlights.map((highlight) => (
+              <div className="mt-8 grid grid-cols-1 gap-7 min-[640px]:grid-cols-2 min-[1040px]:grid-cols-4 min-[1040px]:gap-8">
+                {activeRegion.whyDubaiHighlights.map((highlight, idx) => (
                   <div
                     key={highlight.title}
-                    className="flex flex-col justify-between rounded-[22px] border border-black/[0.05] bg-[#FAFAFB] p-5 transition-colors hover:border-[#00C2CB]/25 hover:bg-white"
+                    className="border-t border-black/[0.07] pt-5 dark:border-white/[0.08]"
                   >
-                    <div>
-                      <span className="inline-flex rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold tracking-[0.04em] text-[#00C2CB] uppercase shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[12px] font-semibold tabular-nums text-[#00C2CB]">
+                        0{idx + 1}
+                      </span>
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8E8E93] dark:text-white/40">
                         {highlight.tag}
                       </span>
-                      <h5 className="mt-3.5 text-[17px] font-semibold leading-[1.28] tracking-[-0.025em] text-[#111111]">
-                        {highlight.title}
-                      </h5>
-                      <p className="mt-2 text-[13.5px] leading-[1.6] text-[#6E6E73]">
-                        {highlight.description}
-                      </p>
                     </div>
+                    <h5 className="mt-3 text-[17px] font-semibold leading-[1.3] tracking-[-0.025em] text-[#111111] dark:text-white">
+                      {highlight.title}
+                    </h5>
+                    <p className="mt-2 text-[14px] leading-[1.6] text-[#52525B] dark:text-white/60">
+                      {highlight.description}
+                    </p>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* 4. Regional FAQ Accordion (Chrom Sticky 2-Column Pattern) */}
-            <div className="rounded-[28px] border border-black/[0.05] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.035)] min-[810px]:p-9">
-              <div className="grid grid-cols-1 items-start gap-8 min-[960px]:grid-cols-[0.82fr_1.18fr] min-[960px]:gap-12">
-                <div>
-                  <p className="text-[12px] font-semibold tracking-[0.08em] text-[#00C2CB] uppercase">
+            {/* D. Chrom-Style Sticky 2-Column Regional FAQ Accordion (Directly on Canvas) */}
+            <div className="border-t border-black/[0.07] pt-12 dark:border-white/[0.08]">
+              <div className="grid grid-cols-1 items-start gap-9 min-[960px]:grid-cols-12 min-[960px]:gap-14">
+                <div className="min-[960px]:col-span-4">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A8B0] dark:text-[#01CCD2]">
                     {activeRegion.name} FAQs
                   </p>
-                  <h4 className="mt-2.5 text-[28px] font-semibold leading-[1.14] tracking-[-0.04em] text-[#111111] min-[810px]:text-[34px]">
+                  <h4 className="mt-2.5 text-[28px] font-semibold leading-[1.12] tracking-[-0.04em] text-[#111111] dark:text-white min-[810px]:text-[34px]">
                     Questions {activeRegion.name} investors ask most
                   </h4>
-                  <p className="mt-3 text-[14.5px] leading-[1.6] text-[#6E6E73]">
-                    Direct legal, tax, remote-closing, and verification answers
-                    tailored for cross-border buyers from {activeRegion.name}.
-                    Need bespoke guidance? Email{" "}
+                  <p className="mt-3 text-[14.5px] leading-[1.6] text-[#52525B] dark:text-white/60">
+                    Legal, tax, remote-closing, and verification answers for
+                    cross-border buyers from {activeRegion.name}. Need bespoke
+                    guidance? Email{" "}
                     <a
                       href={DUSEAT_LINKS.email}
-                      className="font-semibold text-[#111111] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#00C2CB]"
+                      className="font-semibold text-[#111111] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#00C2CB] dark:text-white dark:decoration-white/30 dark:hover:text-[#01CCD2]"
                     >
                       {DUSEAT_LINKS.emailText}
                     </a>
                     .
                   </p>
-
-                  {/* Editorial Support Visual */}
-                  <div className="relative mt-6 aspect-[16/10] w-full overflow-hidden rounded-[20px] border border-black/[0.06] bg-[#F5F7FA]">
-                    <Image
-                      src={GLOBAL_INVESTOR_HUB.heroImages.problem}
-                      alt="Structured cross-border Dubai real estate guidance on Duseat"
-                      fill
-                      sizes="(max-width: 960px) 100vw, 420px"
-                      className="object-cover object-center"
-                    />
-                  </div>
                 </div>
 
-                {/* Accordion List */}
-                <div className="flex flex-col gap-3">
+                <div className="divide-y divide-black/[0.07] border-t border-black/[0.07] dark:divide-white/[0.08] dark:border-white/[0.08] min-[960px]:col-span-8">
                   {activeRegion.faqs.map((faq, index) => {
                     const isOpen = openFaqIndex === index;
                     return (
-                      <div
-                        key={faq.question}
-                        className={`overflow-hidden rounded-[20px] transition-colors duration-200 ${
-                          isOpen
-                            ? "fintap-card-shadow bg-white"
-                            : "bg-black/[0.03] hover:bg-black/[0.05]"
-                        }`}
-                      >
+                      <div key={faq.question}>
                         <button
                           type="button"
                           onClick={() =>
                             setOpenFaqIndex(isOpen ? null : index)
                           }
                           aria-expanded={isOpen}
-                          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left min-[810px]:px-6 min-[810px]:py-5"
+                          className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left"
                         >
-                          <span className="text-[15.5px] font-medium leading-[1.35] tracking-[-0.025em] text-[#111111] min-[810px]:text-[16.5px]">
+                          <span className="text-[16px] font-medium leading-[1.35] tracking-[-0.02em] text-[#111111] dark:text-white min-[810px]:text-[17px]">
                             {faq.question}
                           </span>
                           <motion.span
                             animate={{ rotate: isOpen ? 45 : 0 }}
                             transition={ACCORDION_SPRING}
                             aria-hidden="true"
-                            className="flex h-6 w-6 shrink-0 items-center justify-center text-black/75"
+                            className="flex h-6 w-6 shrink-0 items-center justify-center text-[#52525B] dark:text-white/65"
                           >
                             <svg
                               width="16"
@@ -649,7 +697,7 @@ export function GlobalInvestorClient() {
                               transition={ACCORDION_SPRING}
                               className="overflow-hidden"
                             >
-                              <p className="px-5 pb-5 pt-0 text-[14.5px] leading-[1.6] tracking-[-0.01em] text-[#5F5F66] min-[810px]:px-6">
+                              <p className="pb-5 pr-8 text-[14.5px] leading-[1.65] text-[#52525B] dark:text-white/65">
                                 {faq.answer}
                               </p>
                             </motion.div>
@@ -665,159 +713,237 @@ export function GlobalInvestorClient() {
         </AnimatePresence>
       </section>
 
-      {/* Featured Country Spotlights (Egypt, Saudi Arabia, UK, USA, India, Germany) */}
+      {/* 3. Flagship Investor Corridors (Clean Minimalist 3-Column Grid + Interactive Modal) */}
       <section
-        aria-label="Featured Country Investor Spotlights"
-        className="mx-auto mt-20 w-full max-w-[1280px] px-4 min-[810px]:mt-24 min-[810px]:px-10"
+        aria-label="Flagship Investor Corridors"
+        className="mx-auto mt-20 w-full max-w-[1180px] px-5 min-[810px]:mt-28 min-[810px]:px-10"
       >
         <SmoothReveal>
-          <div className="flex flex-col justify-between gap-4 min-[810px]:flex-row min-[810px]:items-end">
-            <div className="max-w-[600px]">
-              <p className="text-[12.5px] font-semibold tracking-[0.08em] text-[#00C2CB] uppercase">
-                Flagship Investor Corridors
+          <div className="border-t border-black/[0.08] pt-14 dark:border-white/[0.08] min-[810px]:pt-16">
+            <div className="flex flex-col justify-between gap-4 min-[810px]:flex-row min-[810px]:items-end">
+              <div className="max-w-[580px]">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A8B0] dark:text-[#01CCD2]">
+                  Flagship Investor Corridors
+                </p>
+                <h2 className="mt-2.5 text-[28px] font-semibold leading-[1.12] tracking-[-0.04em] text-[#111111] dark:text-white min-[810px]:text-[38px]">
+                  Highest-demand inbound markets
+                </h2>
+              </div>
+              <p className="max-w-[380px] text-[14.5px] leading-[1.6] text-[#52525B] dark:text-white/60">
+                Click any flagship corridor to inspect its market brief, key
+                protections, and top investor Q&amp;A.
               </p>
-              <h2 className="mt-2 text-[30px] font-semibold leading-[1.12] tracking-[-0.04em] text-[#111111] min-[810px]:text-[42px]">
-                Featured Country Spotlights
-              </h2>
             </div>
-            <p className="max-w-[380px] text-[14.5px] leading-[1.6] text-[#6E6E73]">
-              Deep-dive insights from Duseat&apos;s six highest-demand inbound
-              corridors: Egypt, Saudi Arabia, the UK, the United States, India,
-              and Germany.
-            </p>
-          </div>
-        </SmoothReveal>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 min-[680px]:grid-cols-2 min-[1080px]:grid-cols-3">
-          {FEATURED_COUNTRIES.map((spotlight, idx) => {
-            const isFaqOpen = expandedSpotlightId === spotlight.id;
-            return (
-              <SmoothReveal key={spotlight.id} delay={idx * 0.05} y={16}>
-                <article className="group flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-black/[0.05] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#00C2CB]/25 hover:shadow-[0_18px_42px_rgba(0,194,203,0.08)]">
+            <div className="mt-9 grid grid-cols-1 gap-4 min-[680px]:grid-cols-2 min-[1040px]:grid-cols-3 min-[1040px]:gap-5">
+              {FEATURED_COUNTRIES.map((spotlight) => (
+                <article
+                  key={spotlight.id}
+                  onClick={() => setActiveSpotlight(spotlight)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveSpotlight(spotlight);
+                    }
+                  }}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`Inspect ${spotlight.country} investor corridor brief`}
+                  className={`group flex cursor-pointer flex-col justify-between rounded-[22px] border p-6 text-left transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#00C2CB]/50 ${
+                    isDarkTheme
+                      ? "border-white/[0.08] bg-[#121215] hover:border-[#00C2CB]/40 hover:bg-[#16161B]"
+                      : "border-black/[0.06] bg-white hover:-translate-y-0.5 hover:border-[#00C2CB]/35 hover:shadow-[0_18px_40px_rgba(3,10,54,0.06)]"
+                  }`}
+                >
                   <div>
-                    {/* Editorial Image Header */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#121215]">
-                      <Image
-                        src={spotlight.imageSrc}
-                        alt={`Invest in Dubai real estate from ${spotlight.country}`}
-                        fill
-                        sizes="(max-width: 680px) 100vw, (max-width: 1080px) 50vw, 400px"
-                        className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-[#050814]/82 via-[#050814]/20 to-transparent"
-                      />
-
-                      <div className="absolute left-4 top-4 flex items-center gap-2">
-                        <span className="rounded-full border border-white/20 bg-black/50 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-                          {spotlight.badge}
-                        </span>
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <p className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#00A8B0] dark:text-[#01CCD2]">
+                          {spotlight.continent} · {spotlight.faqCount} FAQs
+                        </p>
+                        <h3 className="mt-1.5 text-[21px] font-semibold tracking-[-0.03em] text-[#111111] dark:text-white">
+                          {spotlight.country}
+                        </h3>
                       </div>
 
-                      <div className="absolute inset-x-4 bottom-3.5 flex items-end justify-between gap-2">
-                        <div>
-                          <h3 className="text-[22px] font-semibold leading-tight tracking-[-0.03em] text-white">
-                            {spotlight.country}
-                          </h3>
-                          <p className="text-[12px] font-medium text-white/75">
-                            {spotlight.continent} &bull; {spotlight.faqCount}{" "}
-                            FAQs Covered
-                          </p>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleJumpToContinent(spotlight.continent)
-                          }
-                          className="rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11.5px] font-semibold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#111111]"
-                        >
-                          {spotlight.continent} Hub
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Body */}
-                    <div className="p-6">
-                      <p className="text-[15px] font-semibold leading-[1.4] tracking-[-0.02em] text-[#111111]">
-                        {spotlight.keyInsight}
-                      </p>
-
-                      {/* Highlight Pills */}
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {spotlight.whyDubaiTags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-full border border-black/[0.06] bg-[#FAFAFB] px-2.5 py-1 text-[11.5px] font-medium text-[#44444A]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Expandable Country Top FAQ */}
-                      {spotlight.topFaq.question && (
-                        <div className="mt-4 rounded-[16px] border border-black/[0.05] bg-[#FCFCFC]">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setExpandedSpotlightId(
-                                isFaqOpen ? null : spotlight.id,
-                              )
-                            }
-                            aria-expanded={isFaqOpen}
-                            className="flex w-full items-center justify-between gap-2 px-3.5 py-3 text-left text-[12.5px] font-semibold text-[#111111]"
-                          >
-                            <span className="line-clamp-1">
-                              Q: {spotlight.topFaq.question}
-                            </span>
-                            <span className="shrink-0 text-[#00C2CB]">
-                              {isFaqOpen ? "−" : "+"}
-                            </span>
-                          </button>
-
-                          <AnimatePresence initial={false}>
-                            {isFaqOpen && (
-                              <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={ACCORDION_SPRING}
-                                className="overflow-hidden"
-                              >
-                                <p className="px-3.5 pb-3.5 pt-0 text-[12.5px] leading-[1.55] text-[#6E6E73]">
-                                  {spotlight.topFaq.answer}
-                                </p>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Card Action Footer */}
-                  <div className="px-6 pb-6">
-                    <Link
-                      href="/QR"
-                      className="inline-flex w-full items-center justify-between rounded-[14px] border border-black/[0.06] bg-[#FAFAFB] px-4 py-3 text-[13.5px] font-semibold tracking-[-0.01em] text-[#111111] transition-all group-hover:border-[#00C2CB]/30 group-hover:bg-[#00C2CB] group-hover:text-white"
-                    >
-                      <span>Start Investing from {spotlight.country}</span>
                       <span
                         aria-hidden="true"
-                        className="transition-transform duration-200 group-hover:translate-x-0.5"
+                        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
+                          isDarkTheme
+                            ? "border-white/[0.1] text-white/60 group-hover:border-[#00C2CB] group-hover:bg-[#00C2CB] group-hover:text-white"
+                            : "border-black/[0.08] text-[#52525B] group-hover:border-[#00C2CB] group-hover:bg-[#00C2CB] group-hover:text-white"
+                        }`}
                       >
-                        &rarr;
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                        >
+                          <path
+                            d="M3.5 10.5L10.5 3.5M10.5 3.5H4.75M10.5 3.5V9.25"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
                       </span>
-                    </Link>
+                    </div>
+
+                    <p className="mt-3 line-clamp-2 text-[14.5px] leading-[1.58] text-[#52525B] dark:text-white/65">
+                      {spotlight.keyInsight}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 border-t border-black/[0.06] pt-4 dark:border-white/[0.07]">
+                    <p className="truncate text-[12.5px] font-medium text-[#71717A] dark:text-white/50">
+                      {spotlight.whyDubaiTags.join(" · ")}
+                    </p>
                   </div>
                 </article>
-              </SmoothReveal>
-            );
-          })}
-        </div>
+              ))}
+            </div>
+          </div>
+        </SmoothReveal>
       </section>
+
+      {/* 4. Interactive Country Corridor Brief Modal */}
+      <AnimatePresence>
+        {activeSpotlight && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setActiveSpotlight(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-[6px]"
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="corridor-modal-title"
+              initial={{ opacity: 0, y: 18, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.97 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className={`w-full max-w-[560px] overflow-hidden rounded-[26px] border p-6 shadow-[0_30px_80px_rgba(0,0,0,0.32)] min-[640px]:p-8 ${
+                isDarkTheme
+                  ? "border-white/[0.1] bg-[#121215] text-white"
+                  : "border-black/[0.08] bg-white text-[#111111]"
+              }`}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.07em] text-[#00A8B0] dark:text-[#01CCD2]">
+                    {activeSpotlight.continent} Corridor ·{" "}
+                    {activeSpotlight.badge}
+                  </p>
+                  <h2
+                    id="corridor-modal-title"
+                    className="mt-1.5 text-[24px] font-semibold tracking-[-0.03em] text-[#111111] dark:text-white"
+                  >
+                    Invest in Dubai from {activeSpotlight.country}
+                  </h2>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveSpotlight(null)}
+                  aria-label="Close corridor brief"
+                  className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors ${
+                    isDarkTheme
+                      ? "border-white/12 text-white/70 hover:bg-white/10 hover:text-white"
+                      : "border-black/10 text-[#52525B] hover:bg-black/5 hover:text-[#111111]"
+                  }`}
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <p className="mt-4 text-[15px] font-medium leading-[1.55] text-[#111111] dark:text-white/90">
+                {activeSpotlight.keyInsight}
+              </p>
+
+              <p className="mt-2.5 text-[14px] leading-[1.6] text-[#52525B] dark:text-white/65">
+                {activeSpotlight.summary}
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {activeSpotlight.whyDubaiTags.map((tag) => (
+                  <span
+                    key={tag}
+                    className={`rounded-full border px-3 py-1 text-[12px] font-medium ${
+                      isDarkTheme
+                        ? "border-white/[0.1] bg-[#1A1A20] text-white/85"
+                        : "border-black/[0.07] bg-[#F4F5F7] text-[#27272A]"
+                    }`}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {activeSpotlight.topFaq.question && (
+                <div
+                  className={`mt-5 rounded-[18px] border p-4 ${
+                    isDarkTheme
+                      ? "border-white/[0.08] bg-[#17171C]"
+                      : "border-black/[0.06] bg-[#F8F9FA]"
+                  }`}
+                >
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#00A8B0] dark:text-[#01CCD2]">
+                    Top Investor Question
+                  </p>
+                  <p className="mt-1.5 text-[14px] font-semibold text-[#111111] dark:text-white">
+                    {activeSpotlight.topFaq.question}
+                  </p>
+                  <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#52525B] dark:text-white/65">
+                    {activeSpotlight.topFaq.answer}
+                  </p>
+                </div>
+              )}
+
+              <div className="mt-6 flex flex-col gap-2.5 min-[480px]:flex-row">
+                <Link
+                  href="/QR"
+                  className="inline-flex h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-[#00C2CB] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#00AEB6]"
+                >
+                  <span>Invest from {activeSpotlight.country}</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleJumpToContinent(activeSpotlight.continent)
+                  }
+                  className={`inline-flex h-[46px] cursor-pointer items-center justify-center rounded-full border px-5 text-[13.5px] font-semibold transition-colors ${
+                    isDarkTheme
+                      ? "border-white/14 text-white/80 hover:border-white/25 hover:text-white"
+                      : "border-black/10 text-[#3F3F46] hover:border-black/25 hover:text-[#111111]"
+                  }`}
+                >
+                  {activeSpotlight.continent} Hub
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
