@@ -97,6 +97,7 @@ export const DUSEAT_LINKS = {
   emailText: "contact@duseat.com",
   triplexPortal: "https://www.triplexportal.com/",
   globalInvestor: "/globalinvestor",
+  globalAgents: "/globalagents",
   developerList: "/developer",
   about: "/about",
   pricing: "/#plans",
@@ -602,6 +603,7 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
     title: "Platform",
     links: [
       { label: "Global Investor", href: DUSEAT_LINKS.globalInvestor },
+      { label: "Global Agents", href: DUSEAT_LINKS.globalAgents },
       { label: "Developer List", href: DUSEAT_LINKS.developerList },
       { label: "About", href: DUSEAT_LINKS.about },
       { label: "Pricing", href: DUSEAT_LINKS.pricing },

@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { SmoothReveal } from "@/components/SmoothReveal";
 import type {
   KbHubMeta,
   KbSectionGroup,
@@ -104,114 +106,133 @@ export function KnowledgeBaseClient({
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1120px] px-5 pb-20 pt-6 min-[810px]:px-10 min-[810px]:pb-28 min-[810px]:pt-10">
-      {/* 1. Pure Documentation Header (Linear / Stripe Docs — Zero Frosted Box or Chip Clutter) */}
-      <header className="border-b border-black/[0.08] pb-8 dark:border-white/[0.1]">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-[13px] font-medium text-[#71717A] dark:text-white/45"
-          >
-            <Link
-              href="/"
-              className="transition-colors hover:text-[#111111] dark:hover:text-white"
+    <div className="mx-auto w-full max-w-[1200px] px-5 pb-20 pt-6 min-[810px]:px-10 min-[810px]:pb-28 min-[810px]:pt-10">
+      {/* 1. Unified Kendi + Duseat Editorial Docs Header */}
+      <SmoothReveal y={14}>
+        <header className="border-b border-black/[0.08] pb-8 dark:border-white/[0.08]">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2 text-[13.5px] font-medium tracking-[-0.015em] text-[#71717A] dark:text-white/45"
             >
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span>Knowledge Base</span>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#111111] dark:text-white">
-              {isInvestor ? "Investor Guide" : "Agent Guide"}
-            </span>
-          </nav>
-
-          {/* Clean Minimal Mode Switcher */}
-          <div className="flex items-center gap-5 text-[13.5px] font-medium">
-            <Link
-              href={DUSEAT_LINKS.kbInvestor}
-              className={`pb-1 transition-colors ${
-                isInvestor
-                  ? "border-b-2 border-[#00C2CB] text-[#111111] dark:text-white"
-                  : "text-[#71717A] hover:text-[#111111] dark:text-white/50 dark:hover:text-white"
-              }`}
-            >
-              Investor Guide
-            </Link>
-            <Link
-              href={DUSEAT_LINKS.kbAgent}
-              className={`pb-1 transition-colors ${
-                !isInvestor
-                  ? "border-b-2 border-[#00C2CB] text-[#111111] dark:text-white"
-                  : "text-[#71717A] hover:text-[#111111] dark:text-white/50 dark:hover:text-white"
-              }`}
-            >
-              Agent Guide
-            </Link>
-          </div>
-        </div>
-
-        <div className="mt-6 flex flex-col justify-between gap-6 min-[900px]:flex-row min-[900px]:items-end">
-          <div className="max-w-[640px]">
-            <h1 className="text-[34px] font-semibold leading-[1.08] tracking-[-0.04em] text-[#111111] dark:text-white min-[810px]:text-[44px]">
-              {meta.heroTitle}
-            </h1>
-            <p className="mt-3 text-[15.5px] leading-[1.65] text-[#52525B] dark:text-white/60">
-              {meta.heroDescription}
-            </p>
-          </div>
-
-          {/* Single Quiet Pill Search Input */}
-          <div className="relative w-full min-[900px]:w-[300px]">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#71717A] dark:text-white/40"
-              aria-hidden="true"
-            >
-              <circle
-                cx="11"
-                cy="11"
-                r="7"
-                stroke="currentColor"
-                strokeWidth="1.8"
-              />
-              <path
-                d="M20 20l-3.5-3.5"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-              />
-            </svg>
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={
-                isInvestor
-                  ? "Search freehold, escrow, ROI..."
-                  : "Search RERA, offers, Club..."
-              }
-              aria-label={`Search ${meta.heroTitle}`}
-              className={`h-[42px] w-full rounded-full border pl-10 pr-8 text-[13.5px] font-medium transition-colors focus:border-[#00C2CB] focus:outline-none ${
-                isDarkTheme
-                  ? "border-white/[0.1] bg-[#121215] text-white placeholder:text-white/35"
-                  : "border-black/[0.09] bg-white text-[#111111] placeholder:text-[#A1A1AA]"
-              }`}
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-[12px] font-medium text-[#71717A] hover:text-[#111111] dark:text-white/50 dark:hover:text-white"
+              <Link
+                href="/"
+                className="transition-colors hover:text-[#111111] dark:hover:text-white"
               >
-                &times;
-              </button>
-            )}
+                Home
+              </Link>
+              <span aria-hidden="true">&rsaquo;</span>
+              <Link
+                href={
+                  isInvestor
+                    ? DUSEAT_LINKS.globalInvestor
+                    : DUSEAT_LINKS.globalAgents
+                }
+                className="transition-colors hover:text-[#111111] dark:hover:text-white"
+              >
+                {isInvestor ? "Global Investors" : "Global Agents"}
+              </Link>
+              <span aria-hidden="true">&rsaquo;</span>
+              <span className="text-[#111111] dark:text-white">
+                {isInvestor ? "Investor Guide" : "Agent Guide"}
+              </span>
+            </nav>
+
+            {/* Clean Unified Guide Switcher */}
+            <div className="flex items-center gap-1.5">
+              <Link
+                href={DUSEAT_LINKS.kbInvestor}
+                className={`rounded-[8px] px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                  isInvestor
+                    ? isDarkTheme
+                      ? "bg-[#00C2CB] text-[#041214]"
+                      : "bg-[#111111] text-white"
+                    : isDarkTheme
+                      ? "text-white/60 hover:bg-[#1C1C22] hover:text-white"
+                      : "text-[#52525B] hover:bg-black/[0.04] hover:text-[#111111]"
+                }`}
+              >
+                Investor Guide
+              </Link>
+              <Link
+                href={DUSEAT_LINKS.kbAgent}
+                className={`rounded-[8px] px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                  !isInvestor
+                    ? isDarkTheme
+                      ? "bg-[#00C2CB] text-[#041214]"
+                      : "bg-[#111111] text-white"
+                    : isDarkTheme
+                      ? "text-white/60 hover:bg-[#1C1C22] hover:text-white"
+                      : "text-[#52525B] hover:bg-black/[0.04] hover:text-[#111111]"
+                }`}
+              >
+                Agent Guide
+              </Link>
+            </div>
           </div>
-        </div>
-      </header>
+
+          <div className="mt-6 flex flex-col justify-between gap-6 min-[900px]:flex-row min-[900px]:items-end">
+            <div className="max-w-[640px]">
+              <h1 className="text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-[#111111] dark:text-white min-[810px]:text-[42px]">
+                {meta.heroTitle}
+              </h1>
+              <p className="mt-3 text-[15.5px] leading-[1.6] text-[#52525B] dark:text-white/60">
+                {meta.heroDescription}
+              </p>
+            </div>
+
+            {/* Quiet Rounded-[8px] Search Input */}
+            <div className="relative w-full min-[900px]:w-[300px]">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#71717A] dark:text-white/40"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="7"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <path
+                  d="M20 20l-3.5-3.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={
+                  isInvestor
+                    ? "Search freehold, escrow, ROI..."
+                    : "Search RERA, offers, Club..."
+                }
+                aria-label={`Search ${meta.heroTitle}`}
+                className={`h-[40px] w-full rounded-[8px] border pl-9 pr-8 text-[13.5px] font-medium transition-colors focus:border-[#00C2CB] focus:outline-none ${
+                  isDarkTheme
+                    ? "border-white/[0.1] bg-[#121215] text-white placeholder:text-white/35"
+                    : "border-black/[0.08] bg-white text-[#111111] placeholder:text-[#A1A1AA]"
+                }`}
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-[12px] font-medium text-[#71717A] hover:text-[#111111] dark:text-white/50 dark:hover:text-white"
+                >
+                  &times;
+                </button>
+              )}
+            </div>
+          </div>
+        </header>
+      </SmoothReveal>
 
       {/* Mobile Minimal Topic Switcher */}
       <div className="mt-5 border-b border-black/[0.07] pb-4 dark:border-white/[0.08] min-[960px]:hidden">
@@ -366,119 +387,132 @@ export function KnowledgeBaseClient({
 
         {/* Pure Editorial Reading Canvas (68ch Optimal Measure — Zero Card Clutter) */}
         <article id="kb-reading-canvas" className="max-w-[68ch]">
-          {activeTab ? (
-            <>
-              <div className="border-b border-black/[0.07] pb-6 dark:border-white/[0.08]">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.07em] text-[#00A8B0] dark:text-[#01CCD2]">
-                  {isInvestor ? activeTab.sectionTitle : "Agent Guide"} · Updated{" "}
-                  {meta.updatedDate}
-                </p>
-                <h2 className="mt-2.5 text-[28px] font-semibold leading-[1.15] tracking-[-0.035em] text-[#111111] dark:text-white min-[810px]:text-[34px]">
-                  {activeTab.title}
-                </h2>
-              </div>
+          <AnimatePresence mode="wait">
+            {activeTab ? (
+              <motion.div
+                key={activeTab.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div className="border-b border-black/[0.07] pb-6 dark:border-white/[0.08]">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.07em] text-[#00A8B0] dark:text-[#01CCD2]">
+                    {isInvestor ? activeTab.sectionTitle : "Agent Guide"} &middot; Updated{" "}
+                    {meta.updatedDate}
+                  </p>
+                  <h2 className="mt-2.5 text-[28px] font-semibold leading-[1.15] tracking-[-0.035em] text-[#111111] dark:text-white min-[810px]:text-[34px]">
+                    {activeTab.title}
+                  </h2>
+                </div>
 
-              <div className="divide-y divide-black/[0.07] dark:divide-white/[0.08]">
-                {activeTab.blocks.map((block, bIdx) => {
-                  if (!block.heading) {
-                    return (
-                      <div
-                        key={bIdx}
-                        className="space-y-4 py-7 text-[16px] leading-[1.75] text-[#3F3F46] dark:text-white/75"
-                      >
-                        {block.paragraphs.map((p, pIdx) => (
-                          <p key={pIdx}>{p}</p>
-                        ))}
-                      </div>
-                    );
-                  }
-
-                  return (
-                    <section key={bIdx} className="py-8">
-                      <h3 className="text-[19px] font-semibold leading-[1.35] tracking-[-0.02em] text-[#111111] dark:text-white min-[810px]:text-[21px]">
-                        {block.heading}
-                      </h3>
-
-                      <div className="mt-3.5 space-y-3.5">
-                        {block.paragraphs.map((para, pIdx) => (
-                          <p
-                            key={pIdx}
-                            className="text-[15.5px] leading-[1.78] text-[#52525B] dark:text-white/70"
-                          >
-                            {para}
-                          </p>
-                        ))}
-                      </div>
-
-                      {block.bullets && block.bullets.length > 0 && (
-                        <ul className="mt-4 list-disc space-y-2 pl-5 text-[15px] leading-[1.72] text-[#52525B] marker:text-[#A1A1AA] dark:text-white/70 dark:marker:text-white/35">
-                          {block.bullets.map((bullet, idx) => (
-                            <li key={idx} className="pl-1">
-                              {bullet}
-                            </li>
+                <div className="divide-y divide-black/[0.07] dark:divide-white/[0.08]">
+                  {activeTab.blocks.map((block, bIdx) => {
+                    if (!block.heading) {
+                      return (
+                        <div
+                          key={bIdx}
+                          className="space-y-4 py-7 text-[16px] leading-[1.75] text-[#3F3F46] dark:text-white/75"
+                        >
+                          {block.paragraphs.map((p, pIdx) => (
+                            <p key={pIdx}>{p}</p>
                           ))}
-                        </ul>
-                      )}
-                    </section>
-                  );
-                })}
-              </div>
+                        </div>
+                      );
+                    }
 
-              {/* Clean Minimal Prev / Next Footer */}
-              <nav
-                aria-label="Guide pagination"
-                className="mt-4 flex flex-col justify-between gap-4 border-t border-black/[0.08] pt-8 dark:border-white/[0.1] min-[560px]:flex-row min-[560px]:items-center"
-              >
-                {prevTab ? (
-                  <button
-                    type="button"
-                    onClick={() => handleSelectTab(prevTab.id)}
-                    className="group cursor-pointer text-left"
-                  >
-                    <span className="block text-[12px] font-medium text-[#8E8E93] dark:text-white/40">
-                      &larr; Previous
-                    </span>
-                    <span className="mt-1 block text-[14.5px] font-semibold text-[#111111] transition-colors group-hover:text-[#00A8B0] dark:text-white dark:group-hover:text-[#01CCD2]">
-                      {prevTab.title}
-                    </span>
-                  </button>
-                ) : (
-                  <span />
-                )}
+                    return (
+                      <section key={bIdx} className="py-8">
+                        <h3 className="text-[19px] font-semibold leading-[1.35] tracking-[-0.02em] text-[#111111] dark:text-white min-[810px]:text-[21px]">
+                          {block.heading}
+                        </h3>
 
-                {nextTab && (
-                  <button
-                    type="button"
-                    onClick={() => handleSelectTab(nextTab.id)}
-                    className="group cursor-pointer text-left min-[560px]:text-right"
-                  >
-                    <span className="block text-[12px] font-medium text-[#8E8E93] dark:text-white/40">
-                      Next &rarr;
-                    </span>
-                    <span className="mt-1 block text-[14.5px] font-semibold text-[#111111] transition-colors group-hover:text-[#00A8B0] dark:text-white dark:group-hover:text-[#01CCD2]">
-                      {nextTab.title}
-                    </span>
-                  </button>
-                )}
-              </nav>
-            </>
-          ) : (
-            <div className="py-12">
-              <p className="text-[17px] font-semibold text-[#111111] dark:text-white">
-                No matching guides found
-              </p>
-              <p className="mt-2 text-[14.5px] text-[#71717A] dark:text-white/55">
-                Clear your search to browse all {allTabs.length} guides.
-              </p>
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="mt-4 cursor-pointer text-[14px] font-semibold text-[#00A8B0] hover:underline dark:text-[#01CCD2]"
+                        <div className="mt-3.5 space-y-3.5">
+                          {block.paragraphs.map((para, pIdx) => (
+                            <p
+                              key={pIdx}
+                              className="text-[15.5px] leading-[1.78] text-[#52525B] dark:text-white/70"
+                            >
+                              {para}
+                            </p>
+                          ))}
+                        </div>
+
+                        {block.bullets && block.bullets.length > 0 && (
+                          <ul className="mt-4 list-disc space-y-2 pl-5 text-[15px] leading-[1.72] text-[#52525B] marker:text-[#00C2CB] dark:text-white/70">
+                            {block.bullets.map((bullet, idx) => (
+                              <li key={idx} className="pl-1">
+                                {bullet}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </section>
+                    );
+                  })}
+                </div>
+
+                {/* Clean Minimal Prev / Next Footer */}
+                <nav
+                  aria-label="Guide pagination"
+                  className="mt-4 flex flex-col justify-between gap-4 border-t border-black/[0.08] pt-8 dark:border-white/[0.1] min-[560px]:flex-row min-[560px]:items-center"
+                >
+                  {prevTab ? (
+                    <button
+                      type="button"
+                      onClick={() => handleSelectTab(prevTab.id)}
+                      className="group cursor-pointer text-left"
+                    >
+                      <span className="block text-[12px] font-medium text-[#8E8E93] dark:text-white/40">
+                        &larr; Previous
+                      </span>
+                      <span className="mt-1 block text-[14.5px] font-semibold text-[#111111] transition-colors group-hover:text-[#00A8B0] dark:text-white dark:group-hover:text-[#01CCD2]">
+                        {prevTab.title}
+                      </span>
+                    </button>
+                  ) : (
+                    <span />
+                  )}
+
+                  {nextTab && (
+                    <button
+                      type="button"
+                      onClick={() => handleSelectTab(nextTab.id)}
+                      className="group cursor-pointer text-left min-[560px]:text-right"
+                    >
+                      <span className="block text-[12px] font-medium text-[#8E8E93] dark:text-white/40">
+                        Next &rarr;
+                      </span>
+                      <span className="mt-1 block text-[14.5px] font-semibold text-[#111111] transition-colors group-hover:text-[#00A8B0] dark:text-white dark:group-hover:text-[#01CCD2]">
+                        {nextTab.title}
+                      </span>
+                    </button>
+                  )}
+                </nav>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="empty"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="py-12"
               >
-                Reset search
-              </button>
-            </div>
-          )}
+                <p className="text-[17px] font-semibold text-[#111111] dark:text-white">
+                  No matching guides found
+                </p>
+                <p className="mt-2 text-[14.5px] text-[#71717A] dark:text-white/55">
+                  Clear your search to browse all {allTabs.length} guides.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="mt-4 cursor-pointer text-[14px] font-semibold text-[#00A8B0] hover:underline dark:text-[#01CCD2]"
+                >
+                  Reset search
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </article>
       </div>
     </div>

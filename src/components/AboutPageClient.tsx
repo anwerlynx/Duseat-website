@@ -529,7 +529,13 @@ export function AboutPageClient() {
               href={DUSEAT_LINKS.globalInvestor}
               className="text-[#00A8B0] transition-colors hover:underline dark:text-[#01CCD2]"
             >
-              Global Investor Hub
+              Global Investors
+            </Link>
+            <Link
+              href={DUSEAT_LINKS.globalAgents}
+              className="text-[#00A8B0] transition-colors hover:underline dark:text-[#01CCD2]"
+            >
+              Global Agents
             </Link>
             <Link
               href={DUSEAT_LINKS.terms}
