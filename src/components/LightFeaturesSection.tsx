@@ -104,21 +104,21 @@ function PlandexControlRow({
         }`}
         style={{
           background:
-            "linear-gradient(155deg, #D9F0FF 0%, #A9DCFF 48%, #77C6FF 100%)",
+            "linear-gradient(155deg, #E2FAFB 0%, #A9EFF2 48%, #54DCE2 100%)",
         }}
       >
-        {/* Soft Plandex Atmospheric Cloud Blooms */}
+        {/* Soft Atmospheric Cloud Blooms in Brand Cyan */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-16 -top-16 h-[240px] w-[260px] rounded-full bg-white/70 blur-[48px]"
+          className="pointer-events-none absolute -left-16 -top-16 h-[240px] w-[260px] rounded-full bg-white/75 blur-[48px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-12 top-1/3 h-[210px] w-[210px] rounded-full bg-white/40 blur-[54px]"
+          className="pointer-events-none absolute -right-12 top-1/3 h-[210px] w-[210px] rounded-full bg-white/45 blur-[54px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-16 -left-8 h-[200px] w-[240px] rounded-full bg-[#4EB6FF]/35 blur-[56px]"
+          className="pointer-events-none absolute -bottom-16 -left-8 h-[200px] w-[240px] rounded-full bg-[#00C2CB]/35 blur-[56px]"
         />
 
         {/* Real Duseat Club Screen — Large, Crisp, Zero Clutter */}
@@ -132,7 +132,7 @@ function PlandexControlRow({
             width={row.imageWidth}
             height={row.imageHeight}
             sizes="(min-width: 810px) 258px, 244px"
-            className="h-auto w-full select-none object-contain drop-shadow-[0_18px_36px_rgba(12,86,166,0.16)]"
+            className="h-auto w-full select-none object-contain drop-shadow-[0_18px_36px_rgba(0,130,138,0.18)]"
           />
         </motion.div>
       </motion.div>

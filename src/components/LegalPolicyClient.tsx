@@ -85,7 +85,7 @@ export function LegalPolicyClient() {
       <section className="relative overflow-hidden pb-10 pt-5 min-[810px]:pb-14 min-[810px]:pt-8">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 left-1/2 h-[360px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(8,136,255,0.12)_0%,rgba(10,183,249,0.05)_48%,rgba(252,252,252,0)_76%)] blur-2xl"
+          className="pointer-events-none absolute -top-28 left-1/2 h-[360px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,194,203,0.12)_0%,rgba(0,194,203,0.05)_48%,rgba(252,252,252,0)_76%)] blur-2xl"
         />
 
         <div className="relative mx-auto w-full max-w-[1220px] px-5 min-[810px]:px-10">
@@ -101,8 +101,8 @@ export function LegalPolicyClient() {
           {/* Header Card with Triplex Portal License 1411520 Metadata */}
           <div className="mt-6 rounded-[28px] border border-black/[0.06] bg-white/95 p-6 shadow-[0_12px_40px_rgba(0,0,0,0.04)] backdrop-blur-xl min-[810px]:p-10">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0888FF]/[0.08] px-3.5 py-1 text-[12px] font-semibold text-[#0888FF]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0888FF]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00C2CB]/[0.08] px-3.5 py-1 text-[12px] font-semibold text-[#00C2CB]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00C2CB]" />
                 {LEGAL_META.operatorName} &middot; UAE Trade License #
                 {LEGAL_META.tradeLicenseNumber}
               </span>
@@ -133,7 +133,7 @@ export function LegalPolicyClient() {
                 </p>
                 <a
                   href={`mailto:${LEGAL_META.contactEmail}`}
-                  className="mt-1.5 inline-block font-semibold text-[#0888FF] hover:underline"
+                  className="mt-1.5 inline-block font-semibold text-[#00C2CB] hover:underline"
                 >
                   {LEGAL_META.contactEmail}
                 </a>
@@ -159,7 +159,7 @@ export function LegalPolicyClient() {
                     onClick={() => handleTabChange(tab.id)}
                     className={`flex items-center justify-between rounded-[15px] px-4 py-3 text-left transition-all ${
                       isSelected
-                        ? "bg-[#0888FF] text-white shadow-[0_8px_22px_rgba(8,136,255,0.28)]"
+                        ? "bg-[#00C2CB] text-white shadow-[0_8px_22px_rgba(0,194,203,0.28)]"
                         : "bg-transparent text-[#3A3A40] hover:bg-white/80 hover:text-[#111111]"
                     }`}
                   >
@@ -193,7 +193,7 @@ export function LegalPolicyClient() {
             className="flex w-full items-center justify-between rounded-[18px] border border-black/[0.07] bg-white px-4 py-3.5 text-left shadow-[0_4px_16px_rgba(0,0,0,0.03)]"
           >
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0888FF]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#00C2CB]">
                 Jump to Section ({currentDoc.sections.length})
               </p>
               <p className="mt-0.5 text-[14px] font-semibold text-[#111111]">
@@ -230,11 +230,11 @@ export function LegalPolicyClient() {
                       onClick={() => handleJumpToSection(sec.id)}
                       className={`flex items-start gap-2.5 rounded-[12px] px-3 py-2 text-left text-[13px] font-medium transition-colors ${
                         isActive
-                          ? "bg-[#0888FF]/[0.1] text-[#0888FF]"
+                          ? "bg-[#00C2CB]/[0.1] text-[#00C2CB]"
                           : "text-[#44444A] hover:bg-[#F5F7FA]"
                       }`}
                     >
-                      <span className="shrink-0 font-semibold tabular-nums text-[#0888FF]">
+                      <span className="shrink-0 font-semibold tabular-nums text-[#00C2CB]">
                         {sec.number}.
                       </span>
                       <span>{sec.title}</span>
@@ -269,11 +269,11 @@ export function LegalPolicyClient() {
                       onClick={() => handleJumpToSection(sec.id)}
                       className={`flex w-full items-start gap-2.5 rounded-[12px] px-3 py-2 text-left text-[13px] leading-[1.4] transition-all ${
                         isActive
-                          ? "bg-[#0888FF]/[0.09] font-semibold text-[#0888FF]"
+                          ? "bg-[#00C2CB]/[0.09] font-semibold text-[#00C2CB]"
                           : "font-medium text-[#4A4A50] hover:bg-[#F6F8FB] hover:text-[#111111]"
                       }`}
                     >
-                      <span className="shrink-0 tabular-nums text-[12px] font-semibold text-[#0888FF]">
+                      <span className="shrink-0 tabular-nums text-[12px] font-semibold text-[#00C2CB]">
                         {sec.number}.
                       </span>
                       <span>{sec.title}</span>
@@ -303,7 +303,7 @@ export function LegalPolicyClient() {
                 {/* Document Title & Intro */}
                 <div className="border-b border-black/[0.06] pb-7">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="rounded-full bg-[#0888FF]/[0.09] px-3 py-1 text-[12px] font-semibold text-[#0888FF]">
+                    <span className="rounded-full bg-[#00C2CB]/[0.09] px-3 py-1 text-[12px] font-semibold text-[#00C2CB]">
                       {currentDoc.documentLabel}
                     </span>
                     <span className="text-[12px] font-medium text-[#8E8E93]">
@@ -316,7 +316,7 @@ export function LegalPolicyClient() {
                   </h2>
 
                   {currentDoc.introParagraphs.length > 0 && (
-                    <div className="mt-5 flex flex-col gap-3 rounded-[20px] border border-[#0888FF]/15 bg-[#F6FAFF] p-5">
+                    <div className="mt-5 flex flex-col gap-3 rounded-[20px] border border-[#00C2CB]/15 bg-[#F6FAFF] p-5">
                       {currentDoc.introParagraphs.map((para, pIdx) => (
                         <p
                           key={pIdx}
@@ -338,7 +338,7 @@ export function LegalPolicyClient() {
                       className="scroll-mt-28 rounded-[22px] border border-black/[0.05] bg-[#FCFCFC] p-5 min-[810px]:p-7"
                     >
                       <div className="flex items-start gap-3">
-                        <span className="mt-0.5 inline-flex min-w-[34px] shrink-0 items-center justify-center rounded-full bg-[#0888FF]/[0.1] px-2.5 py-1 text-[12px] font-semibold tabular-nums text-[#0888FF]">
+                        <span className="mt-0.5 inline-flex min-w-[34px] shrink-0 items-center justify-center rounded-full bg-[#00C2CB]/[0.1] px-2.5 py-1 text-[12px] font-semibold tabular-nums text-[#00C2CB]">
                           {section.number}
                         </span>
                         <h3 className="text-[19px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#111111] min-[810px]:text-[21px]">
@@ -370,7 +370,7 @@ export function LegalPolicyClient() {
                                     key={iIdx}
                                     className="flex items-start gap-2.5 text-[14px] leading-[1.65] text-[#45454B]"
                                   >
-                                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0888FF]" />
+                                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00C2CB]" />
                                     <span>{item}</span>
                                   </li>
                                 ))}
@@ -398,7 +398,7 @@ export function LegalPolicyClient() {
                     Questions regarding these clauses? Contact{" "}
                     <a
                       href={`mailto:${LEGAL_META.contactEmail}`}
-                      className="font-semibold text-[#0888FF] hover:underline"
+                      className="font-semibold text-[#00C2CB] hover:underline"
                     >
                       {LEGAL_META.contactEmail}
                     </a>
@@ -413,7 +413,7 @@ export function LegalPolicyClient() {
                           handleTabChange(other.id);
                           window.scrollTo({ top: 0, behavior: "smooth" });
                         }}
-                        className="rounded-full border border-black/[0.08] bg-[#FCFCFC] px-4 py-2 text-[13px] font-semibold text-[#111111] transition-colors hover:border-[#0888FF]/30 hover:bg-[#F5FAFF] hover:text-[#0888FF]"
+                        className="rounded-full border border-black/[0.08] bg-[#FCFCFC] px-4 py-2 text-[13px] font-semibold text-[#111111] transition-colors hover:border-[#00C2CB]/30 hover:bg-[#F5FAFF] hover:text-[#00C2CB]"
                       >
                         Read {other.label} &rarr;
                       </button>

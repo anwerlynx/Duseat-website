@@ -203,7 +203,7 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
           isDark
             ? "border-white/[0.09] bg-[#121215]/80 text-white"
             : isHeroOverlay
-              ? "border-white/[0.14] bg-[#0B1620]/45 text-white"
+              ? "border-white/[0.14] bg-[#121215]/50 text-white"
               : "border-[#F5F5F5] bg-white/80 text-[#111111]"
         }`}
       >

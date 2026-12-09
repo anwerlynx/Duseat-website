@@ -63,8 +63,8 @@ export function GlobalInvestorClient() {
         <div className="grid grid-cols-1 items-center gap-10 min-[1024px]:grid-cols-[1.08fr_0.92fr] min-[1024px]:gap-14">
           {/* Left Column: Typography & CTAs */}
           <SmoothReveal y={18}>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#0888FF]/20 bg-[#EFF8FF] px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.04em] text-[#0888FF] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0888FF]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#00C2CB]/20 bg-[#E5FAFB] px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.04em] text-[#00C2CB] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00C2CB]" />
               <span>{GLOBAL_INVESTOR_HUB.heroBadge}</span>
             </div>
 
@@ -84,7 +84,7 @@ export function GlobalInvestorClient() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href="/QR"
-                className="inline-flex h-[48px] items-center gap-2 rounded-full bg-[#0888FF] px-6 text-[14.5px] font-semibold tracking-[-0.02em] text-white shadow-[0_12px_30px_rgba(8,136,255,0.28)] transition-all hover:bg-[#1A94FF] active:scale-[0.98]"
+                className="inline-flex h-[48px] items-center gap-2 rounded-full bg-[#00C2CB] px-6 text-[14.5px] font-semibold tracking-[-0.02em] text-white shadow-[0_12px_30px_rgba(0,194,203,0.28)] transition-all hover:bg-[#00C2CB] active:scale-[0.98]"
               >
                 <span>Post Investment Request</span>
                 <span aria-hidden="true">&rarr;</span>
@@ -105,7 +105,7 @@ export function GlobalInvestorClient() {
                 0% Property &amp; Capital Gains Tax
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#0888FF]" />
+                <span className="h-2 w-2 rounded-full bg-[#00C2CB]" />
                 DLD Escrow Protected
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -119,7 +119,7 @@ export function GlobalInvestorClient() {
           <SmoothReveal delay={0.08} y={20}>
             <div className="relative mx-auto w-full max-w-[560px]">
               {/* Primary Editorial Photo */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-black/[0.06] bg-[#09090B] shadow-[0_22px_60px_rgba(8,15,35,0.12)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-black/[0.06] bg-[#09090B] shadow-[0_22px_60px_rgba(0,0,0,0.12)]">
                 <Image
                   src={GLOBAL_INVESTOR_HUB.heroImages.primary}
                   alt="Global investors exploring Dubai real estate investment corridors"
@@ -135,14 +135,14 @@ export function GlobalInvestorClient() {
 
                 {/* Top-Left Live Corridor Pill */}
                 <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/45 px-3.5 py-1.5 text-[12px] font-semibold text-white backdrop-blur-md">
-                  <span className="h-2 w-2 rounded-full bg-[#52D1FF]" />
+                  <span className="h-2 w-2 rounded-full bg-[#45E4EC]" />
                   <span>{GLOBAL_INVESTOR_HUB.totalGuides} Active Country Guides</span>
                 </div>
 
                 {/* Bottom Caption Bar */}
                 <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
                   <div className="rounded-[18px] border border-white/15 bg-black/50 px-4 py-3 text-white backdrop-blur-md">
-                    <p className="text-[11px] font-semibold tracking-[0.06em] text-[#8CE0FF] uppercase">
+                    <p className="text-[11px] font-semibold tracking-[0.06em] text-[#8BF0F5] uppercase">
                       Cross-Border Access
                     </p>
                     <p className="mt-0.5 text-[14px] font-semibold tracking-[-0.02em]">
@@ -197,7 +197,7 @@ export function GlobalInvestorClient() {
         <SmoothReveal>
           <div className="flex flex-col justify-between gap-5 min-[810px]:flex-row min-[810px]:items-end">
             <div className="max-w-[620px]">
-              <p className="text-[12.5px] font-semibold tracking-[0.08em] text-[#0888FF] uppercase">
+              <p className="text-[12.5px] font-semibold tracking-[0.08em] text-[#00C2CB] uppercase">
                 6-Continent Region Explorer
               </p>
               <h2 className="mt-2.5 text-[30px] font-semibold leading-[1.12] tracking-[-0.04em] text-[#111111] min-[810px]:text-[42px]">
@@ -278,7 +278,7 @@ export function GlobalInvestorClient() {
                 {/* Left Narrative & Country Pills */}
                 <div className="p-6 min-[810px]:p-9">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="rounded-full bg-[#EFF8FF] px-3 py-1 text-[12px] font-semibold text-[#0888FF]">
+                    <span className="rounded-full bg-[#E5FAFB] px-3 py-1 text-[12px] font-semibold text-[#00C2CB]">
                       {activeRegion.name} Hub
                     </span>
                     <span className="text-[13px] font-medium text-[#6E6E73]">
@@ -316,8 +316,8 @@ export function GlobalInvestorClient() {
                             onClick={() => setSelectedCountry(country)}
                             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all ${
                               isSelected
-                                ? "bg-[#0888FF] text-white shadow-[0_6px_18px_rgba(8,136,255,0.28)]"
-                                : "border border-black/[0.07] bg-[#FAFAFB] text-[#2C2C30] hover:border-[#0888FF]/40 hover:bg-[#EFF8FF] hover:text-[#0888FF]"
+                                ? "bg-[#00C2CB] text-white shadow-[0_6px_18px_rgba(0,194,203,0.28)]"
+                                : "border border-black/[0.07] bg-[#FAFAFB] text-[#2C2C30] hover:border-[#00C2CB]/40 hover:bg-[#E5FAFB] hover:text-[#00C2CB]"
                             }`}
                           >
                             <span>{country.name}</span>
@@ -346,12 +346,12 @@ export function GlobalInvestorClient() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -6 }}
                           transition={{ duration: 0.22, ease: PANEL_EASE }}
-                          className="mt-4 rounded-[20px] border border-[#0888FF]/20 bg-gradient-to-br from-[#F4FAFF] via-white to-white p-5"
+                          className="mt-4 rounded-[20px] border border-[#00C2CB]/20 bg-gradient-to-br from-[#F0FDFE] via-white to-white p-5"
                         >
                           <div className="flex flex-col justify-between gap-4 min-[680px]:flex-row min-[680px]:items-center">
                             <div className="max-w-[540px]">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="rounded-full bg-[#0888FF]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#0888FF]">
+                                <span className="rounded-full bg-[#00C2CB]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#00C2CB]">
                                   {selectedCountry.name}
                                 </span>
                                 <span className="text-[12px] font-medium text-[#6E6E73]">
@@ -369,7 +369,7 @@ export function GlobalInvestorClient() {
 
                             <Link
                               href="/QR"
-                              className="inline-flex h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#111111] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#0888FF]"
+                              className="inline-flex h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#111111] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#00C2CB]"
                             >
                               <span>Invest from {selectedCountry.name}</span>
                               <span aria-hidden="true">&rarr;</span>
@@ -395,7 +395,7 @@ export function GlobalInvestorClient() {
                     className="absolute inset-0 bg-gradient-to-t from-[#050814]/88 via-[#050814]/35 to-transparent"
                   />
                   <div className="absolute inset-x-5 bottom-5 rounded-[20px] border border-white/15 bg-black/55 p-4 text-white backdrop-blur-md">
-                    <p className="text-[11px] font-semibold tracking-[0.06em] text-[#8CE0FF] uppercase">
+                    <p className="text-[11px] font-semibold tracking-[0.06em] text-[#8BF0F5] uppercase">
                       {activeRegion.name} Summary
                     </p>
                     <p className="mt-1.5 line-clamp-3 text-[13.5px] leading-[1.55] text-white/85">
@@ -403,7 +403,7 @@ export function GlobalInvestorClient() {
                     </p>
                     <Link
                       href="/QR"
-                      className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#52D1FF] transition-colors hover:text-white"
+                      className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#45E4EC] transition-colors hover:text-white"
                     >
                       <span>Post a request for {activeRegion.name}</span>
                       <span aria-hidden="true">&rarr;</span>
@@ -460,9 +460,9 @@ export function GlobalInvestorClient() {
               </div>
 
               {/* Solutions Card */}
-              <div className="rounded-[26px] border border-[#0888FF]/20 bg-gradient-to-br from-[#F3FAFF] via-white to-white p-6 shadow-[0_8px_30px_rgba(8,136,255,0.06)] min-[810px]:p-8">
+              <div className="rounded-[26px] border border-[#00C2CB]/20 bg-gradient-to-br from-[#EEFCFD] via-white to-white p-6 shadow-[0_8px_30px_rgba(0,194,203,0.06)] min-[810px]:p-8">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#0888FF] text-white">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#00C2CB] text-white">
                     <svg
                       width="16"
                       height="16"
@@ -479,7 +479,7 @@ export function GlobalInvestorClient() {
                       />
                     </svg>
                   </span>
-                  <span className="text-[12px] font-semibold tracking-[0.06em] text-[#0888FF] uppercase">
+                  <span className="text-[12px] font-semibold tracking-[0.06em] text-[#00C2CB] uppercase">
                     Verified Duseat Workflow
                   </span>
                 </div>
@@ -494,7 +494,7 @@ export function GlobalInvestorClient() {
                       key={item}
                       className="flex items-start gap-3 text-[14.5px] leading-[1.55] text-[#2B2B30]"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0888FF]/12 text-[#0888FF]">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#00C2CB]/12 text-[#00C2CB]">
                         <svg
                           width="11"
                           height="11"
@@ -522,7 +522,7 @@ export function GlobalInvestorClient() {
             <div className="rounded-[28px] border border-black/[0.05] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.035)] min-[810px]:p-8">
               <div className="flex flex-col justify-between gap-2 min-[720px]:flex-row min-[720px]:items-end">
                 <div>
-                  <p className="text-[12px] font-semibold tracking-[0.06em] text-[#0888FF] uppercase">
+                  <p className="text-[12px] font-semibold tracking-[0.06em] text-[#00C2CB] uppercase">
                     Why Dubai for {activeRegion.name}
                   </p>
                   <h4 className="mt-1.5 text-[24px] font-semibold tracking-[-0.035em] text-[#111111]">
@@ -531,7 +531,7 @@ export function GlobalInvestorClient() {
                 </div>
                 <Link
                   href="/developer"
-                  className="text-[13.5px] font-semibold text-[#0888FF] transition-colors hover:text-[#111111]"
+                  className="text-[13.5px] font-semibold text-[#00C2CB] transition-colors hover:text-[#111111]"
                 >
                   Browse UAE Master Developers &rarr;
                 </Link>
@@ -541,10 +541,10 @@ export function GlobalInvestorClient() {
                 {activeRegion.whyDubaiHighlights.map((highlight) => (
                   <div
                     key={highlight.title}
-                    className="flex flex-col justify-between rounded-[22px] border border-black/[0.05] bg-[#FAFAFB] p-5 transition-colors hover:border-[#0888FF]/25 hover:bg-white"
+                    className="flex flex-col justify-between rounded-[22px] border border-black/[0.05] bg-[#FAFAFB] p-5 transition-colors hover:border-[#00C2CB]/25 hover:bg-white"
                   >
                     <div>
-                      <span className="inline-flex rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold tracking-[0.04em] text-[#0888FF] uppercase shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+                      <span className="inline-flex rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold tracking-[0.04em] text-[#00C2CB] uppercase shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
                         {highlight.tag}
                       </span>
                       <h5 className="mt-3.5 text-[17px] font-semibold leading-[1.28] tracking-[-0.025em] text-[#111111]">
@@ -563,7 +563,7 @@ export function GlobalInvestorClient() {
             <div className="rounded-[28px] border border-black/[0.05] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.035)] min-[810px]:p-9">
               <div className="grid grid-cols-1 items-start gap-8 min-[960px]:grid-cols-[0.82fr_1.18fr] min-[960px]:gap-12">
                 <div>
-                  <p className="text-[12px] font-semibold tracking-[0.08em] text-[#0888FF] uppercase">
+                  <p className="text-[12px] font-semibold tracking-[0.08em] text-[#00C2CB] uppercase">
                     {activeRegion.name} FAQs
                   </p>
                   <h4 className="mt-2.5 text-[28px] font-semibold leading-[1.14] tracking-[-0.04em] text-[#111111] min-[810px]:text-[34px]">
@@ -575,7 +575,7 @@ export function GlobalInvestorClient() {
                     Need bespoke guidance? Email{" "}
                     <a
                       href={DUSEAT_LINKS.email}
-                      className="font-semibold text-[#111111] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#0888FF]"
+                      className="font-semibold text-[#111111] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#00C2CB]"
                     >
                       {DUSEAT_LINKS.emailText}
                     </a>
@@ -673,7 +673,7 @@ export function GlobalInvestorClient() {
         <SmoothReveal>
           <div className="flex flex-col justify-between gap-4 min-[810px]:flex-row min-[810px]:items-end">
             <div className="max-w-[600px]">
-              <p className="text-[12.5px] font-semibold tracking-[0.08em] text-[#0888FF] uppercase">
+              <p className="text-[12.5px] font-semibold tracking-[0.08em] text-[#00C2CB] uppercase">
                 Flagship Investor Corridors
               </p>
               <h2 className="mt-2 text-[30px] font-semibold leading-[1.12] tracking-[-0.04em] text-[#111111] min-[810px]:text-[42px]">
@@ -693,7 +693,7 @@ export function GlobalInvestorClient() {
             const isFaqOpen = expandedSpotlightId === spotlight.id;
             return (
               <SmoothReveal key={spotlight.id} delay={idx * 0.05} y={16}>
-                <article className="group flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-black/[0.05] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0888FF]/25 hover:shadow-[0_18px_42px_rgba(8,136,255,0.08)]">
+                <article className="group flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-black/[0.05] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#00C2CB]/25 hover:shadow-[0_18px_42px_rgba(0,194,203,0.08)]">
                   <div>
                     {/* Editorial Image Header */}
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#121215]">
@@ -772,7 +772,7 @@ export function GlobalInvestorClient() {
                             <span className="line-clamp-1">
                               Q: {spotlight.topFaq.question}
                             </span>
-                            <span className="shrink-0 text-[#0888FF]">
+                            <span className="shrink-0 text-[#00C2CB]">
                               {isFaqOpen ? "−" : "+"}
                             </span>
                           </button>
@@ -801,7 +801,7 @@ export function GlobalInvestorClient() {
                   <div className="px-6 pb-6">
                     <Link
                       href="/QR"
-                      className="inline-flex w-full items-center justify-between rounded-[14px] border border-black/[0.06] bg-[#FAFAFB] px-4 py-3 text-[13.5px] font-semibold tracking-[-0.01em] text-[#111111] transition-all group-hover:border-[#0888FF]/30 group-hover:bg-[#0888FF] group-hover:text-white"
+                      className="inline-flex w-full items-center justify-between rounded-[14px] border border-black/[0.06] bg-[#FAFAFB] px-4 py-3 text-[13.5px] font-semibold tracking-[-0.01em] text-[#111111] transition-all group-hover:border-[#00C2CB]/30 group-hover:bg-[#00C2CB] group-hover:text-white"
                     >
                       <span>Start Investing from {spotlight.country}</span>
                       <span

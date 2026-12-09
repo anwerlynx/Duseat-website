@@ -115,7 +115,7 @@ export function KnowledgeBaseClient({
       <section className="relative overflow-hidden pb-10 pt-5 min-[810px]:pb-14 min-[810px]:pt-8">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 h-[360px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(8,136,255,0.13)_0%,rgba(10,183,249,0.06)_48%,rgba(252,252,252,0)_76%)] blur-2xl"
+          className="pointer-events-none absolute -top-24 left-1/2 h-[360px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,194,203,0.13)_0%,rgba(0,194,203,0.06)_48%,rgba(252,252,252,0)_76%)] blur-2xl"
         />
 
         <div className="relative mx-auto w-full max-w-[1220px] px-5 min-[810px]:px-10">
@@ -143,7 +143,7 @@ export function KnowledgeBaseClient({
                 href={DUSEAT_LINKS.kbInvestor}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold tracking-[-0.01em] transition-all ${
                   isInvestor
-                    ? "bg-[#0888FF] text-white shadow-[0_4px_14px_rgba(8,136,255,0.3)]"
+                    ? "bg-[#00C2CB] text-white shadow-[0_4px_14px_rgba(0,194,203,0.3)]"
                     : "text-[#6E6E73] hover:text-[#111111]"
                 }`}
               >
@@ -162,7 +162,7 @@ export function KnowledgeBaseClient({
                 href={DUSEAT_LINKS.kbAgent}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold tracking-[-0.01em] transition-all ${
                   !isInvestor
-                    ? "bg-[#0888FF] text-white shadow-[0_4px_14px_rgba(8,136,255,0.3)]"
+                    ? "bg-[#00C2CB] text-white shadow-[0_4px_14px_rgba(0,194,203,0.3)]"
                     : "text-[#6E6E73] hover:text-[#111111]"
                 }`}
               >
@@ -183,8 +183,8 @@ export function KnowledgeBaseClient({
           {/* Frosted Search & Title Card */}
           <div className="mt-7 rounded-[28px] border border-black/[0.06] bg-white/90 p-6 shadow-[0_12px_40px_rgba(0,0,0,0.04)] backdrop-blur-xl min-[810px]:p-10">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0888FF]/[0.08] px-3 py-1 text-[12px] font-semibold text-[#0888FF]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0888FF]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00C2CB]/[0.08] px-3 py-1 text-[12px] font-semibold text-[#00C2CB]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00C2CB]" />
                 {isInvestor
                   ? `${meta.totalSections} Sections · ${meta.totalTabs} Topic Guides`
                   : `${meta.totalTabs} Essential Agent Guides`}
@@ -235,7 +235,7 @@ export function KnowledgeBaseClient({
                       : "Search RERA verification, offer quality, DuSeat Club, commissions..."
                   }
                   aria-label={`Search ${meta.heroTitle}`}
-                  className="h-[52px] w-full rounded-[16px] border border-black/[0.08] bg-[#FCFCFC] pl-12 pr-24 text-[15px] text-[#111111] placeholder:text-[#8E8E93] transition-all focus:border-[#0888FF] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0888FF]/10"
+                  className="h-[52px] w-full rounded-[16px] border border-black/[0.08] bg-[#FCFCFC] pl-12 pr-24 text-[15px] text-[#111111] placeholder:text-[#8E8E93] transition-all focus:border-[#00C2CB] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#00C2CB]/10"
                 />
 
                 {searchQuery && (
@@ -264,8 +264,8 @@ export function KnowledgeBaseClient({
                       onClick={() => setSearchQuery(isActive ? "" : chip)}
                       className={`rounded-full px-3 py-1 text-[12px] font-medium transition-all ${
                         isActive
-                          ? "bg-[#0888FF] text-white"
-                          : "border border-black/[0.06] bg-[#FCFCFC] text-[#55555A] hover:border-[#0888FF]/30 hover:bg-[#F5FAFF] hover:text-[#0888FF]"
+                          ? "bg-[#00C2CB] text-white"
+                          : "border border-black/[0.06] bg-[#FCFCFC] text-[#55555A] hover:border-[#00C2CB]/30 hover:bg-[#F5FAFF] hover:text-[#00C2CB]"
                       }`}
                     >
                       {chip}
@@ -288,7 +288,7 @@ export function KnowledgeBaseClient({
             className="flex w-full items-center justify-between rounded-[18px] border border-black/[0.07] bg-white px-4 py-3.5 text-left shadow-[0_4px_16px_rgba(0,0,0,0.03)]"
           >
             <div className="min-w-0 pr-3">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0888FF]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#00C2CB]">
                 Browse Topics ({filteredTabs.length})
               </p>
               <p className="mt-0.5 truncate text-[15px] font-semibold text-[#111111]">
@@ -332,7 +332,7 @@ export function KnowledgeBaseClient({
                               onClick={() => handleSelectTab(tab.id)}
                               className={`rounded-[12px] px-3 py-2 text-left text-[14px] font-medium transition-colors ${
                                 selected
-                                  ? "bg-[#0888FF] text-white"
+                                  ? "bg-[#00C2CB] text-white"
                                   : "text-[#3A3A40] hover:bg-[#F5F7FA]"
                               }`}
                             >
@@ -355,7 +355,7 @@ export function KnowledgeBaseClient({
                         onClick={() => handleSelectTab(tab.id)}
                         className={`flex items-center justify-between rounded-[12px] px-3 py-2.5 text-left text-[14px] font-medium transition-colors ${
                           selected
-                            ? "bg-[#0888FF] text-white"
+                            ? "bg-[#00C2CB] text-white"
                             : "text-[#3A3A40] hover:bg-[#F5F7FA]"
                         }`}
                       >
@@ -398,7 +398,7 @@ export function KnowledgeBaseClient({
                   {filteredSections.map((sec) => (
                     <div key={sec.id}>
                       <div className="flex items-center gap-2 px-2.5 pb-1.5">
-                        <span className="text-[11px] font-semibold tabular-nums text-[#0888FF]">
+                        <span className="text-[11px] font-semibold tabular-nums text-[#00C2CB]">
                           {String(sec.index).padStart(2, "0")}
                         </span>
                         <p className="text-[12px] font-semibold tracking-[-0.01em] text-[#6E6E73]">
@@ -415,7 +415,7 @@ export function KnowledgeBaseClient({
                                 onClick={() => handleSelectTab(tab.id)}
                                 className={`flex w-full items-center justify-between gap-2 rounded-[14px] px-3 py-2.5 text-left text-[14px] font-medium transition-all ${
                                   isSelected
-                                    ? "bg-[#0888FF] text-white shadow-[0_6px_18px_rgba(8,136,255,0.24)]"
+                                    ? "bg-[#00C2CB] text-white shadow-[0_6px_18px_rgba(0,194,203,0.24)]"
                                     : "text-[#2C2C30] hover:bg-[#F5F8FC] hover:text-[#111111]"
                                 }`}
                               >
@@ -447,7 +447,7 @@ export function KnowledgeBaseClient({
                         onClick={() => handleSelectTab(tab.id)}
                         className={`flex w-full items-center justify-between gap-3 rounded-[14px] px-3.5 py-3 text-left transition-all ${
                           isSelected
-                            ? "bg-[#0888FF] text-white shadow-[0_6px_18px_rgba(8,136,255,0.24)]"
+                            ? "bg-[#00C2CB] text-white shadow-[0_6px_18px_rgba(0,194,203,0.24)]"
                             : "text-[#2C2C30] hover:bg-[#F5F8FC] hover:text-[#111111]"
                         }`}
                       >
@@ -456,7 +456,7 @@ export function KnowledgeBaseClient({
                             className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${
                               isSelected
                                 ? "bg-white/20 text-white"
-                                : "bg-[#0888FF]/[0.08] text-[#0888FF]"
+                                : "bg-[#00C2CB]/[0.08] text-[#00C2CB]"
                             }`}
                           >
                             {tab.sectionIndex}
@@ -483,10 +483,10 @@ export function KnowledgeBaseClient({
           {/* Right Animated Reading Canvas */}
           <div id="kb-reading-canvas" className="min-[960px]:col-span-8">
             {normalizedQuery && (
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[#0888FF]/20 bg-[#F4FAFF] px-4 py-3 text-[13px]">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[#00C2CB]/20 bg-[#F0FDFE] px-4 py-3 text-[13px]">
                 <p className="text-[#111111]">
                   Showing{" "}
-                  <strong className="font-semibold text-[#0888FF]">
+                  <strong className="font-semibold text-[#00C2CB]">
                     {filteredTabs.length}
                   </strong>{" "}
                   matching {filteredTabs.length === 1 ? "guide" : "guides"} for{" "}
@@ -495,7 +495,7 @@ export function KnowledgeBaseClient({
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="font-semibold text-[#0888FF] hover:underline"
+                  className="font-semibold text-[#00C2CB] hover:underline"
                 >
                   Reset search
                 </button>
@@ -515,7 +515,7 @@ export function KnowledgeBaseClient({
                   {/* Article Header */}
                   <div className="border-b border-black/[0.06] pb-6">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center rounded-full bg-[#0888FF]/[0.09] px-3 py-1 text-[12px] font-semibold text-[#0888FF]">
+                      <span className="inline-flex items-center rounded-full bg-[#00C2CB]/[0.09] px-3 py-1 text-[12px] font-semibold text-[#00C2CB]">
                         {isInvestor
                           ? `Section ${String(activeTab.sectionIndex).padStart(2, "0")} · ${activeTab.sectionTitle}`
                           : `Module ${String(activeTab.sectionIndex).padStart(2, "0")} · Agent Hub`}
@@ -538,7 +538,7 @@ export function KnowledgeBaseClient({
                         return (
                           <div
                             key={bIdx}
-                            className="rounded-[20px] border border-[#0888FF]/15 bg-gradient-to-br from-[#F4FAFF] to-white p-5 min-[810px]:p-6"
+                            className="rounded-[20px] border border-[#00C2CB]/15 bg-gradient-to-br from-[#F0FDFE] to-white p-5 min-[810px]:p-6"
                           >
                             {block.paragraphs.map((p, pIdx) => (
                               <p
@@ -555,10 +555,10 @@ export function KnowledgeBaseClient({
                       return (
                         <div
                           key={bIdx}
-                          className="rounded-[22px] border border-black/[0.05] bg-[#FCFCFC] p-5 transition-colors hover:border-[#0888FF]/20 hover:bg-white min-[810px]:p-6"
+                          className="rounded-[22px] border border-black/[0.05] bg-[#FCFCFC] p-5 transition-colors hover:border-[#00C2CB]/20 hover:bg-white min-[810px]:p-6"
                         >
                           <div className="flex items-start gap-3">
-                            <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0888FF]/[0.1] text-[11px] font-semibold text-[#0888FF]">
+                            <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#00C2CB]/[0.1] text-[11px] font-semibold text-[#00C2CB]">
                               Q
                             </span>
                             <div className="min-w-0 flex-1">
@@ -584,7 +584,7 @@ export function KnowledgeBaseClient({
                                       key={idx}
                                       className="flex items-start gap-2.5 text-[14px] leading-[1.6] text-[#45454B]"
                                     >
-                                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0888FF]" />
+                                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00C2CB]" />
                                       <span>{bullet}</span>
                                     </li>
                                   ))}
@@ -604,9 +604,9 @@ export function KnowledgeBaseClient({
                         <button
                           type="button"
                           onClick={() => handleSelectTab(prevTab.id)}
-                          className="group flex flex-col items-start rounded-[20px] border border-black/[0.06] bg-[#FCFCFC] p-4 text-left transition-all hover:border-[#0888FF]/30 hover:bg-[#F6FAFF]"
+                          className="group flex flex-col items-start rounded-[20px] border border-black/[0.06] bg-[#FCFCFC] p-4 text-left transition-all hover:border-[#00C2CB]/30 hover:bg-[#F6FAFF]"
                         >
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6E6E73] group-hover:text-[#0888FF]">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6E6E73] group-hover:text-[#00C2CB]">
                             &larr; Previous Topic
                           </span>
                           <span className="mt-1 text-[15px] font-semibold tracking-[-0.01em] text-[#111111]">
@@ -621,9 +621,9 @@ export function KnowledgeBaseClient({
                         <button
                           type="button"
                           onClick={() => handleSelectTab(nextTab.id)}
-                          className="group flex flex-col items-end rounded-[20px] border border-black/[0.06] bg-[#FCFCFC] p-4 text-right transition-all hover:border-[#0888FF]/30 hover:bg-[#F6FAFF]"
+                          className="group flex flex-col items-end rounded-[20px] border border-black/[0.06] bg-[#FCFCFC] p-4 text-right transition-all hover:border-[#00C2CB]/30 hover:bg-[#F6FAFF]"
                         >
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6E6E73] group-hover:text-[#0888FF]">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6E6E73] group-hover:text-[#00C2CB]">
                             Next Topic &rarr;
                           </span>
                           <span className="mt-1 text-[15px] font-semibold tracking-[-0.01em] text-[#111111]">
@@ -651,7 +651,7 @@ export function KnowledgeBaseClient({
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    className="mt-5 inline-flex h-[42px] items-center justify-center rounded-full bg-[#0888FF] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#0075E3]"
+                    className="mt-5 inline-flex h-[42px] items-center justify-center rounded-full bg-[#00C2CB] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#00A5B0]"
                   >
                     Show All Guides
                   </button>

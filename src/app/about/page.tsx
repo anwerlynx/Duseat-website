@@ -121,7 +121,7 @@ export default function AboutPage() {
         {/* Soft Ambient Glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 left-1/2 h-[420px] w-[780px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(8,136,255,0.14)_0%,rgba(10,183,249,0.06)_45%,rgba(252,252,252,0)_75%)] blur-2xl"
+          className="pointer-events-none absolute -top-28 left-1/2 h-[420px] w-[780px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,194,203,0.14)_0%,rgba(0,194,203,0.06)_45%,rgba(252,252,252,0)_75%)] blur-2xl"
         />
 
         <div className="relative mx-auto w-full max-w-[1200px] px-5 min-[810px]:px-10">
@@ -134,8 +134,8 @@ export default function AboutPage() {
               <span className="text-[#111111]">About Us</span>
             </div>
 
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#0888FF]/20 bg-[#0888FF]/[0.06] px-3.5 py-1.5 text-[12px] font-semibold tracking-[-0.01em] text-[#0888FF]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0888FF]" />
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#00C2CB]/20 bg-[#00C2CB]/[0.06] px-3.5 py-1.5 text-[12px] font-semibold tracking-[-0.01em] text-[#00C2CB]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00C2CB]" />
               <span>
                 Operated by {companyDetails.operatorLegalName} &middot; UAE Trade License #
                 {companyDetails.tradeLicenseNumber}
@@ -153,7 +153,7 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/QR"
-                className="inline-flex h-[48px] items-center justify-center rounded-full bg-[#0888FF] px-7 text-[15px] font-semibold tracking-[-0.02em] text-white shadow-[0_10px_28px_rgba(8,136,255,0.28)] transition-all hover:bg-[#0075E3] active:scale-[0.98]"
+                className="inline-flex h-[48px] items-center justify-center rounded-full bg-[#00C2CB] px-7 text-[15px] font-semibold tracking-[-0.02em] text-white shadow-[0_10px_28px_rgba(0,194,203,0.28)] transition-all hover:bg-[#00A5B0] active:scale-[0.98]"
               >
                 Download Duseat Free
               </Link>
@@ -200,7 +200,7 @@ export default function AboutPage() {
             {/* Left Visual Column */}
             <div className="min-[960px]:sticky min-[960px]:top-28 min-[960px]:col-span-5">
               <SmoothReveal>
-                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#0888FF]">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#00C2CB]">
                   Our Story
                 </p>
                 <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.04em] text-[#111111] min-[810px]:text-[38px]">
@@ -223,7 +223,7 @@ export default function AboutPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
                     <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-[18px] border border-white/15 bg-black/45 px-4 py-3 text-white backdrop-blur-md">
                       <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#52D1FF]">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#45E4EC]">
                           Headquartered in UAE
                         </p>
                         <p className="mt-0.5 text-[13px] font-medium text-white/95">
@@ -243,9 +243,9 @@ export default function AboutPage() {
             <div className="flex flex-col gap-5 min-[960px]:col-span-7">
               {storyMilestones.map((milestone, idx) => (
                 <SmoothReveal key={milestone.number} delay={idx * 0.08}>
-                  <article className="group rounded-[28px] border border-black/[0.05] bg-white p-7 shadow-[0_8px_30px_rgba(0,0,0,0.035)] transition-all duration-300 hover:border-[#0888FF]/20 hover:shadow-[0_14px_38px_rgba(8,136,255,0.07)] min-[810px]:p-9">
+                  <article className="group rounded-[28px] border border-black/[0.05] bg-white p-7 shadow-[0_8px_30px_rgba(0,0,0,0.035)] transition-all duration-300 hover:border-[#00C2CB]/20 hover:shadow-[0_14px_38px_rgba(0,194,203,0.07)] min-[810px]:p-9">
                     <div className="flex items-center justify-between gap-4">
-                      <span className="inline-flex h-10 items-center justify-center rounded-full bg-[#0888FF]/[0.08] px-4 text-[13px] font-semibold tracking-[-0.02em] text-[#0888FF]">
+                      <span className="inline-flex h-10 items-center justify-center rounded-full bg-[#00C2CB]/[0.08] px-4 text-[13px] font-semibold tracking-[-0.02em] text-[#00C2CB]">
                         {milestone.number} &middot; {milestone.eyebrow}
                       </span>
                       <span className="text-[12px] font-medium text-black/25">
@@ -263,7 +263,7 @@ export default function AboutPage() {
 
                     {milestone.note && (
                       <div className="mt-5 rounded-[18px] border border-black/[0.05] bg-[#F7FAFF] px-5 py-4">
-                        <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0888FF]">
+                        <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#00C2CB]">
                           Platform Role Clarification
                         </p>
                         <p className="mt-1.5 text-[14px] leading-[1.65] text-[#4A4A50]">
@@ -285,7 +285,7 @@ export default function AboutPage() {
           <SmoothReveal>
             <div className="flex flex-col justify-between gap-4 min-[810px]:flex-row min-[810px]:items-end">
               <div className="max-w-[620px]">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#0888FF]">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#00C2CB]">
                   Core Values
                 </p>
                 <h2 className="mt-2.5 text-[30px] font-semibold leading-[1.12] tracking-[-0.04em] text-[#111111] min-[810px]:text-[42px]">
@@ -308,13 +308,13 @@ export default function AboutPage() {
                   <div
                     className={`flex h-full flex-col justify-between rounded-[26px] border p-7 transition-all duration-300 ${
                       isHighlighted
-                        ? "border-[#0888FF]/20 bg-gradient-to-br from-[#F4FAFF] via-white to-white shadow-[0_10px_34px_rgba(8,136,255,0.08)]"
+                        ? "border-[#00C2CB]/20 bg-gradient-to-br from-[#F0FDFE] via-white to-white shadow-[0_10px_34px_rgba(0,194,203,0.08)]"
                         : "border-black/[0.05] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.035)] hover:border-black/[0.1]"
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <div className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#0888FF]/[0.09] text-[#0888FF]">
+                        <div className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#00C2CB]/[0.09] text-[#00C2CB]">
                           <ValueIcon index={idx} />
                         </div>
                         <span className="text-[12px] font-semibold tabular-nums text-black/25">
@@ -344,7 +344,7 @@ export default function AboutPage() {
             <SmoothReveal>
               <div className="grid grid-cols-1 gap-8 min-[960px]:grid-cols-12 min-[960px]:items-end">
                 <div className="min-[960px]:col-span-7">
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#0888FF]">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#00C2CB]">
                     What We Specialize In
                   </p>
                   <h2 className="mt-2.5 text-[30px] font-semibold leading-[1.12] tracking-[-0.04em] text-[#111111] min-[810px]:text-[40px]">
@@ -364,8 +364,8 @@ export default function AboutPage() {
             <div className="mt-10 grid grid-cols-1 gap-5 min-[760px]:grid-cols-2">
               {fourPillars.map((pillar, idx) => (
                 <SmoothReveal key={pillar.title} delay={idx * 0.06}>
-                  <div className="flex h-full flex-col rounded-[24px] border border-black/[0.05] bg-[#FCFCFC] p-6 transition-colors hover:border-[#0888FF]/25 hover:bg-[#F8FBFF] min-[810px]:p-7">
-                    <span className="inline-flex w-fit rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0888FF]">
+                  <div className="flex h-full flex-col rounded-[24px] border border-black/[0.05] bg-[#FCFCFC] p-6 transition-colors hover:border-[#00C2CB]/25 hover:bg-[#F3FDFD] min-[810px]:p-7">
+                    <span className="inline-flex w-fit rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#00C2CB]">
                       Pillar 0{idx + 1}
                     </span>
                     <h3 className="mt-4 text-[20px] font-semibold tracking-[-0.03em] text-[#111111]">
@@ -384,7 +384,7 @@ export default function AboutPage() {
               <SmoothReveal>
                 <div className="flex flex-col justify-between gap-3 min-[810px]:flex-row min-[810px]:items-center">
                   <div>
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#0888FF]">
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#00C2CB]">
                       Geographic Coverage
                     </p>
                     <h3 className="mt-1.5 text-[24px] font-semibold tracking-[-0.03em] text-[#111111]">
@@ -393,7 +393,7 @@ export default function AboutPage() {
                   </div>
                   <Link
                     href={DUSEAT_LINKS.globalInvestor}
-                    className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0888FF] transition-colors hover:text-[#0075E3]"
+                    className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#00C2CB] transition-colors hover:text-[#00A5B0]"
                   >
                     <span>Explore 65 Country Investment Guides</span>
                     <span aria-hidden="true">&rarr;</span>
@@ -404,10 +404,10 @@ export default function AboutPage() {
                   {companyDetails.emiratesCovered.map((emirate, idx) => (
                     <div
                       key={emirate}
-                      className="flex flex-col justify-between rounded-[20px] border border-black/[0.05] bg-[#FCFCFC] p-4 transition-all hover:border-[#0888FF]/30 hover:bg-white hover:shadow-[0_6px_20px_rgba(8,136,255,0.06)]"
+                      className="flex flex-col justify-between rounded-[20px] border border-black/[0.05] bg-[#FCFCFC] p-4 transition-all hover:border-[#00C2CB]/30 hover:bg-white hover:shadow-[0_6px_20px_rgba(0,194,203,0.06)]"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="h-2 w-2 rounded-full bg-[#0888FF]" />
+                        <span className="h-2 w-2 rounded-full bg-[#00C2CB]" />
                         <span className="text-[11px] font-semibold text-black/30">
                           0{idx + 1}
                         </span>
@@ -435,7 +435,7 @@ export default function AboutPage() {
           <SmoothReveal>
             <div className="flex flex-col justify-between gap-3 min-[810px]:flex-row min-[810px]:items-end">
               <div>
-                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#0888FF]">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#00C2CB]">
                   Verified User Feedback
                 </p>
                 <h2 className="mt-2 text-[28px] font-semibold leading-[1.15] tracking-[-0.04em] text-[#111111] min-[810px]:text-[36px]">
@@ -486,10 +486,10 @@ export default function AboutPage() {
           <SmoothReveal>
             <div className="overflow-hidden rounded-[28px] border border-black/[0.06] bg-white shadow-[0_12px_40px_rgba(0,0,0,0.04)]">
               {/* Top Corporate Identity Bar */}
-              <div className="border-b border-black/[0.06] bg-gradient-to-r from-[#F4FAFF] via-white to-[#FCFCFC] p-7 min-[810px]:p-10">
+              <div className="border-b border-black/[0.06] bg-gradient-to-r from-[#F0FDFE] via-white to-[#FCFCFC] p-7 min-[810px]:p-10">
                 <div className="flex flex-col justify-between gap-6 min-[810px]:flex-row min-[810px]:items-center">
                   <div>
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#0888FF]">
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#00C2CB]">
                       Corporate Transparency &amp; Governance
                     </p>
                     <h2 className="mt-2 text-[28px] font-semibold leading-[1.15] tracking-[-0.04em] text-[#111111] min-[810px]:text-[34px]">
@@ -499,8 +499,8 @@ export default function AboutPage() {
                       {companyDetails.stage}
                     </p>
                   </div>
-                  <div className="inline-flex w-fit items-center gap-2.5 rounded-[18px] border border-[#0888FF]/20 bg-white px-5 py-3 shadow-[0_4px_16px_rgba(8,136,255,0.08)]">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#0888FF]" />
+                  <div className="inline-flex w-fit items-center gap-2.5 rounded-[18px] border border-[#00C2CB]/20 bg-white px-5 py-3 shadow-[0_4px_16px_rgba(0,194,203,0.08)]">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#00C2CB]" />
                     <div className="text-left">
                       <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6E6E73]">
                         UAE Trade License
@@ -536,7 +536,7 @@ export default function AboutPage() {
                     <dd className="mt-1.5">
                       <a
                         href={`mailto:${companyDetails.contactEmail}`}
-                        className="text-[14px] font-semibold text-[#0888FF] hover:underline"
+                        className="text-[14px] font-semibold text-[#00C2CB] hover:underline"
                       >
                         {companyDetails.contactEmail}
                       </a>
@@ -549,7 +549,7 @@ export default function AboutPage() {
                     <dd className="mt-1.5">
                       <a
                         href={`mailto:${companyDetails.supportEmail}`}
-                        className="text-[14px] font-semibold text-[#0888FF] hover:underline"
+                        className="text-[14px] font-semibold text-[#00C2CB] hover:underline"
                       >
                         {companyDetails.supportEmail}
                       </a>
@@ -595,19 +595,19 @@ export default function AboutPage() {
                 <div className="flex flex-wrap items-center gap-4 text-[13px] font-semibold">
                   <Link
                     href={DUSEAT_LINKS.terms}
-                    className="text-[#0888FF] transition-colors hover:text-[#0075E3]"
+                    className="text-[#00C2CB] transition-colors hover:text-[#00A5B0]"
                   >
                     Terms &amp; Conditions
                   </Link>
                   <Link
                     href={DUSEAT_LINKS.privacy}
-                    className="text-[#0888FF] transition-colors hover:text-[#0075E3]"
+                    className="text-[#00C2CB] transition-colors hover:text-[#00A5B0]"
                   >
                     Privacy Policy
                   </Link>
                   <Link
                     href={DUSEAT_LINKS.cookies}
-                    className="text-[#0888FF] transition-colors hover:text-[#0075E3]"
+                    className="text-[#00C2CB] transition-colors hover:text-[#00A5B0]"
                   >
                     Cookie Policy
                   </Link>

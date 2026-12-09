@@ -98,7 +98,7 @@ export function DeveloperDirectoryClient() {
       {/* Dramatic Rounded Dubai Skyline Hero Banner (RealDev + AYLAAA inspired) */}
       <section className="mx-auto w-full max-w-[1280px] px-4 pt-2 min-[810px]:px-10">
         <SmoothReveal y={16}>
-          <div className="relative overflow-hidden rounded-[28px] border border-black/[0.06] bg-[#070B16] shadow-[0_24px_70px_rgba(5,10,25,0.14)] min-[810px]:rounded-[32px]">
+          <div className="relative overflow-hidden rounded-[28px] border border-black/[0.06] bg-[#070B16] shadow-[0_24px_70px_rgba(0,0,0,0.14)] min-[810px]:rounded-[32px]">
             <div className="relative min-h-[420px] w-full min-[810px]:min-h-[470px]">
               <Image
                 src={DEVELOPER_HUB.heroImage}
@@ -132,8 +132,8 @@ export function DeveloperDirectoryClient() {
                     <span className="text-white">Developers</span>
                   </nav>
 
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[#52D1FF]/30 bg-[#0888FF]/20 px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.02em] text-[#8CE0FF] backdrop-blur-md">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#52D1FF]" />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#45E4EC]/30 bg-[#00C2CB]/20 px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.02em] text-[#8BF0F5] backdrop-blur-md">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#45E4EC]" />
                     UAE Verified Directory
                   </span>
                 </div>
@@ -163,7 +163,7 @@ export function DeveloperDirectoryClient() {
                           viewBox="0 0 16 16"
                           fill="none"
                           aria-hidden="true"
-                          className="shrink-0 text-[#52D1FF]"
+                          className="shrink-0 text-[#45E4EC]"
                         >
                           <path
                             d="M3.5 8.5L6.5 11.5L12.5 4.5"
@@ -182,7 +182,7 @@ export function DeveloperDirectoryClient() {
                   <div className="mt-7 flex flex-wrap items-center gap-3">
                     <Link
                       href="/QR"
-                      className="inline-flex h-[46px] items-center gap-2 rounded-full bg-[#0888FF] px-6 text-[14px] font-semibold tracking-[-0.02em] text-white shadow-[0_10px_28px_rgba(8,136,255,0.38)] transition-all hover:bg-[#1A94FF] active:scale-[0.98]"
+                      className="inline-flex h-[46px] items-center gap-2 rounded-full bg-[#00C2CB] px-6 text-[14px] font-semibold tracking-[-0.02em] text-white shadow-[0_10px_28px_rgba(0,194,203,0.38)] transition-all hover:bg-[#00C2CB] active:scale-[0.98]"
                     >
                       <span>Request Verified Offers</span>
                       <span aria-hidden="true">&rarr;</span>
@@ -237,7 +237,7 @@ export function DeveloperDirectoryClient() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search developer, community (e.g. Marina, Saadiyat)..."
                   aria-label="Search UAE developers or communities"
-                  className="h-[46px] w-full rounded-[14px] border border-black/[0.08] bg-[#FAFAFB] pl-11 pr-10 text-[14px] font-medium text-[#111111] placeholder:text-[#8A8A8F] transition-all focus:border-[#0888FF] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0888FF]/10"
+                  className="h-[46px] w-full rounded-[14px] border border-black/[0.08] bg-[#FAFAFB] pl-11 pr-10 text-[14px] font-medium text-[#111111] placeholder:text-[#8A8A8F] transition-all focus:border-[#00C2CB] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#00C2CB]/10"
                 />
                 {searchQuery && (
                   <button
@@ -352,7 +352,7 @@ export function DeveloperDirectoryClient() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={CARD_TRANSITION}
-                  className="group flex flex-col justify-between rounded-[24px] border border-black/[0.05] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0888FF]/25 hover:shadow-[0_18px_42px_rgba(8,136,255,0.08)]"
+                  className="group flex flex-col justify-between rounded-[24px] border border-black/[0.05] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#00C2CB]/25 hover:shadow-[0_18px_42px_rgba(0,194,203,0.08)]"
                 >
                   <div>
                     {/* Brand Stage Header */}
@@ -397,12 +397,12 @@ export function DeveloperDirectoryClient() {
                       <h2 className="text-[20px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#111111]">
                         {developer.name}
                       </h2>
-                      <span className="shrink-0 rounded-full bg-[#EFF8FF] px-2.5 py-0.5 text-[12px] font-semibold text-[#0888FF]">
+                      <span className="shrink-0 rounded-full bg-[#E5FAFB] px-2.5 py-0.5 text-[12px] font-semibold text-[#00C2CB]">
                         {developer.typicalYield} Yield
                       </span>
                     </div>
 
-                    <p className="mt-1.5 text-[13px] font-semibold tracking-[-0.01em] text-[#0888FF]">
+                    <p className="mt-1.5 text-[13px] font-semibold tracking-[-0.01em] text-[#00C2CB]">
                       {developer.specialization}
                     </p>
 
@@ -438,7 +438,7 @@ export function DeveloperDirectoryClient() {
                         viewBox="0 0 16 16"
                         fill="none"
                         aria-hidden="true"
-                        className="shrink-0 text-[#0888FF]"
+                        className="shrink-0 text-[#00C2CB]"
                       >
                         <path
                           d="M8 1.5L13.5 3.8V7.8C13.5 11.1 11.1 13.7 8 14.5C4.9 13.7 2.5 11.1 2.5 7.8V3.8L8 1.5Z"
@@ -459,7 +459,7 @@ export function DeveloperDirectoryClient() {
 
                     <Link
                       href="/QR"
-                      className="mt-3.5 inline-flex w-full items-center justify-between rounded-[14px] border border-black/[0.06] bg-[#FAFAFB] px-4 py-3 text-[13.5px] font-semibold tracking-[-0.01em] text-[#111111] transition-all group-hover:border-[#0888FF]/30 group-hover:bg-[#0888FF] group-hover:text-white"
+                      className="mt-3.5 inline-flex w-full items-center justify-between rounded-[14px] border border-black/[0.06] bg-[#FAFAFB] px-4 py-3 text-[13.5px] font-semibold tracking-[-0.01em] text-[#111111] transition-all group-hover:border-[#00C2CB]/30 group-hover:bg-[#00C2CB] group-hover:text-white"
                     >
                       <span>Request Verified Offers</span>
                       <span
@@ -486,7 +486,7 @@ export function DeveloperDirectoryClient() {
             <button
               type="button"
               onClick={handleReset}
-              className="mt-5 inline-flex h-[42px] items-center rounded-full bg-[#111111] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#0888FF]"
+              className="mt-5 inline-flex h-[42px] items-center rounded-full bg-[#111111] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#00C2CB]"
             >
               Reset Filters
             </button>
@@ -505,7 +505,7 @@ export function DeveloperDirectoryClient() {
             {/* Editorial Header */}
             <div className="flex flex-col justify-between gap-6 border-b border-black/[0.06] pb-8 min-[900px]:flex-row min-[900px]:items-end">
               <div className="max-w-[620px]">
-                <span className="inline-flex items-center rounded-full bg-[#EFF8FF] px-3.5 py-1 text-[12px] font-semibold tracking-[0.04em] text-[#0888FF] uppercase">
+                <span className="inline-flex items-center rounded-full bg-[#E5FAFB] px-3.5 py-1 text-[12px] font-semibold tracking-[0.04em] text-[#00C2CB] uppercase">
                   Duseat Investor Guide
                 </span>
                 <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.04em] text-[#111111] min-[810px]:text-[40px]">
@@ -518,7 +518,7 @@ export function DeveloperDirectoryClient() {
 
               <Link
                 href="/globalinvestor"
-                className="inline-flex h-[44px] w-fit shrink-0 items-center gap-2 rounded-full border border-black/[0.08] bg-[#FAFAFB] px-5 text-[14px] font-semibold tracking-[-0.01em] text-[#111111] transition-colors hover:border-[#0888FF]/30 hover:bg-[#EFF8FF] hover:text-[#0888FF]"
+                className="inline-flex h-[44px] w-fit shrink-0 items-center gap-2 rounded-full border border-black/[0.08] bg-[#FAFAFB] px-5 text-[14px] font-semibold tracking-[-0.01em] text-[#111111] transition-colors hover:border-[#00C2CB]/30 hover:bg-[#E5FAFB] hover:text-[#00C2CB]"
               >
                 <span>Explore Global Investor Hub</span>
                 <span aria-hidden="true">&rarr;</span>
@@ -534,7 +534,7 @@ export function DeveloperDirectoryClient() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold tracking-[0.05em] text-[#0888FF] uppercase shadow-[0_1px_4px_rgba(0,0,0,0.05)]">
+                      <span className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold tracking-[0.05em] text-[#00C2CB] uppercase shadow-[0_1px_4px_rgba(0,0,0,0.05)]">
                         {item.badge}
                       </span>
                       <span className="text-[12px] font-semibold text-[#8A8A8F]">
@@ -557,7 +557,7 @@ export function DeveloperDirectoryClient() {
                         key={point}
                         className="flex items-start gap-2.5 text-[13.5px] leading-[1.5] text-[#5A5A60]"
                       >
-                        <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0888FF]/12 text-[#0888FF]">
+                        <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#00C2CB]/12 text-[#00C2CB]">
                           <svg
                             width="10"
                             height="10"
@@ -589,13 +589,13 @@ export function DeveloperDirectoryClient() {
                   key={col.id}
                   className={`rounded-[24px] p-6 min-[810px]:p-7 ${
                     idx === 0
-                      ? "border border-[#0888FF]/20 bg-gradient-to-br from-[#F4FAFF] to-white"
+                      ? "border border-[#00C2CB]/20 bg-gradient-to-br from-[#F0FDFE] to-white"
                       : "border border-black/[0.06] bg-[#11131A] text-white"
                   }`}
                 >
                   <p
                     className={`text-[12px] font-semibold tracking-[0.06em] uppercase ${
-                      idx === 0 ? "text-[#0888FF]" : "text-[#52D1FF]"
+                      idx === 0 ? "text-[#00C2CB]" : "text-[#45E4EC]"
                     }`}
                   >
                     {col.label}
@@ -618,7 +618,7 @@ export function DeveloperDirectoryClient() {
                         <span
                           aria-hidden="true"
                           className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${
-                            idx === 0 ? "bg-[#0888FF]" : "bg-[#52D1FF]"
+                            idx === 0 ? "bg-[#00C2CB]" : "bg-[#45E4EC]"
                           }`}
                         />
                         <span>{pt}</span>

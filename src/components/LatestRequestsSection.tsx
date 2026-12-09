@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { SmoothReveal } from "./SmoothReveal";
-import { DUSEAT_LINKS } from "@/data/content";
 
 type CountryCode = "AE" | "SA" | "DE" | "GB" | "EG" | "SG";
 type RequestFilter = "All" | "Investment" | "Living" | "Off-plan" | "Ready";
@@ -24,10 +23,22 @@ interface LiveInvestorRequest {
   budget: string;
   type: "Investment" | "Living";
   method: "Off-plan" | "Ready";
+  propertyType: string;
+  bedrooms: string;
   offersCount: number;
   communities: string[];
+  paymentMethod: "Cash" | "Mortgage";
+  mortgageEligible: boolean;
   preferredPlan: string;
+  developers: { name: string; monogram: string }[];
+  languages: { label: string; flag: CountryCode }[];
 }
+
+const PITCHING_AGENT_AVATARS = [
+  "/images/duseat/avatar-mohamed.webp",
+  "/images/avatars/fatima.png",
+  "/images/duseat/avatar-omar.webp",
+];
 
 const LIVE_INVESTOR_REQUESTS: LiveInvestorRequest[] = [
   {
@@ -36,17 +47,29 @@ const LIVE_INVESTOR_REQUESTS: LiveInvestorRequest[] = [
     country: "AE",
     countryLabel: "United Arab Emirates",
     avatarSrc: "/images/duseat/avatar-khalifa.webp",
-    onlineLabel: "Avg 8m reply",
-    postedAgo: "4m ago",
+    onlineLabel: "Online (Avg 8m)",
+    postedAgo: "4 min ago",
     summary:
-      "2 Bedroom Marina-view apartment in Emaar Beachfront or Dubai Marina for high-yield holiday rental.",
-    note: "Targeting 8%+ net short-term ROI with private beach access.",
+      "I'm looking for a ready 2 Bedroom Marina-view apartment in Emaar Beachfront or Dubai Marina for high-yield holiday rental.",
+    note: "Strong 8%+ short-term ROI and private beach access preferred.",
     budget: "2.5M–3.5M AED",
     type: "Investment",
     method: "Ready",
+    propertyType: "Apartment",
+    bedrooms: "2 Bedrooms",
     offersCount: 14,
-    communities: ["Emaar Beachfront", "Dubai Marina"],
-    preferredPlan: "Cash buyer · Immediate transfer",
+    communities: ["Emaar Beachfront", "Dubai Marina", "Bluewaters Island"],
+    paymentMethod: "Cash",
+    mortgageEligible: false,
+    preferredPlan: "Direct cash · Immediate transfer",
+    developers: [
+      { name: "Emaar", monogram: "EM" },
+      { name: "Meraas", monogram: "MR" },
+    ],
+    languages: [
+      { label: "Arabic", flag: "AE" },
+      { label: "English", flag: "GB" },
+    ],
   },
   {
     id: "req-creek-offplan",
@@ -54,17 +77,29 @@ const LIVE_INVESTOR_REQUESTS: LiveInvestorRequest[] = [
     country: "SA",
     countryLabel: "Saudi Arabia",
     avatarSrc: "/images/avatars/fatima.png",
-    onlineLabel: "Avg 10m reply",
-    postedAgo: "11m ago",
+    onlineLabel: "Online (Avg 10m)",
+    postedAgo: "11 min ago",
     summary:
-      "3 Bedroom waterfront off-plan residence in Dubai Creek Harbour with developer post-handover terms.",
-    note: "Flexible 60/40 payment schedule and Golden Visa eligibility.",
+      "Interested in a 3 Bedroom waterfront off-plan residence in Dubai Creek Harbour with flexible post-handover terms.",
+    note: "Flexible 60/40 payment schedule and Golden Visa eligible.",
     budget: "3M–4.2M AED",
     type: "Investment",
     method: "Off-plan",
+    propertyType: "Apartment",
+    bedrooms: "3 Bedrooms",
     offersCount: 19,
-    communities: ["Dubai Creek Harbour", "Creek Beach"],
+    communities: ["Dubai Creek Harbour", "Creek Beach", "Sobha Hartland II"],
+    paymentMethod: "Cash",
+    mortgageEligible: true,
     preferredPlan: "60/40 post-handover developer plan",
+    developers: [
+      { name: "Emaar", monogram: "EM" },
+      { name: "Sobha", monogram: "SB" },
+    ],
+    languages: [
+      { label: "Arabic", flag: "AE" },
+      { label: "English", flag: "GB" },
+    ],
   },
   {
     id: "req-hills-family",
@@ -72,17 +107,29 @@ const LIVE_INVESTOR_REQUESTS: LiveInvestorRequest[] = [
     country: "DE",
     countryLabel: "Germany",
     avatarSrc: "/images/avatars/linus.png",
-    onlineLabel: "Avg 12m reply",
-    postedAgo: "19m ago",
+    onlineLabel: "Online (Avg 10m)",
+    postedAgo: "19 min ago",
     summary:
-      "Modern 4 Bedroom townhouse in Dubai Hills Estate or Tilal Al Ghaf for long-term family relocation.",
-    note: "Quiet corner plot near international schools and central parks.",
+      "I'm looking for a ready-to-move 4 Bedroom Villa for living in Dubai Hills Estate, Arabian Ranches, or Al Barsha.",
+    note: "Family-friendly community with schools and parks nearby.",
     budget: "4.5M–5.5M AED",
     type: "Living",
     method: "Ready",
-    offersCount: 9,
-    communities: ["Dubai Hills Estate", "Tilal Al Ghaf"],
-    preferredPlan: "Pre-approved UAE mortgage",
+    propertyType: "Villa",
+    bedrooms: "4 Bedrooms",
+    offersCount: 12,
+    communities: ["Dubai Hills Estate", "Arabian Ranches", "Al Barsha", "The Villa"],
+    paymentMethod: "Mortgage",
+    mortgageEligible: true,
+    preferredPlan: "Long term payment · Pre-approved UAE mortgage",
+    developers: [
+      { name: "Emaar", monogram: "EM" },
+      { name: "Damac", monogram: "DM" },
+    ],
+    languages: [
+      { label: "English", flag: "GB" },
+      { label: "German", flag: "DE" },
+    ],
   },
   {
     id: "req-downtown-roi",
@@ -90,17 +137,26 @@ const LIVE_INVESTOR_REQUESTS: LiveInvestorRequest[] = [
     country: "GB",
     countryLabel: "United Kingdom",
     avatarSrc: "/images/avatars/elizabeth.png",
-    onlineLabel: "Avg 6m reply",
-    postedAgo: "34m ago",
+    onlineLabel: "Online (Avg 6m)",
+    postedAgo: "34 min ago",
     summary:
-      "High-floor 1 Bedroom investment apartment in Business Bay or Downtown Dubai close to Metro access.",
-    note: "Minimum 7.5% net rental yield with competitive service charges.",
+      "Looking for a high-floor 1 Bedroom investment unit in Business Bay or Downtown Dubai close to Metro access.",
+    note: "Minimum 7.5% net rental yield with low service charges.",
     budget: "1.4M–1.9M AED",
     type: "Investment",
     method: "Ready",
+    propertyType: "Apartment",
+    bedrooms: "1 Bedroom",
     offersCount: 23,
-    communities: ["Business Bay", "Downtown Dubai"],
+    communities: ["Business Bay", "Downtown Dubai", "DIFC"],
+    paymentMethod: "Cash",
+    mortgageEligible: true,
     preferredPlan: "Cash buyer · Ready tenanted or vacant",
+    developers: [
+      { name: "Emaar", monogram: "EM" },
+      { name: "Ellington", monogram: "EL" },
+    ],
+    languages: [{ label: "English", flag: "GB" }],
   },
   {
     id: "req-ranches-villa",
@@ -108,17 +164,29 @@ const LIVE_INVESTOR_REQUESTS: LiveInvestorRequest[] = [
     country: "EG",
     countryLabel: "Egypt",
     avatarSrc: "/images/duseat/avatar-omar.webp",
-    onlineLabel: "Avg 10m reply",
-    postedAgo: "48m ago",
+    onlineLabel: "Online (Avg 10m)",
+    postedAgo: "48 min ago",
     summary:
-      "Spacious 5 Bedroom standalone villa in Arabian Ranches 3 or Damac Lagoons with private pool space.",
-    note: "Open to handover within 12 months with direct cash purchase.",
+      "Seeking a spacious 5 Bedroom standalone villa in Arabian Ranches 3 or Damac Lagoons with private pool space.",
+    note: "Open to handover within 12 months, direct cash purchase.",
     budget: "6M–8M AED",
     type: "Living",
     method: "Off-plan",
+    propertyType: "Villa",
+    bedrooms: "5 Bedrooms",
     offersCount: 11,
-    communities: ["Arabian Ranches 3", "Damac Lagoons"],
+    communities: ["Arabian Ranches 3", "Damac Lagoons", "Tilal Al Ghaf"],
+    paymentMethod: "Cash",
+    mortgageEligible: false,
     preferredPlan: "Direct cash · Near handover",
+    developers: [
+      { name: "Emaar", monogram: "EM" },
+      { name: "Damac", monogram: "DM" },
+    ],
+    languages: [
+      { label: "Arabic", flag: "AE" },
+      { label: "English", flag: "GB" },
+    ],
   },
   {
     id: "req-palm-penthouse",
@@ -126,17 +194,26 @@ const LIVE_INVESTOR_REQUESTS: LiveInvestorRequest[] = [
     country: "SG",
     countryLabel: "Singapore",
     avatarSrc: "/images/duseat/avatar-mohamed.webp",
-    onlineLabel: "Avg 15m reply",
-    postedAgo: "1h ago",
+    onlineLabel: "Online (Avg 15m)",
+    postedAgo: "1 hr ago",
     summary:
-      "Branded 3 Bedroom penthouse in Palm Jumeirah or Saadiyat Island with panoramic sea views.",
+      "Looking for a branded 3 Bedroom penthouse in Palm Jumeirah or Saadiyat Island with panoramic sea views.",
     note: "Strong capital appreciation and direct developer allocation.",
     budget: "9M–12M AED",
     type: "Investment",
     method: "Off-plan",
+    propertyType: "Penthouse",
+    bedrooms: "3 Bedrooms",
     offersCount: 17,
-    communities: ["Palm Jumeirah", "Saadiyat Island"],
+    communities: ["Palm Jumeirah", "Saadiyat Island", "Dubai Harbour"],
+    paymentMethod: "Cash",
+    mortgageEligible: false,
     preferredPlan: "50/50 construction-linked milestones",
+    developers: [
+      { name: "Nakheel", monogram: "NK" },
+      { name: "Aldar", monogram: "AL" },
+    ],
+    languages: [{ label: "English", flag: "GB" }],
   },
 ];
 
@@ -209,12 +286,12 @@ function CountryFlagBadge({ code }: { code: CountryCode }) {
 function VerifiedSealIcon() {
   return (
     <svg
-      width="15"
-      height="15"
+      width="17"
+      height="17"
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
-      className="h-[15px] w-[15px] shrink-0 text-[#00C2CB]"
+      className="h-[17px] w-[17px] shrink-0 text-[#00C2CB]"
     >
       <path
         d="M12 2.2l2.3 1.7 2.8-.2 1.2 2.6 2.5 1.3-.3 2.8 1.6 2.3-1.6 2.3.3 2.8-2.5 1.3-1.2 2.6-2.8-.2L12 21.8l-2.3-1.7-2.8.2-1.2-2.6-2.5-1.3.3-2.8L1.9 12l1.6-2.3-.3-2.8 2.5-1.3 1.2-2.6 2.8.2L12 2.2z"
@@ -231,10 +308,19 @@ function VerifiedSealIcon() {
   );
 }
 
+function DetailIconBox({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[11px] border border-black/[0.06] bg-white text-[#7A7E85] shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-white/[0.08] dark:bg-[#121215] dark:text-white/55">
+      {children}
+    </span>
+  );
+}
+
 export function LatestRequestsSection() {
   const [activeFilter, setActiveFilter] = useState<RequestFilter>("All");
   const [selectedRequest, setSelectedRequest] =
     useState<LiveInvestorRequest | null>(null);
+  const [savedIds, setSavedIds] = useState<Record<string, boolean>>({});
   const [slideIndex, setSlideIndex] = useState(0);
   const [stageWidth, setStageWidth] = useState(1160);
 
@@ -272,14 +358,14 @@ export function LatestRequestsSection() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedRequest]);
 
-  // Generous Framer proportions — leaves a natural peek of the next card on the right edge
+  // Balanced card widths leaving a clean next-card peek on the right
   const isCompactViewport = stageWidth < 680;
   const cardGap = isCompactViewport ? 14 : 20;
   const cardWidth = isCompactViewport
-    ? Math.max(296, Math.min(332, stageWidth - 28))
+    ? Math.max(304, Math.min(340, stageWidth - 24))
     : stageWidth >= 1040
-      ? 384
-      : 356;
+      ? 392
+      : 364;
   const stride = cardWidth + cardGap;
 
   const visibleCount = Math.max(1, Math.floor((stageWidth + cardGap) / stride));
@@ -340,13 +426,17 @@ export function LatestRequestsSection() {
     else if (e.deltaX < 0 && canPrev) goPrev();
   };
 
+  const toggleSave = (id: string) => {
+    setSavedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
     <section
       id="live-requests"
       aria-label="Latest Investor Requests from the Duseat App"
       className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-col items-center px-5 py-[88px] min-[810px]:px-10 min-[810px]:py-[112px]"
     >
-      {/* Centered Editorial Header */}
+      {/* Centered Header */}
       <SmoothReveal className="flex flex-col items-center text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium leading-none tracking-[-0.01em] text-[#595959] shadow-[0_2px_10px_rgba(0,0,0,0.03)] dark:border-white/[0.08] dark:bg-[#16161A] dark:text-white/75 dark:shadow-none">
           <span className="relative flex h-2 w-2">
@@ -367,7 +457,7 @@ export function LatestRequestsSection() {
         </p>
       </SmoothReveal>
 
-      {/* Clean Filter Pills + Minimalist Prev / Next Controls */}
+      {/* Filter Pills + Prev / Next Arrows */}
       <div className="mt-10 flex w-full max-w-[1160px] flex-wrap items-center justify-between gap-4">
         <div
           role="tablist"
@@ -475,24 +565,24 @@ export function LatestRequestsSection() {
                 ease: [0.16, 1, 0.3, 1],
               }}
               style={{ width: `${cardWidth}px` }}
-              className="group flex shrink-0 flex-col justify-between rounded-[26px] border border-black/[0.06] bg-white p-6 shadow-[0_2px_16px_rgba(0,0,0,0.025)] transition-all duration-300 hover:border-black/[0.11] hover:shadow-[0_16px_38px_rgba(0,0,0,0.06)] dark:border-white/[0.08] dark:bg-[#121215] dark:shadow-none dark:hover:border-white/[0.16] min-[810px]:p-7"
+              className="group flex shrink-0 flex-col justify-between rounded-[26px] border border-black/[0.05] bg-[#F6F7F8] p-4 shadow-[0_2px_16px_rgba(0,0,0,0.03)] transition-all duration-300 hover:border-black/[0.1] hover:shadow-[0_14px_34px_rgba(0,0,0,0.06)] dark:border-white/[0.08] dark:bg-[#121215] dark:shadow-none dark:hover:border-white/[0.15] min-[810px]:p-6"
             >
               <div>
-                {/* Top Row: Investor Identity + Clean Competing Offers Badge */}
-                <div className="flex items-start justify-between gap-3">
+                {/* Exact Duseat App Card Header: Avatar + Top-Left Flag + Name/Verified/Online + Timestamp */}
+                <div className="flex items-start justify-between gap-2.5">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="relative h-[44px] w-[44px] shrink-0">
+                    <div className="relative h-[46px] w-[46px] shrink-0">
                       <Image
                         src={req.avatarSrc}
                         alt={req.investorName}
                         width={96}
                         height={96}
-                        sizes="44px"
-                        className="h-[44px] w-[44px] rounded-full object-cover ring-1 ring-black/[0.08] dark:ring-white/15"
+                        sizes="46px"
+                        className="h-[46px] w-[46px] rounded-full object-cover ring-2 ring-white shadow-xs dark:ring-[#1E1E24]"
                       />
                       <span
                         title={req.countryLabel}
-                        className="absolute -bottom-0.5 -right-0.5 block h-[13px] w-[18px] overflow-hidden rounded-[3px] ring-[1.5px] ring-white dark:ring-[#121215]"
+                        className="absolute -left-1 -top-0.5 block h-[13px] w-[19px] overflow-hidden rounded-[3px] ring-[1.5px] ring-white shadow-xs dark:ring-[#121215]"
                       >
                         <CountryFlagBadge code={req.country} />
                       </span>
@@ -500,104 +590,148 @@ export function LatestRequestsSection() {
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <h3 className="truncate text-[15px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#111113] dark:text-white">
+                        <h3 className="truncate text-[15.5px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#111113] dark:text-white">
                           {req.investorName}
                         </h3>
                         <VerifiedSealIcon />
                       </div>
-                      <p className="mt-1 flex items-center gap-1.5 whitespace-nowrap text-[12px] font-medium leading-none text-[#86868B] dark:text-white/45">
-                        <span className="h-[6px] w-[6px] shrink-0 rounded-full bg-[#10B981]" />
-                        <span>{req.postedAgo}</span>
-                        <span
-                          aria-hidden="true"
-                          className="hidden opacity-45 min-[420px]:inline"
-                        >
-                          ·
-                        </span>
-                        <span className="hidden truncate min-[420px]:inline">
-                          {req.onlineLabel}
-                        </span>
+                      <p className="mt-1 flex items-center gap-1.5 whitespace-nowrap text-[12.5px] font-medium leading-none text-[#8A8F98] dark:text-white/50">
+                        <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-[#16A34A]" />
+                        <span>{req.onlineLabel}</span>
                       </p>
                     </div>
                   </div>
 
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#00C2CB]/[0.1] px-2.5 py-1 text-[11.5px] font-semibold tracking-[-0.01em] text-[#009DA6] dark:bg-[#00C2CB]/15 dark:text-[#4EE5EC]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#00C2CB]" />
-                    <span>{req.offersCount} offers</span>
+                  <span className="inline-flex shrink-0 items-center gap-1 pt-0.5 whitespace-nowrap text-[12px] font-medium text-[#9CA3AF] dark:text-white/45">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
+                      <path d="M12 7.5V12l3 1.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                    </svg>
+                    <span>{req.postedAgo}</span>
                   </span>
                 </div>
 
-                {/* Editorial Request Headline */}
-                <p className="mt-5 line-clamp-3 min-h-[68px] text-[15.5px] font-semibold leading-[1.46] tracking-[-0.02em] text-[#111113] dark:text-white/95">
+                {/* Request Headline Description */}
+                <p className="mt-4 line-clamp-3 min-h-[66px] text-[15px] font-semibold leading-[1.46] tracking-[-0.015em] text-[#111113] dark:text-white/95">
                   {req.summary}
                 </p>
 
-                {/* Subtle Investor Preference Note */}
-                <p className="mt-2.5 line-clamp-2 min-h-[40px] text-[13.5px] font-normal leading-[1.48] tracking-[-0.01em] text-[#6E6E73] dark:text-white/50">
-                  {req.note}
-                </p>
+                {/* Subtle Note Line */}
+                <div className="mt-2.5 flex min-h-[38px] items-start gap-1.5 text-[13px] leading-[1.42] text-[#6B7280] dark:text-white/55">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    className="mt-[2px] h-[14px] w-[14px] shrink-0 text-[#B4B9C2] dark:text-white/35"
+                  >
+                    <path
+                      d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                    />
+                    <path d="M14 3v5h5" stroke="currentColor" strokeWidth="1.8" />
+                  </svg>
+                  <p className="line-clamp-2">
+                    <span className="text-[#9CA3AF] dark:text-white/40">Note: </span>
+                    {req.note}
+                  </p>
+                </div>
 
-                {/* Unified Hairline-Divided Specs Strip */}
-                <div className="mt-5 grid grid-cols-[1.35fr_0.9fr_0.75fr] divide-x divide-black/[0.06] rounded-[16px] bg-[#F7F7F8] py-3 dark:divide-white/[0.07] dark:bg-[#1A1A1F]">
-                  <div className="px-3.5">
-                    <span className="block text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#8E8E93] dark:text-white/40">
-                      Budget
-                    </span>
-                    <span className="mt-1 block whitespace-nowrap text-[12.5px] font-semibold tracking-[-0.02em] text-[#111113] dark:text-white">
+                {/* Exact Duseat App 3 Clean White Spec Cards (Budget / Type / Method) */}
+                <div className="mt-4 grid grid-cols-[1.34fr_0.9fr_0.76fr] gap-1.5 min-[810px]:gap-2">
+                  <div className="min-w-0 rounded-[13px] bg-white px-2.5 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border dark:border-white/[0.06] dark:bg-[#1A1A1F] min-[810px]:rounded-[14px] min-[810px]:px-3">
+                    <div className="flex items-center gap-1 text-[11px] font-medium text-[#9CA3AF] dark:text-white/45 min-[810px]:text-[11.5px]">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+                        <path
+                          d="M9 5h6l-1 3h-4L9 5zM6 15a6 6 0 1 1 12 0c0 3.2-2.2 5-6 5s-6-1.8-6-5z"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      <span className="truncate">Budget</span>
+                    </div>
+                    <p className="mt-1 whitespace-nowrap text-[11.5px] font-semibold tracking-[-0.025em] text-[#111113] dark:text-white min-[810px]:text-[12.5px]">
                       {req.budget}
-                    </span>
+                    </p>
                   </div>
 
-                  <div className="px-3">
-                    <span className="block text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#8E8E93] dark:text-white/40">
-                      Purpose
-                    </span>
-                    <span className="mt-1 block whitespace-nowrap text-[12.5px] font-semibold tracking-[-0.015em] text-[#111113] dark:text-white">
+                  <div className="min-w-0 rounded-[13px] bg-white px-2.5 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border dark:border-white/[0.06] dark:bg-[#1A1A1F] min-[810px]:rounded-[14px] min-[810px]:px-3">
+                    <div className="flex items-center gap-1 text-[11px] font-medium text-[#9CA3AF] dark:text-white/45 min-[810px]:text-[11.5px]">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+                        <path
+                          d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      <span className="truncate">Type</span>
+                    </div>
+                    <p className="mt-1 whitespace-nowrap text-[11.5px] font-semibold tracking-[-0.02em] text-[#111113] dark:text-white min-[810px]:text-[12.5px]">
                       {req.type}
-                    </span>
+                    </p>
                   </div>
 
-                  <div className="px-3">
-                    <span className="block text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#8E8E93] dark:text-white/40">
-                      Status
-                    </span>
-                    <span className="mt-1 block whitespace-nowrap text-[12.5px] font-semibold tracking-[-0.015em] text-[#111113] dark:text-white">
+                  <div className="min-w-0 rounded-[13px] bg-white px-2 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border dark:border-white/[0.06] dark:bg-[#1A1A1F] min-[810px]:rounded-[14px] min-[810px]:px-2.5">
+                    <div className="flex items-center gap-1 text-[11px] font-medium text-[#9CA3AF] dark:text-white/45 min-[810px]:text-[11.5px]">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+                        <rect x="2.5" y="6" width="19" height="12" rx="2.2" stroke="currentColor" strokeWidth="1.8" />
+                        <circle cx="12" cy="12" r="2.2" stroke="currentColor" strokeWidth="1.8" />
+                      </svg>
+                      <span className="truncate">Method</span>
+                    </div>
+                    <p className="mt-1 whitespace-nowrap text-[11.5px] font-semibold tracking-[-0.02em] text-[#111113] dark:text-white min-[810px]:text-[12.5px]">
                       {req.method}
-                    </span>
+                    </p>
                   </div>
+                </div>
+
+                {/* Exact Duseat App Offers Pill */}
+                <div className="mt-3.5">
+                  <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#D9F7F8] px-3 py-1.5 text-[12.5px] font-semibold text-[#00A5B0] dark:bg-[#00C2CB]/15 dark:text-[#45E4EC]">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H11l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5v-7z"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span>{req.offersCount} offers</span>
+                  </span>
                 </div>
               </div>
 
-              {/* Clean 2-Button Editorial Footer Bar */}
-              <div className="mt-6 flex items-center gap-2.5 border-t border-black/[0.05] pt-5 dark:border-white/[0.06]">
+              {/* Exact Duseat App 3-Button Action Bar */}
+              <div className="mt-4 flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedRequest(req)}
-                  className="flex h-[42px] flex-1 cursor-pointer items-center justify-center rounded-full border border-black/[0.09] bg-white text-[13.5px] font-medium tracking-[-0.01em] text-[#1D1D1F] transition-colors hover:border-black/[0.18] hover:bg-[#F5F5F7] active:scale-[0.98] dark:border-white/[0.1] dark:bg-[#1A1A1F] dark:text-white/90 dark:hover:border-white/20 dark:hover:bg-[#222228]"
+                  className="flex h-[43px] flex-1 cursor-pointer items-center justify-center rounded-[13px] border-[1.5px] border-[#00C2CB] bg-white text-[14px] font-semibold tracking-[-0.01em] text-[#00A5B0] transition-colors hover:bg-[#EEFCFD] active:scale-[0.98] dark:border-[#00C2CB]/65 dark:bg-transparent dark:text-[#45E4EC] dark:hover:bg-[#00C2CB]/15"
                 >
                   View details
                 </button>
                 <Link
                   href="/QR"
-                  className="flex h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#00C2CB] text-[13.5px] font-semibold tracking-[-0.01em] text-white transition-colors hover:bg-[#00B0B8] active:scale-[0.98]"
+                  className="flex h-[43px] flex-1 items-center justify-center rounded-[13px] bg-[#00C2CB] text-[14px] font-semibold tracking-[-0.01em] text-white transition-colors hover:bg-[#00B0B8] active:scale-[0.98]"
                 >
-                  <span>Send offer</span>
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  Apply
                 </Link>
+                <button
+                  type="button"
+                  onClick={() => setSelectedRequest(req)}
+                  aria-label={`More details for ${req.investorName}'s request`}
+                  className="flex h-[43px] w-[43px] shrink-0 cursor-pointer items-center justify-center rounded-[13px] bg-[#00C2CB] text-white transition-colors hover:bg-[#00B0B8] active:scale-[0.96]"
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <circle cx="6.5" cy="12" r="1.7" />
+                    <circle cx="12" cy="12" r="1.7" />
+                    <circle cx="17.5" cy="12" r="1.7" />
+                  </svg>
+                </button>
               </div>
             </motion.article>
           ))}
@@ -618,7 +752,7 @@ export function LatestRequestsSection() {
         )}
       </div>
 
-      {/* Centered Minimalist Pagination Dots (No Instructional Swipe Text) */}
+      {/* Centered Minimalist Pagination Dots */}
       {maxIndex > 0 && (
         <div
           role="tablist"
@@ -645,7 +779,7 @@ export function LatestRequestsSection() {
         </div>
       )}
 
-      {/* Refined Request Details Modal (Portaled to document.body at z-[80]) */}
+      {/* Exact Duseat App "Request details" Modal (Portaled to document.body at z-[80]) */}
       {typeof document !== "undefined" &&
         createPortal(
           <AnimatePresence>
@@ -656,51 +790,44 @@ export function LatestRequestsSection() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
                 onClick={() => setSelectedRequest(null)}
-                className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-4 backdrop-blur-md min-[600px]:p-6"
+                className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-3 backdrop-blur-md min-[600px]:p-5"
               >
                 <motion.div
-                  data-lenis-prevent
-                  initial={{ opacity: 0, scale: 0.94, y: 16, filter: "blur(8px)" }}
+                  initial={{ opacity: 0, scale: 0.95, y: 18, filter: "blur(8px)" }}
                   animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, scale: 0.96, y: 10, filter: "blur(6px)" }}
+                  exit={{ opacity: 0, scale: 0.96, y: 12, filter: "blur(6px)" }}
                   transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
                   onClick={(e) => e.stopPropagation()}
-                  className="max-h-[88vh] w-full max-w-[490px] overflow-y-auto rounded-[28px] border border-black/[0.06] bg-white p-6 shadow-[0_28px_72px_rgba(0,0,0,0.28)] dark:border-white/[0.1] dark:bg-[#121215] dark:shadow-[0_28px_72px_rgba(0,0,0,0.7)] min-[600px]:p-7"
+                  className="flex max-h-[90vh] w-full max-w-[500px] flex-col overflow-hidden rounded-[28px] border border-black/[0.08] bg-white shadow-[0_28px_80px_rgba(0,0,0,0.32)] dark:border-white/[0.1] dark:bg-[#0E0E11] dark:shadow-[0_28px_80px_rgba(0,0,0,0.75)]"
                 >
-                  {/* Modal Header */}
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="relative h-[48px] w-[48px] shrink-0">
-                        <Image
-                          src={selectedRequest.avatarSrc}
-                          alt={selectedRequest.investorName}
-                          width={100}
-                          height={100}
-                          sizes="48px"
-                          className="h-[48px] w-[48px] rounded-full object-cover ring-1 ring-black/[0.08] dark:ring-white/15"
+                  {/* Sticky App Top Bar */}
+                  <div className="flex shrink-0 items-center justify-between border-b border-black/[0.06] bg-white px-4 py-3.5 dark:border-white/[0.07] dark:bg-[#0E0E11] min-[600px]:px-5">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedRequest(null)}
+                      aria-label="Back to requests"
+                      className="flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full border border-[#00C2CB]/35 bg-[#EEFCFD] text-[#111113] transition-colors hover:bg-[#00C2CB] hover:text-white dark:border-[#00C2CB]/35 dark:bg-[#00C2CB]/12 dark:text-white dark:hover:bg-[#00C2CB]"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path
+                          d="M10 3.5L5.5 8L10 12.5"
+                          stroke="currentColor"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
                         />
-                        <span className="absolute -bottom-0.5 -right-0.5 block h-[14px] w-[20px] overflow-hidden rounded-[3px] ring-[1.5px] ring-white dark:ring-[#121215]">
-                          <CountryFlagBadge code={selectedRequest.country} />
-                        </span>
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <h3 className="text-[16.5px] font-semibold tracking-[-0.02em] text-[#111113] dark:text-white">
-                            {selectedRequest.investorName}
-                          </h3>
-                          <VerifiedSealIcon />
-                        </div>
-                        <p className="mt-0.5 text-[12.5px] font-medium text-[#787878] dark:text-white/50">
-                          {selectedRequest.countryLabel} · {selectedRequest.postedAgo}
-                        </p>
-                      </div>
-                    </div>
+                      </svg>
+                    </button>
+
+                    <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#111113] dark:text-white">
+                      Request details
+                    </h3>
 
                     <button
                       type="button"
                       onClick={() => setSelectedRequest(null)}
                       aria-label="Close request details"
-                      className="flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F3F4F6] text-[#52525B] transition-colors hover:bg-[#111113] hover:text-white dark:bg-white/[0.08] dark:text-white/75 dark:hover:bg-white dark:hover:text-[#09090B]"
+                      className="flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full bg-[#F3F4F6] text-[#52525B] transition-colors hover:bg-[#111113] hover:text-white dark:bg-white/[0.08] dark:text-white/75 dark:hover:bg-white dark:hover:text-[#09090B]"
                     >
                       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                         <path
@@ -713,99 +840,507 @@ export function LatestRequestsSection() {
                     </button>
                   </div>
 
-                  {/* Request Summary & Investor Note */}
-                  <p className="mt-5 text-[15.5px] font-semibold leading-[1.46] tracking-[-0.015em] text-[#111113] dark:text-white">
-                    {selectedRequest.summary}
-                  </p>
+                  {/* Scrollable Structured Duseat App Body */}
+                  <div
+                    data-lenis-prevent
+                    className="flex-1 space-y-3.5 overflow-y-auto px-4 py-4 min-[600px]:px-5"
+                  >
+                    {/* Section 1: Investor Header + Request Copy */}
+                    <div className="rounded-[20px] bg-[#F4F5F6] p-3.5 dark:bg-[#16161B]">
+                      <div className="flex items-center justify-between gap-2.5 rounded-[15px] bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:bg-[#121215]">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <div className="relative h-[44px] w-[44px] shrink-0">
+                            <Image
+                              src={selectedRequest.avatarSrc}
+                              alt={selectedRequest.investorName}
+                              width={96}
+                              height={96}
+                              sizes="44px"
+                              className="h-[44px] w-[44px] rounded-full object-cover ring-1 ring-black/[0.08] dark:ring-white/15"
+                            />
+                            <span className="absolute -left-1 -top-0.5 block h-[13px] w-[18px] overflow-hidden rounded-[3px] ring-[1.5px] ring-white dark:ring-[#121215]">
+                              <CountryFlagBadge code={selectedRequest.country} />
+                            </span>
+                          </div>
+                          <div className="min-w-0">
+                            <p className="truncate text-[14px] font-semibold tracking-[-0.02em] text-[#111113] dark:text-white">
+                              {selectedRequest.investorName}{" "}
+                              <span className="font-normal text-[#9CA3AF] dark:text-white/40">
+                                · Investor
+                              </span>
+                            </p>
+                            <p className="mt-0.5 flex items-center gap-1.5 text-[11.5px] font-medium text-[#868C96] dark:text-white/50">
+                              <span className="h-[6px] w-[6px] rounded-full bg-[#16A34A]" />
+                              <span>{selectedRequest.onlineLabel}</span>
+                            </p>
+                            <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#9CA3AF] dark:text-white/40">
+                              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.9" />
+                                <path d="M12 7.5V12l3 1.8" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+                              </svg>
+                              <span>{selectedRequest.postedAgo}</span>
+                            </p>
+                          </div>
+                        </div>
 
-                  <p className="mt-3 rounded-[16px] bg-[#F7F7F8] px-4 py-3 text-[13.5px] leading-[1.5] text-[#5C6060] dark:bg-[#1A1A1F] dark:text-white/65">
-                    <span className="font-semibold text-[#111113] dark:text-white">
-                      Investor Note:{" "}
-                    </span>
-                    {selectedRequest.note}
-                  </p>
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-[9px] bg-[#D9F7F8] px-2.5 py-1 text-[11.5px] font-semibold text-[#00A5B0] dark:bg-[#00C2CB]/15 dark:text-[#45E4EC]">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path
+                              d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H11l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5v-7z"
+                              stroke="currentColor"
+                              strokeWidth="1.9"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                          <span>{selectedRequest.offersCount} offers</span>
+                        </span>
+                      </div>
 
-                  {/* Unified Hairline Specs Bar */}
-                  <div className="mt-4 grid grid-cols-[1.35fr_0.9fr_0.75fr] divide-x divide-black/[0.06] rounded-[16px] border border-black/[0.05] bg-[#FAFAFA] py-3 dark:divide-white/[0.07] dark:border-white/[0.07] dark:bg-[#1A1A1F]">
-                    <div className="px-3.5">
-                      <p className="text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#8E8E93] dark:text-white/40">
-                        Budget
+                      <p className="mt-3.5 text-[14.5px] font-semibold leading-[1.46] tracking-[-0.015em] text-[#111113] dark:text-white">
+                        {selectedRequest.summary}
                       </p>
-                      <p className="mt-1 whitespace-nowrap text-[12.5px] font-semibold tracking-[-0.02em] text-[#111113] dark:text-white">
-                        {selectedRequest.budget}
-                      </p>
-                    </div>
-                    <div className="px-3">
-                      <p className="text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#8E8E93] dark:text-white/40">
-                        Purpose
-                      </p>
-                      <p className="mt-1 whitespace-nowrap text-[12.5px] font-semibold text-[#111113] dark:text-white">
-                        {selectedRequest.type}
-                      </p>
-                    </div>
-                    <div className="px-3">
-                      <p className="text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#8E8E93] dark:text-white/40">
-                        Status
-                      </p>
-                      <p className="mt-1 whitespace-nowrap text-[12.5px] font-semibold text-[#111113] dark:text-white">
-                        {selectedRequest.method}
-                      </p>
-                    </div>
-                  </div>
 
-                  {/* Structured Meta Rows */}
-                  <div className="mt-3 space-y-2.5 text-[13px]">
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-black/[0.05] bg-[#FAFAFA] px-4 py-3 dark:border-white/[0.07] dark:bg-[#1A1A1F]">
-                      <span className="text-[12px] text-[#8E8E93] dark:text-white/45">
-                        Target Areas
-                      </span>
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {selectedRequest.communities.map((area) => (
+                      <div className="mt-2 flex items-start gap-1.5 text-[12.5px] leading-[1.42] text-[#5C6068] dark:text-white/60">
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          aria-hidden="true"
+                          className="mt-[2px] h-[13px] w-[13px] shrink-0 text-[#9CA3AF] dark:text-white/35"
+                        >
+                          <path
+                            d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                          />
+                          <path d="M14 3v5h5" stroke="currentColor" strokeWidth="1.8" />
+                        </svg>
+                        <p>
+                          <span className="text-[#8E939A] dark:text-white/40">Note: </span>
+                          <span className="font-medium text-[#111113] dark:text-white/90">
+                            {selectedRequest.note}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Section 2: What they want */}
+                    <div className="rounded-[20px] bg-[#F4F5F6] p-4 dark:bg-[#16161B]">
+                      <h4 className="border-b border-black/[0.06] pb-2.5 text-[13.5px] font-semibold text-[#6B7280] dark:border-white/[0.07] dark:text-white/65">
+                        What they want
+                      </h4>
+
+                      <div className="mt-3.5 grid grid-cols-2 gap-3.5">
+                        <div className="flex items-center gap-2.5">
+                          <DetailIconBox>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                              <path
+                                d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"
+                                stroke="currentColor"
+                                strokeWidth="1.7"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          </DetailIconBox>
+                          <div>
+                            <p className="text-[11px] font-medium text-[#8E939A] dark:text-white/45">
+                              Purpose
+                            </p>
+                            <span className="mt-0.5 inline-flex rounded-full bg-[#00C2CB] px-2.5 py-0.5 text-[11.5px] font-semibold text-white">
+                              {selectedRequest.type}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2.5">
+                          <DetailIconBox>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                              <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" stroke="currentColor" strokeWidth="1.7" />
+                              <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" stroke="currentColor" strokeWidth="1.7" />
+                              <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" stroke="currentColor" strokeWidth="1.7" />
+                              <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" stroke="currentColor" strokeWidth="1.7" />
+                            </svg>
+                          </DetailIconBox>
+                          <div>
+                            <p className="text-[11px] font-medium text-[#8E939A] dark:text-white/45">
+                              Property type
+                            </p>
+                            <p className="mt-0.5 text-[13px] font-semibold text-[#111113] dark:text-white">
+                              {selectedRequest.propertyType}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2.5">
+                          <DetailIconBox>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                              <path
+                                d="M3 18v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5M3 15h18M6 11V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"
+                                stroke="currentColor"
+                                strokeWidth="1.7"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          </DetailIconBox>
+                          <div>
+                            <p className="text-[11px] font-medium text-[#8E939A] dark:text-white/45">
+                              Bedrooms
+                            </p>
+                            <p className="mt-0.5 text-[13px] font-semibold text-[#111113] dark:text-white">
+                              {selectedRequest.bedrooms}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2.5">
+                          <DetailIconBox>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                              <path
+                                d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"
+                                stroke="currentColor"
+                                strokeWidth="1.7"
+                              />
+                              <path d="M9.5 13.5l1.7 1.7 3.3-3.4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          </DetailIconBox>
+                          <div>
+                            <p className="text-[11px] font-medium text-[#8E939A] dark:text-white/45">
+                              Unit status
+                            </p>
+                            <span className="mt-0.5 inline-flex rounded-full border border-black/[0.08] bg-white px-2.5 py-0.5 text-[11.5px] font-semibold text-[#111113] dark:border-white/[0.12] dark:bg-[#121215] dark:text-white">
+                              {selectedRequest.method}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Section 3: Location & Budget */}
+                    <div className="rounded-[20px] bg-[#F4F5F6] p-4 dark:bg-[#16161B]">
+                      <h4 className="border-b border-black/[0.06] pb-2.5 text-[13.5px] font-semibold text-[#6B7280] dark:border-white/[0.07] dark:text-white/65">
+                        Location &amp; Budget
+                      </h4>
+
+                      <div className="mt-3.5 space-y-3.5">
+                        <div className="flex items-center gap-3">
+                          <DetailIconBox>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                              <path
+                                d="M9 5h6l-1 3h-4L9 5zM6 15a6 6 0 1 1 12 0c0 3.2-2.2 5-6 5s-6-1.8-6-5z"
+                                stroke="currentColor"
+                                strokeWidth="1.7"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          </DetailIconBox>
+                          <div>
+                            <p className="text-[11px] font-medium text-[#8E939A] dark:text-white/45">
+                              Budget
+                            </p>
+                            <p className="text-[18px] font-bold tracking-[-0.02em] text-[#00C2CB]">
+                              {selectedRequest.budget}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-start gap-3">
+                          <DetailIconBox>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                              <path
+                                d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"
+                                stroke="currentColor"
+                                strokeWidth="1.7"
+                              />
+                              <circle cx="12" cy="10" r="2.2" stroke="currentColor" strokeWidth="1.7" />
+                            </svg>
+                          </DetailIconBox>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <p className="text-[11.5px] font-medium text-[#8E939A] dark:text-white/45">
+                                Preferred areas
+                              </p>
+                              <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#D9F7F8] px-1 text-[10.5px] font-bold text-[#00A5B0] dark:bg-[#00C2CB]/20 dark:text-[#45E4EC]">
+                                {selectedRequest.communities.length}
+                              </span>
+                            </div>
+                            <div className="mt-1.5 flex items-start gap-1.5 rounded-[12px] border border-black/[0.06] bg-white px-3 py-2 text-[12.5px] font-medium leading-[1.4] text-[#111113] dark:border-white/[0.08] dark:bg-[#121215] dark:text-white/90">
+                              <svg
+                                width="13"
+                                height="13"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                aria-hidden="true"
+                                className="mt-[2px] shrink-0 text-[#8E939A]"
+                              >
+                                <path
+                                  d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"
+                                  stroke="currentColor"
+                                  strokeWidth="1.8"
+                                />
+                                <circle cx="12" cy="10" r="2.2" stroke="currentColor" strokeWidth="1.8" />
+                              </svg>
+                              <span>{selectedRequest.communities.join(", ")}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Section 4: Payment plan & developers */}
+                    <div className="rounded-[20px] bg-[#F4F5F6] p-4 dark:bg-[#16161B]">
+                      <h4 className="border-b border-black/[0.06] pb-2.5 text-[13.5px] font-semibold text-[#6B7280] dark:border-white/[0.07] dark:text-white/65">
+                        Payment plan &amp; developers
+                      </h4>
+
+                      <p className="mt-3 text-[11.5px] font-medium text-[#9CA3AF] dark:text-white/40">
+                        Payment
+                      </p>
+
+                      <div className="mt-2.5 grid grid-cols-2 gap-3">
+                        <div className="flex items-center gap-2.5">
+                          <DetailIconBox>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                              <rect x="2.5" y="6" width="19" height="12" rx="2.2" stroke="currentColor" strokeWidth="1.7" />
+                              <circle cx="12" cy="12" r="2.2" stroke="currentColor" strokeWidth="1.7" />
+                            </svg>
+                          </DetailIconBox>
+                          <div>
+                            <p className="text-[11px] font-medium text-[#8E939A] dark:text-white/45">
+                              Payment method
+                            </p>
+                            <span className="mt-0.5 inline-flex rounded-full border border-black/[0.08] bg-white px-2.5 py-0.5 text-[11.5px] font-semibold text-[#111113] dark:border-white/[0.12] dark:bg-[#121215] dark:text-white">
+                              {selectedRequest.paymentMethod}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2.5">
+                          <DetailIconBox>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                              <path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9zM7 10V7l5-3 5 3v3" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                            </svg>
+                          </DetailIconBox>
+                          <div>
+                            <p className="text-[11px] font-medium text-[#8E939A] dark:text-white/45">
+                              Mortgage eligible
+                            </p>
+                            <span
+                              className={`mt-0.5 inline-flex rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold ${
+                                selectedRequest.mortgageEligible
+                                  ? "border border-[#10B981]/30 bg-[#ECFDF5] text-[#059669] dark:bg-[#10B981]/15 dark:text-[#34D399]"
+                                  : "border border-black/[0.08] bg-white text-[#52525B] dark:border-white/[0.12] dark:bg-[#121215] dark:text-white/75"
+                              }`}
+                            >
+                              {selectedRequest.mortgageEligible ? "Yes" : "Cash Ready"}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-3.5 flex items-center gap-2.5">
+                        <DetailIconBox>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" strokeWidth="1.7" />
+                            <path d="M8 3v4M16 3v4M3 10h18" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                          </svg>
+                        </DetailIconBox>
+                        <div>
+                          <p className="text-[11px] font-medium text-[#8E939A] dark:text-white/45">
+                            Payment plan
+                          </p>
+                          <p className="text-[13px] font-semibold text-[#111113] dark:text-white">
+                            {selectedRequest.preferredPlan}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-3.5 border-t border-black/[0.05] pt-3 dark:border-white/[0.06]">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[12px] font-medium text-[#787878] dark:text-white/55">
+                            Specific developer preference?
+                          </span>
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[#10B981]/30 bg-[#ECFDF5] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#059669] dark:bg-[#10B981]/15 dark:text-[#34D399]">
+                            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                              <path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                            <span>Yes</span>
+                          </span>
+                        </div>
+
+                        <p className="mt-2 text-[11px] font-medium text-[#9CA3AF] dark:text-white/40">
+                          {selectedRequest.developers.length} developers selected
+                        </p>
+
+                        <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                          {selectedRequest.developers.map((dev) => (
+                            <span
+                              key={dev.name}
+                              className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white px-2.5 py-1 text-[12px] font-semibold text-[#111113] dark:border-white/[0.09] dark:bg-[#121215] dark:text-white"
+                            >
+                              <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#111113] text-[8.5px] font-bold text-white dark:bg-[#00C2CB] dark:text-[#09090B]">
+                                {dev.monogram}
+                              </span>
+                              <span>{dev.name}</span>
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Section 5: Communication */}
+                    <div className="rounded-[20px] bg-[#F4F5F6] p-4 dark:bg-[#16161B]">
+                      <h4 className="border-b border-black/[0.06] pb-2.5 text-[13.5px] font-semibold text-[#6B7280] dark:border-white/[0.07] dark:text-white/65">
+                        Communication
+                      </h4>
+
+                      <p className="mt-3 text-[11.5px] font-medium text-[#8E939A] dark:text-white/45">
+                        Preferred Language:
+                      </p>
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        {selectedRequest.languages.map((lang) => (
                           <span
-                            key={area}
-                            className="rounded-full bg-white px-2.5 py-0.5 text-[12px] font-semibold text-[#111113] ring-1 ring-black/[0.06] dark:bg-[#121215] dark:text-white dark:ring-white/10"
+                            key={lang.label}
+                            className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[12.5px] font-semibold text-[#111113] dark:border-white/[0.09] dark:bg-[#121215] dark:text-white"
                           >
-                            {area}
+                            <span className="block h-[11px] w-[16px] overflow-hidden rounded-[2px]">
+                              <CountryFlagBadge code={lang.flag} />
+                            </span>
+                            <span>{lang.label}</span>
                           </span>
                         ))}
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-black/[0.05] bg-[#FAFAFA] px-4 py-3 dark:border-white/[0.07] dark:bg-[#1A1A1F]">
-                      <span className="text-[12px] text-[#8E8E93] dark:text-white/45">
-                        Payment Plan
-                      </span>
-                      <span className="font-semibold text-[#111113] dark:text-white">
-                        {selectedRequest.preferredPlan}
-                      </span>
+                    {/* Section 6: Current Interest */}
+                    <div className="rounded-[20px] border border-black/[0.06] bg-[#FAFAFA] p-4 dark:border-white/[0.08] dark:bg-[#16161B]">
+                      <h4 className="text-[13px] font-semibold text-[#6B7280] dark:text-white/65">
+                        Current Interest
+                      </h4>
+
+                      <div className="mt-2.5 flex items-center justify-between gap-3 rounded-[14px] border border-black/[0.06] bg-white px-3.5 py-2.5 dark:border-white/[0.08] dark:bg-[#121215]">
+                        <span className="text-[13.5px] font-semibold text-[#111113] dark:text-white">
+                          {selectedRequest.offersCount} Agents pitching
+                        </span>
+                        <div className="flex items-center -space-x-2">
+                          {PITCHING_AGENT_AVATARS.map((src, i) => (
+                            <Image
+                              key={src}
+                              src={src}
+                              alt={`Verified UAE agent ${i + 1}`}
+                              width={56}
+                              height={56}
+                              sizes="28px"
+                              className="h-[28px] w-[28px] rounded-full object-cover ring-2 ring-white dark:ring-[#121215]"
+                            />
+                          ))}
+                          <span className="flex h-[28px] w-[28px] items-center justify-center rounded-full bg-[#EFEFF2] text-[10.5px] font-bold text-[#111113] ring-2 ring-white dark:bg-[#23232A] dark:text-white dark:ring-[#121215]">
+                            +{Math.max(1, selectedRequest.offersCount - 3)}
+                          </span>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 rounded-[14px] border border-[#00C2CB]/20 bg-[#F0FDFE] px-4 py-3 dark:border-[#00C2CB]/25 dark:bg-[#00C2CB]/10">
-                      <span className="text-[12px] font-medium text-[#008C94] dark:text-[#7CEEF3]">
-                        Active Proposals
-                      </span>
-                      <span className="font-semibold text-[#00A5B0] dark:text-[#45E4EC]">
-                        {selectedRequest.offersCount} verified agent offers
-                      </span>
+                    {/* Section 7: Privacy-Blurred Offers Preview (Matches Duseat App) */}
+                    <div>
+                      <div className="mb-2 flex items-center justify-between px-1">
+                        <span className="text-[14px] font-bold text-[#111113] dark:text-white">
+                          {selectedRequest.offersCount} offers
+                        </span>
+                        <Link
+                          href="/QR"
+                          className="text-[13px] font-semibold text-[#00C2CB] underline underline-offset-2 hover:text-[#00A5B0]"
+                        >
+                          See all
+                        </Link>
+                      </div>
+
+                      <div className="relative overflow-hidden rounded-[20px] border border-black/[0.06] bg-[#F4F5F6] p-3.5 dark:border-white/[0.08] dark:bg-[#16161B]">
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none select-none blur-[4px] opacity-80"
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <Image
+                              src="/images/duseat/avatar-mohamed.webp"
+                              alt=""
+                              width={64}
+                              height={64}
+                              className="h-[36px] w-[36px] rounded-full object-cover"
+                            />
+                            <div>
+                              <p className="text-[13px] font-semibold text-[#111113] dark:text-white">
+                                Verified RERA Agent
+                              </p>
+                              <p className="text-[11px] font-medium text-[#00C2CB]">
+                                RERA verified · Pro agent · 4.9 ★
+                              </p>
+                            </div>
+                          </div>
+                          <p className="mt-2.5 text-[12px] leading-[1.4] text-[#5C6068] dark:text-white/60">
+                            Exclusive unit matching your target community, ROI goal, and payment plan with full developer brochure attached.
+                          </p>
+                        </div>
+                        <div className="absolute inset-0 flex items-center justify-center bg-white/30 dark:bg-black/25">
+                          <Link
+                            href="/QR"
+                            className="rounded-full bg-[#111113]/90 px-4 py-1.5 text-[12px] font-semibold text-white shadow-sm backdrop-blur-sm transition-transform hover:scale-[1.03] dark:bg-white dark:text-[#09090B]"
+                          >
+                            Open in Duseat App to view offers
+                          </Link>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  {/* Action Buttons */}
-                  <div className="mt-6 flex flex-col gap-2.5 min-[440px]:flex-row">
+                  {/* Sticky Bottom App Action Bar */}
+                  <div className="flex shrink-0 items-center gap-2.5 border-t border-black/[0.06] bg-white px-4 py-3.5 dark:border-white/[0.07] dark:bg-[#0E0E11] min-[600px]:px-5">
                     <Link
                       href="/QR"
-                      className="flex h-[44px] w-full shrink-0 items-center justify-center rounded-full bg-[#00C2CB] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#00B1B9] min-[440px]:w-auto min-[440px]:flex-1"
+                      className="flex h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-[#00C2CB] px-5 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#00B0B8] active:scale-[0.98]"
                     >
-                      Send Offer in Duseat App
+                      <span>Send offer to investor</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"
+                          stroke="currentColor"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
                     </Link>
-                    <a
-                      href={DUSEAT_LINKS.appStore}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex h-[44px] w-full shrink-0 items-center justify-center rounded-full border border-black/[0.1] bg-white px-5 text-[14px] font-medium text-[#111113] transition-colors hover:bg-[#F5F5F7] dark:border-white/12 dark:bg-[#1A1A1F] dark:text-white dark:hover:bg-[#222228] min-[440px]:w-auto"
+
+                    <button
+                      type="button"
+                      onClick={() => toggleSave(selectedRequest.id)}
+                      aria-label={
+                        savedIds[selectedRequest.id]
+                          ? "Remove bookmark"
+                          : "Bookmark request"
+                      }
+                      className={`flex h-[46px] w-[46px] shrink-0 cursor-pointer items-center justify-center rounded-[14px] border-[1.5px] transition-colors active:scale-[0.96] ${
+                        savedIds[selectedRequest.id]
+                          ? "border-[#00C2CB] bg-[#00C2CB] text-white"
+                          : "border-[#00C2CB]/55 bg-white text-[#00A5B0] hover:bg-[#EEFCFD] dark:bg-transparent dark:text-[#45E4EC] dark:hover:bg-[#00C2CB]/15"
+                      }`}
                     >
-                      Get App
-                    </a>
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill={savedIds[selectedRequest.id] ? "currentColor" : "none"}
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5v16l-6-3.8-6 3.8v-16z"
+                          stroke="currentColor"
+                          strokeWidth="1.9"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </button>
                   </div>
                 </motion.div>
               </motion.div>

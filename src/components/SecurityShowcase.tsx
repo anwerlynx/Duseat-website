@@ -78,15 +78,46 @@ export function SecurityShowcase({ inverted = false }: SecurityShowcaseProps) {
           dragTransition={DRAG_TRANSITION}
           whileTap={{ cursor: "grabbing", scale: 0.96 }}
           className="cursor-grab select-none"
+          aria-label="Duseat zero-spam investor privacy shield"
         >
-          <Image
-            src="/images/security-shield-badge.png"
-            alt="Duseat zero-spam investor privacy shield"
-            width={900}
-            height={901}
-            draggable={false}
-            className="pointer-events-none h-[56px] w-[56px] rounded-[14px] object-contain shadow-[0_12px_28px_rgba(0,194,203,0.22)] min-[810px]:h-[68px] min-[810px]:w-[68px]"
-          />
+          <div
+            className={`relative flex h-[60px] w-[60px] items-center justify-center rounded-[16px] border-[2px] border-[#00C2CB] shadow-[0_14px_34px_rgba(0,194,203,0.32)] min-[810px]:h-[72px] min-[810px]:w-[72px] min-[810px]:rounded-[20px] ${
+              inverted
+                ? "bg-gradient-to-b from-[#0C2B2E] to-[#081719]"
+                : "bg-gradient-to-b from-[#0E3337] to-[#071517]"
+            }`}
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-[14px] bg-[radial-gradient(circle_at_50%_0%,rgba(0,194,203,0.45)_0%,transparent_72%)] min-[810px]:rounded-[18px]"
+            />
+            <svg
+              width="34"
+              height="34"
+              viewBox="0 0 36 36"
+              fill="none"
+              aria-hidden="true"
+              className="relative z-10 h-[30px] w-[30px] min-[810px]:h-[36px] min-[810px]:w-[36px]"
+            >
+              <path
+                d="M18 4.5L29 8.8V17.4C29 24.3 24.3 29.7 18 32C11.7 29.7 7 24.3 7 17.4V8.8L18 4.5Z"
+                fill="url(#duseatShieldGrad)"
+              />
+              <path
+                d="M13.5 18.2L16.7 21.4L23 14.8"
+                stroke="#071517"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <defs>
+                <linearGradient id="duseatShieldGrad" x1="18" y1="4.5" x2="18" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#8BF3F8" />
+                  <stop offset="1" stopColor="#00C2CB" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
         </motion.div>
 
         <h2 className="mt-7 max-w-[1160px] text-[46px] font-medium leading-[1.08] tracking-[-0.05em] min-[600px]:text-[60px] min-[810px]:text-[72px] min-[1200px]:text-[88px] min-[1440px]:text-[100px]">
