@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 
 interface HeaderProps {
   isDark: boolean;
+  heroDarkTop?: boolean;
   showMobileFloatingCta?: boolean;
 }
 
@@ -40,7 +41,7 @@ const MOBILE_MENU_LINKS = [
   { label: "Legal & Privacy", href: "/privacy-policy" },
 ];
 
-export function Header({ isDark }: HeaderProps) {
+export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -55,6 +56,9 @@ export function Header({ isDark }: HeaderProps) {
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
+
+  const isHeroOverlay = heroDarkTop && !scrolled && !mobileOpen && !isDark;
+  const useLightInk = isDark || isHeroOverlay;
 
   const lightCapsuleBg =
     scrolled || mobileOpen
@@ -104,7 +108,7 @@ export function Header({ isDark }: HeaderProps) {
             unoptimized
             priority
             className={`absolute inset-0 h-[32px] w-[122px] transition-opacity duration-300 ${
-              isDark ? "opacity-0" : "opacity-100"
+              useLightInk ? "opacity-0" : "opacity-100"
             }`}
           />
           <Image
@@ -115,7 +119,7 @@ export function Header({ isDark }: HeaderProps) {
             unoptimized
             priority
             className={`absolute inset-0 h-[32px] w-[122px] transition-opacity duration-300 ${
-              isDark ? "opacity-100" : "opacity-0"
+              useLightInk ? "opacity-100" : "opacity-0"
             }`}
           />
         </Link>
@@ -132,11 +136,11 @@ export function Header({ isDark }: HeaderProps) {
                 href={link.href}
                 className={`rounded-[10px] px-2.5 py-1.5 text-[14px] font-medium tracking-[-0.02em] transition-colors duration-150 ${
                   isActive
-                    ? isDark
-                      ? "bg-white/[0.12] text-white"
+                    ? useLightInk
+                      ? "bg-white/[0.14] text-white"
                       : "bg-black/[0.06] text-black"
-                    : isDark
-                      ? "text-white/75 hover:bg-white/[0.08] hover:text-white"
+                    : useLightInk
+                      ? "text-white/85 hover:bg-white/[0.1] hover:text-white"
                       : "text-[#3D3D3D] hover:bg-black/[0.04] hover:text-black"
                 }`}
               >
@@ -146,14 +150,16 @@ export function Header({ isDark }: HeaderProps) {
           })}
         </div>
 
-        {/* Right: Chrom Soft Ice-Blue Pill CTA + Mobile Menu Toggle */}
+        {/* Right: Chrom Soft Ice-Cyan Pill CTA + Mobile Menu Toggle */}
         <div className="flex items-center gap-2">
           <Link
             href="/QR"
             className={`inline-flex h-[38px] shrink-0 items-center justify-center rounded-[12px] px-4 text-[14px] font-semibold tracking-[-0.02em] transition-all duration-150 active:scale-[0.98] ${
               isDark
                 ? "bg-[#00C2CB]/20 text-[#45E4EC] hover:bg-[#00C2CB]/30"
-                : "bg-[#DCF8F9] text-[#009CA3] hover:bg-[#C6F2F4]"
+                : isHeroOverlay
+                  ? "bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-md hover:bg-white/25"
+                  : "bg-[#DCF8F9] text-[#009CA3] hover:bg-[#C6F2F4]"
             }`}
           >
             Download App
@@ -167,7 +173,9 @@ export function Header({ isDark }: HeaderProps) {
             className={`inline-flex h-[38px] w-[38px] items-center justify-center rounded-[12px] transition-colors min-[900px]:hidden ${
               isDark
                 ? "bg-white/[0.08] text-white hover:bg-white/[0.14]"
-                : "bg-black/[0.05] text-[#1C1C1E] hover:bg-black/[0.09]"
+                : isHeroOverlay
+                  ? "bg-white/15 text-white ring-1 ring-white/20 backdrop-blur-md hover:bg-white/25"
+                  : "bg-black/[0.05] text-[#1C1C1E] hover:bg-black/[0.09]"
             }`}
           >
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">

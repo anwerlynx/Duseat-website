@@ -15,6 +15,7 @@ import { TestimonialsSection } from "./TestimonialsSection";
 import { SecurityShowcase } from "./SecurityShowcase";
 import { DarkBentoSection } from "./DarkBentoSection";
 import { DiscoverFooterSection } from "./DiscoverFooterSection";
+import { FloatingCloudAccent } from "./FloatingClouds";
 
 export function FinTapLanding() {
   const darkZoneRef = useRef<HTMLDivElement>(null);
@@ -53,7 +54,7 @@ export function FinTapLanding() {
       className="relative min-h-screen w-full overflow-x-clip transition-colors duration-500 ease-out"
     >
       {/* Sticky Light/Dark Adaptive Header + Mobile Bottom Download Pill */}
-      <Header isDark={isDark} showMobileFloatingCta />
+      <Header isDark={isDark} heroDarkTop showMobileFloatingCta />
 
       <main className="relative z-10 w-full">
         {/* LIGHT ZONE */}
@@ -62,11 +63,14 @@ export function FinTapLanding() {
           <PartnerTicker />
           <HowItWorksSection />
           <LatestRequestsSection />
+          <FloatingCloudAccent variant="horizon" />
           <LightFeaturesSection />
+          <FloatingCloudAccent variant="split-left" />
           <IntegrationsSection />
           <TestimonialsSection />
           <PricingSection />
           <LatestInsightsSection />
+          <FloatingCloudAccent variant="split-right" />
           <FaqSection />
         </div>
 

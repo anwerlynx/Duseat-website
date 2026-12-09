@@ -195,71 +195,85 @@ export function HeroStatsSection() {
       className="relative w-full overflow-x-clip"
       aria-label="Duseat Hero and Download Statistics"
     >
-      {/* WalletTemplate Reference Atmospheric Hero Background (Airy Cloud Canopy + Micro Grain + Radial Phone Aura) */}
+      {/* Habitline Reference Hero Backdrop: Bespoke Motion-Blurred Dubai Real Estate Photo + Exact Curved White Horizon Arc */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[1120px] overflow-hidden min-[810px]:h-[1260px]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[820px] overflow-hidden min-[810px]:h-[960px]"
         aria-hidden="true"
       >
-        {/* Top Ethereal Cloud Canopy (airy Wallet framing hugging the top sky & melting into clean #FCFCFC before headline) */}
-        <div
-          className="absolute inset-x-0 top-0 h-[320px] min-[810px]:h-[430px]"
-          style={{
-            maskImage:
-              "linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.36) 40%, rgba(0, 0, 0, 0) 78%)",
-            WebkitMaskImage:
-              "linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.36) 40%, rgba(0, 0, 0, 0) 78%)",
-          }}
-        >
-          <Image
-            src="/images/hero-wallet-clouds.webp"
-            alt=""
-            width={2400}
-            height={1500}
-            priority
-            sizes="100vw"
-            className="h-full w-full scale-[1.02] object-cover object-top opacity-[0.44] brightness-[1.18] contrast-[0.9] saturate-[0.35]"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(240, 249, 255, 0.32) 0%, rgba(252, 252, 252, 0.55) 55%, rgba(252, 252, 252, 1) 100%)",
-            }}
-          />
-        </div>
+        {/* Full-Bleed Motion-Blurred Dubai Luxury Skyline & Investor Twilight Photograph */}
+        <Image
+          src="/images/hero-duseat-habitline.webp"
+          alt=""
+          width={1344}
+          height={756}
+          priority
+          sizes="100vw"
+          className="h-full w-full scale-[1.03] object-cover object-center"
+        />
 
-        {/* Ultra-subtle fine editorial grain matching WalletTemplate paper texture */}
+        {/* Subtle Top/Center Readability Vignette + #00C2CB Teal Atmospheric Depth */}
         <div
-          className="absolute inset-0 opacity-[0.045]"
+          className="absolute inset-0"
           style={{
-            backgroundImage: "url('/images/hero-wallet-grain.png')",
-            backgroundRepeat: "repeat",
-            backgroundSize: "256px 256px",
-            maskImage:
-              "linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0) 100%)",
-            WebkitMaskImage:
-              "linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0) 100%)",
+            background:
+              "linear-gradient(180deg, rgba(3, 14, 22, 0.42) 0%, rgba(3, 18, 28, 0.24) 48%, rgba(3, 18, 28, 0.14) 100%)",
           }}
         />
 
-        {/* WalletTemplate Exact 470x597 Luminous Radial Aura behind the Rising Hero iPhone */}
+        {/* Subtle Duseat #00C2CB Luminous Glow behind the Rising Hero Phone */}
         <div
-          className="absolute left-1/2 top-[350px] h-[520px] w-[360px] -translate-x-1/2 rounded-[888px] blur-[58px] min-[810px]:top-[380px] min-[810px]:h-[597px] min-[810px]:w-[480px]"
+          className="absolute left-1/2 top-[340px] h-[440px] w-[360px] -translate-x-1/2 rounded-full blur-[72px] min-[810px]:top-[360px] min-[810px]:h-[520px] min-[810px]:w-[520px]"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(0, 194, 203, 0.24) 0%, rgba(0, 194, 203, 0.12) 48%, rgba(0, 194, 203, 0) 76%)",
+              "radial-gradient(ellipse at center, rgba(0, 194, 203, 0.32) 0%, rgba(0, 194, 203, 0.12) 48%, rgba(0, 194, 203, 0) 74%)",
+          }}
+        />
+
+        {/* Exact Habitline Curved White Bowl / Circle Horizon Transition (1920x530 arc, blur 25px) */}
+        <div className="absolute -bottom-[24px] -left-[8%] right-[-8%] h-[210px] blur-[22px] min-[810px]:-bottom-[32px] min-[810px]:h-[330px] min-[810px]:blur-[26px]">
+          <svg
+            viewBox="0 0 1920 530"
+            preserveAspectRatio="none"
+            className="h-full w-full"
+          >
+            <path
+              fill="#FCFCFC"
+              d="M0 0v530h1920V0C1267.73 332.947 347.537 138.728 0 0"
+            />
+          </svg>
+        </div>
+
+        {/* Soft Dreamy White Cloud Mist gently kissing the bottom curved horizon */}
+        <div className="absolute -bottom-[14px] inset-x-[-6%] h-[110px] opacity-90 min-[810px]:h-[150px]">
+          <Image
+            src="/images/clouds/cloud-panoramic.webp"
+            alt=""
+            width={1800}
+            height={354}
+            priority
+            sizes="112vw"
+            className="h-full w-full object-cover object-top"
+          />
+        </div>
+
+        {/* Crisp #FCFCFC bottom melt seam so stats section transitions seamlessly */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-[72px]"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(252, 252, 252, 0) 0%, rgb(252, 252, 252) 100%)",
           }}
         />
       </div>
 
-      {/* Hero Copy Stage */}
+      {/* Hero Copy Stage (All Elements & Proportions 100% Preserved, Crisp White over Dark Twilight Backdrop) */}
       <div className="relative z-20 mx-auto flex max-w-[1360px] flex-col items-center px-5 pt-[118px] text-center min-[810px]:px-10 min-[810px]:pt-[176px]">
-        <h1 className="text-[40px] font-black uppercase leading-[1.15] tracking-[-0.05em] text-black min-[600px]:text-[54px] min-[810px]:text-[62px] min-[1200px]:text-[74px] min-[1440px]:text-[86px] min-[1440px]:leading-[1.16]">
+        <h1 className="text-[40px] font-black uppercase leading-[1.15] tracking-[-0.05em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.28)] min-[600px]:text-[54px] min-[810px]:text-[62px] min-[1200px]:text-[74px] min-[1440px]:text-[86px] min-[1440px]:leading-[1.16]">
           <span className="block">SMART UAE REAL ESTATE.</span>
           <span className="block">TRUSTED AGENTS.</span>
         </h1>
 
-        <p className="mt-4 max-w-[340px] text-[16px] font-medium leading-[1.4] tracking-[-0.03em] text-[#646464] min-[810px]:mt-5 min-[810px]:max-w-[580px] min-[810px]:text-[20px]">
+        <p className="mt-4 max-w-[340px] text-[16px] font-medium leading-[1.4] tracking-[-0.03em] text-white/80 min-[810px]:mt-5 min-[810px]:max-w-[580px] min-[810px]:text-[20px]">
           Duseat connects global property investors with verified UAE real
           estate agents who compete to deliver tailored deals in Dubai.
         </p>

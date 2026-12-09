@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { DUSEAT_LINKS, FOOTER_LINK_GROUPS } from "@/data/content";
+import { FloatingCloudAccent } from "./FloatingClouds";
 
 export function RollingPillButton({
   label,
@@ -69,8 +70,9 @@ export function HabitlineFooter() {
   };
 
   return (
-    <footer className="relative z-10 w-full border-t border-black/[0.06] bg-white text-[#131515]">
-      <div className="mx-auto w-full max-w-[1220px] px-5 pb-[32px] pt-[72px] min-[810px]:px-10 min-[810px]:pt-[80px]">
+    <footer className="relative z-10 w-full bg-white text-[#131515]">
+      <FloatingCloudAccent variant="footer-mist" />
+      <div className="relative z-20 mx-auto w-full max-w-[1220px] px-5 pb-[32px] pt-[72px] min-[810px]:px-10 min-[810px]:pt-[84px]">
         {/* Top Row: Left Brand + Newsletter Form | Right 3 Structured Link Columns */}
         <div className="flex flex-col justify-between gap-12 min-[980px]:flex-row min-[980px]:gap-16">
           {/* Left Newsletter Column (Exact Habitline Proportions) */}
@@ -115,7 +117,7 @@ export function HabitlineFooter() {
                   if (subscribed) setSubscribed(false);
                 }}
                 placeholder="Enter email address"
-                className="h-[54px] w-full flex-1 rounded-full bg-[#EFEFF1] px-6 text-[15px] text-[#131515] placeholder:text-[#8E9191] transition-all focus:bg-[#E8E9EC] focus:outline-none focus:ring-2 focus:ring-[#131515]/15"
+                className="h-[54px] w-full shrink-0 rounded-full bg-[#EFEFF1] px-6 text-[15px] text-[#131515] placeholder:text-[#8E9191] transition-all focus:bg-[#E8E9EC] focus:outline-none focus:ring-2 focus:ring-[#131515]/15 min-[520px]:flex-1"
               />
               <RollingPillButton
                 type="submit"
