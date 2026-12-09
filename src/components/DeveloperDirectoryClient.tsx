@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { SmoothReveal } from "@/components/SmoothReveal";
 import { PartnerTicker } from "@/components/PartnerTicker";
 import { useTheme } from "@/components/ThemeProvider";
+import { DUSEAT_LINKS } from "@/data/content";
 import {
   ROLE_OF_AGENTS_DEVELOPERS,
   UAE_DEVELOPERS,
@@ -25,16 +26,11 @@ const FILTER_OPTIONS: FilterOption[] = [
   "Master Communities",
 ];
 
-const HERO_METRICS = [
-  { value: `${UAE_DEVELOPERS.length}`, label: "Verified Master Developers" },
-  { value: "100%", label: "DLD & DMT Escrow Protected" },
-  { value: "5.5–9%", label: "Typical Annual Rental Yield" },
-  { value: "1–3 Hr", label: "Competing Agent Proposals" },
-];
+const PANEL_EASE = [0.16, 1, 0.3, 1] as const;
 
 const CARD_TRANSITION = {
-  duration: 0.3,
-  ease: [0.22, 1, 0.36, 1] as const,
+  duration: 0.28,
+  ease: PANEL_EASE,
 };
 
 function DeveloperBrandMark({
@@ -161,16 +157,23 @@ export function DeveloperDirectoryClient() {
     setSortBy("featured");
   };
 
+  const dubaiPhotoSrc = isDarkTheme
+    ? "/images/hero-dubai-night.webp"
+    : "/images/hero-dubai-day.webp";
+
+  const surfaceCard = isDarkTheme
+    ? "border-white/[0.08] bg-[#121215]"
+    : "border-black/[0.06] bg-white";
+
   return (
-    <div className="w-full pb-8">
-      {/* 1. Architectural Editorial Hero (Clean Swiss / Framer Aesthetic — Zero Cluttered Box-in-Box) */}
-      <section className="mx-auto w-full max-w-[1180px] px-5 pt-4 min-[810px]:px-10 min-[810px]:pt-8">
+    <div className="w-full pb-12">
+      {/* 1. Kendi-Unified Breadcrumb + Centered Editorial Header + 2x2 Architectural Bento Mosaic */}
+      <section className="mx-auto w-full max-w-[1200px] px-5 pt-6 min-[810px]:px-10 min-[810px]:pt-10">
         <SmoothReveal y={14}>
-          {/* Quiet Breadcrumb & Live Status Eyebrow */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <nav
               aria-label="Breadcrumb"
-              className="flex items-center gap-2 text-[13px] font-medium text-[#71717A] dark:text-white/45"
+              className="flex items-center gap-2 text-[13.5px] font-medium tracking-[-0.015em] text-[#71717A] dark:text-white/45"
             >
               <Link
                 href="/"
@@ -178,100 +181,162 @@ export function DeveloperDirectoryClient() {
               >
                 Home
               </Link>
-              <span aria-hidden="true">/</span>
+              <span aria-hidden="true">&rsaquo;</span>
               <span className="text-[#111111] dark:text-white">
                 UAE Developers
               </span>
             </nav>
 
-            <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A8B0] dark:text-[#01CCD2]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00C2CB]" />
-              RERA &amp; DLD Registered Directory
+            <span className="text-[12.5px] font-medium text-[#00A8B0] dark:text-[#01CCD2]">
+              RERA &amp; DLD Escrow Registered Directory
             </span>
           </div>
 
-          {/* Editorial Split Display Header */}
-          <div className="mt-8 grid grid-cols-1 gap-7 min-[960px]:mt-10 min-[960px]:grid-cols-12 min-[960px]:items-end min-[960px]:gap-10">
-            <div className="min-[960px]:col-span-7">
-              <h1 className="text-[36px] font-semibold leading-[1.06] tracking-[-0.045em] text-[#111111] dark:text-white min-[600px]:text-[48px] min-[1024px]:text-[58px]">
-                <span className="block">Leading UAE developers,</span>
-                <span className="block text-[#00C2CB]">
-                  verified under one roof.
-                </span>
-              </h1>
-            </div>
+          <div className="mx-auto mt-10 max-w-[640px] text-center min-[810px]:mt-14">
+            <h1 className="text-[34px] font-semibold leading-[1.08] tracking-[-0.038em] text-[#111111] dark:text-white min-[640px]:text-[42px] min-[960px]:text-[48px]">
+              Leading UAE developers,
+              <br />
+              verified under one roof
+            </h1>
 
-            <div className="flex flex-col items-start min-[960px]:col-span-5">
-              <p className="text-[15.5px] font-normal leading-[1.6] tracking-[-0.01em] text-[#52525B] dark:text-white/65 min-[810px]:text-[16.5px]">
-                Compare RERA-registered master developers across Dubai, Abu
-                Dhabi, and Sharjah. Post your brief once on Duseat to receive
-                competing, escrow-protected offers from verified agents.
-              </p>
+            <p className="mt-5 text-[15.5px] font-normal leading-[1.6] tracking-[-0.012em] text-[#52525B] dark:text-white/65 min-[810px]:text-[16.5px]">
+              Compare RERA-registered master developers across Dubai, Abu Dhabi,
+              and Sharjah. Post your brief once on Duseat to receive competing,
+              escrow-protected offers from verified agents.
+            </p>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/QR"
-                  className="inline-flex h-[44px] items-center gap-2 rounded-full bg-[#00C2CB] px-6 text-[14px] font-semibold tracking-[-0.015em] text-white transition-all hover:bg-[#00AEB6] active:scale-[0.98]"
-                >
-                  <span>Request Verified Offers</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </Link>
-                <a
-                  href="#role-of-agents-developers"
-                  className={`inline-flex h-[44px] items-center rounded-full border px-5 text-[14px] font-medium tracking-[-0.015em] transition-colors ${
-                    isDarkTheme
-                      ? "border-white/12 text-white/80 hover:border-white/25 hover:text-white"
-                      : "border-black/10 text-[#3F3F46] hover:border-black/25 hover:text-[#111111]"
-                  }`}
-                >
-                  How Agents &amp; Developers Work
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Clean Hairline Architectural Metrics Strip */}
-          <div className="mt-10 grid grid-cols-2 border-y border-black/[0.07] dark:border-white/[0.08] min-[760px]:mt-12 min-[760px]:grid-cols-4">
-            {HERO_METRICS.map((metric, idx) => (
-              <div
-                key={metric.label}
-                className={`py-5 min-[760px]:py-6 ${
-                  idx % 2 === 1 ? "pl-5 min-[760px]:pl-7" : "pr-4"
-                } ${
-                  idx > 0
-                    ? "min-[760px]:border-l min-[760px]:border-black/[0.07] min-[760px]:pl-7 dark:min-[760px]:border-white/[0.08]"
-                    : ""
-                } ${
-                  idx >= 2
-                    ? "border-t border-black/[0.07] dark:border-white/[0.08] min-[760px]:border-t-0"
-                    : ""
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/QR"
+                className="inline-flex h-[42px] items-center gap-2 rounded-[8px] bg-[#00C2CB] px-5 text-[14px] font-semibold tracking-[-0.015em] text-[#041214] transition-colors hover:bg-[#01CCD2] active:scale-[0.98]"
+              >
+                <span>Request Verified Offers</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+              <a
+                href="#role-of-agents-developers"
+                className={`inline-flex h-[42px] items-center rounded-[8px] border px-4 text-[13.5px] font-medium transition-colors ${
+                  isDarkTheme
+                    ? "border-white/[0.12] text-white/80 hover:border-white/25 hover:text-white"
+                    : "border-black/[0.1] text-[#27272A] hover:border-black/25 hover:text-[#111111]"
                 }`}
               >
-                <p className="text-[26px] font-semibold leading-none tracking-[-0.04em] tabular-nums text-[#111111] dark:text-white min-[810px]:text-[32px]">
-                  {metric.value}
-                </p>
-                <p className="mt-2 text-[13px] font-medium tracking-[-0.01em] text-[#71717A] dark:text-white/50">
-                  {metric.label}
-                </p>
-              </div>
-            ))}
+                How Agents &amp; Developers Work
+              </a>
+            </div>
           </div>
         </SmoothReveal>
+
+        {/* 2x2 Architectural Bento Mosaic */}
+        <div className="mt-12 grid grid-cols-1 gap-[12px] min-[900px]:mt-14 min-[900px]:h-[500px] min-[900px]:grid-cols-2">
+          <motion.div
+            initial={{ opacity: 0.001, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: PANEL_EASE }}
+            className={`group relative h-[320px] overflow-hidden rounded-[16px] border min-[900px]:row-span-2 min-[900px]:h-full ${surfaceCard}`}
+          >
+            <Image
+              src={dubaiPhotoSrc}
+              alt="Dubai skyline showcasing tier-one UAE master developers"
+              fill
+              priority
+              sizes="(max-width: 900px) 100vw, 594px"
+              className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-[135px] bg-gradient-to-t from-black/70 via-black/25 to-transparent"
+            />
+            <div className="absolute inset-x-5 bottom-5 flex flex-wrap items-center justify-between gap-2 text-[12.5px] font-medium text-white">
+              <span>{UAE_DEVELOPERS.length} Verified Master Developers</span>
+              <span className="text-white/75">Dubai &middot; Abu Dhabi &middot; Sharjah</span>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0.001, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.06, ease: PANEL_EASE }}
+            className={`group relative flex h-[244px] items-stretch justify-between overflow-hidden rounded-[16px] border px-6 pt-6 transition-colors duration-200 hover:border-black/[0.14] dark:hover:border-white/[0.16] min-[900px]:h-auto ${surfaceCard}`}
+          >
+            <div className="flex max-w-[260px] flex-col justify-between pb-6">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#00A8B0] dark:text-[#01CCD2]">
+                  Verified Inventory
+                </p>
+                <p className="mt-2 text-[34px] font-semibold leading-none tracking-[-0.04em] tabular-nums text-[#111111] dark:text-white min-[1040px]:text-[38px]">
+                  5.5–9%
+                </p>
+                <p className="mt-1.5 text-[14px] font-medium text-[#52525B] dark:text-white/65">
+                  Typical annual UAE rental yields
+                </p>
+              </div>
+              <div className="text-[13px] font-medium text-[#52525B] dark:text-white/60">
+                Off-Plan Launches &middot; Ready Units
+              </div>
+            </div>
+
+            <div className="relative flex w-[144px] shrink-0 items-start justify-end pt-1 min-[520px]:w-[168px]">
+              <Image
+                src="/images/duseat/screen-2.webp"
+                alt="Duseat deal budget confirmation screen"
+                width={800}
+                height={1422}
+                unoptimized
+                priority
+                className="h-auto w-full select-none object-contain object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5"
+              />
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0.001, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.12, ease: PANEL_EASE }}
+            className={`flex flex-col justify-between rounded-[16px] border p-6 text-white ${
+              isDarkTheme
+                ? "border-white/[0.1] bg-[#16171C]"
+                : "border-black/[0.08] bg-[#111114]"
+            }`}
+          >
+            <div className="flex items-center justify-between gap-4 text-[12.5px] font-medium text-white/55">
+              <span>Regulatory Protection</span>
+              <span className="text-white/75">DLD &amp; DMT Regulated</span>
+            </div>
+
+            <div className="mt-8 grid grid-cols-2 gap-4">
+              <div>
+                <p className="text-[34px] font-semibold leading-none tracking-[-0.04em] tabular-nums text-[#01CCD2] min-[1040px]:text-[40px]">
+                  100%
+                </p>
+                <p className="mt-2 text-[14px] font-semibold text-white">
+                  Escrow-Protected Projects
+                </p>
+              </div>
+              <div>
+                <p className="text-[34px] font-semibold leading-none tracking-[-0.04em] tabular-nums text-white min-[1040px]:text-[40px]">
+                  1–3 Hr
+                </p>
+                <p className="mt-2 text-[14px] font-semibold text-white">
+                  Competing Agent Offers
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </section>
 
       {/* 2. Authentic Monochrome UAE Developer Marquee */}
-      <div className="mt-2 border-b border-black/[0.05] dark:border-white/[0.06]">
+      <div className="mt-14 border-y border-black/[0.06] dark:border-white/[0.07]">
         <PartnerTicker />
       </div>
 
-      {/* 3. Minimalist Filter Bar & Spacious 2-Column Editorial Directory */}
+      {/* 3. Unified Filter Bar & 2-Column Editorial Directory */}
       <section
         aria-label="UAE Real Estate Developers Directory"
-        className="mx-auto mt-10 w-full max-w-[1180px] px-5 min-[810px]:mt-14 min-[810px]:px-10"
+        className="mx-auto mt-12 w-full max-w-[1200px] px-5 min-[810px]:mt-16 min-[810px]:px-10"
       >
-        {/* Filter Toolbar (Directly on Canvas — Zero Heavy Wrapper Card) */}
-        <div className="flex flex-col gap-4 border-b border-black/[0.07] pb-5 dark:border-white/[0.08] min-[1024px]:flex-row min-[1024px]:items-center min-[1024px]:justify-between">
-          {/* Animated Category Tabs */}
+        <div className="flex flex-col gap-4 border-b border-black/[0.08] pb-5 dark:border-white/[0.08] min-[1024px]:flex-row min-[1024px]:items-center min-[1024px]:justify-between">
           <div
             role="tablist"
             aria-label="Filter developers by category"
@@ -286,21 +351,25 @@ export function DeveloperDirectoryClient() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(option)}
-                  className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-[13.5px] font-medium tracking-[-0.015em] transition-colors ${
+                  className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] px-3.5 py-2 text-[13.5px] font-medium tracking-[-0.015em] transition-colors ${
                     isActive
-                      ? "text-white"
-                      : "text-[#52525B] hover:text-[#111111] dark:text-white/60 dark:hover:text-white"
+                      ? isDarkTheme
+                        ? "text-[#041214]"
+                        : "text-white"
+                      : isDarkTheme
+                        ? "text-white/60 hover:bg-[#1C1C22] hover:text-white"
+                        : "text-[#52525B] hover:bg-black/[0.04] hover:text-[#111111]"
                   }`}
                 >
                   {isActive && (
                     <motion.span
-                      layoutId="devFilterPill"
+                      layoutId="devFilterTab"
                       transition={{
                         type: "spring",
                         stiffness: 420,
                         damping: 36,
                       }}
-                      className={`absolute inset-0 rounded-full ${
+                      className={`absolute inset-0 rounded-[8px] ${
                         isDarkTheme ? "bg-[#00C2CB]" : "bg-[#111111]"
                       }`}
                     />
@@ -309,8 +378,10 @@ export function DeveloperDirectoryClient() {
                   <span
                     className={`relative z-10 text-[11.5px] tabular-nums ${
                       isActive
-                        ? "text-white/75"
-                        : "text-[#A1A1AA] dark:text-white/35"
+                        ? isDarkTheme
+                          ? "text-[#041214]/75"
+                          : "text-white/75"
+                        : "text-[#8E8E93] dark:text-white/35"
                     }`}
                   >
                     {filterCounts[option]}
@@ -320,7 +391,6 @@ export function DeveloperDirectoryClient() {
             })}
           </div>
 
-          {/* Search & Sort Controls */}
           <div className="flex flex-wrap items-center gap-2.5 min-[1024px]:flex-nowrap">
             <div className="relative flex-1 min-[640px]:w-[250px] min-[640px]:flex-none">
               <svg
@@ -329,7 +399,7 @@ export function DeveloperDirectoryClient() {
                 viewBox="0 0 20 20"
                 fill="none"
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A] dark:text-white/40"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#71717A] dark:text-white/40"
               >
                 <path
                   d="M9 15.5C12.5899 15.5 15.5 12.5899 15.5 9C15.5 5.41015 12.5899 2.5 9 2.5C5.41015 2.5 2.5 5.41015 2.5 9C2.5 12.5899 5.41015 15.5 9 15.5Z"
@@ -349,7 +419,7 @@ export function DeveloperDirectoryClient() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search developer or area..."
                 aria-label="Search UAE developers or communities"
-                className={`h-[40px] w-full rounded-full border pl-9 pr-8 text-[13.5px] font-medium transition-colors focus:border-[#00C2CB] focus:outline-none ${
+                className={`h-[40px] w-full rounded-[8px] border pl-9 pr-8 text-[13.5px] font-medium transition-colors focus:border-[#00C2CB] focus:outline-none ${
                   isDarkTheme
                     ? "border-white/[0.1] bg-[#121215] text-white placeholder:text-white/35"
                     : "border-black/[0.08] bg-white text-[#111111] placeholder:text-[#A1A1AA]"
@@ -362,20 +432,7 @@ export function DeveloperDirectoryClient() {
                   aria-label="Clear search"
                   className="absolute right-2.5 top-1/2 flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-[#71717A] hover:text-[#111111] dark:text-white/50 dark:hover:text-white"
                 >
-                  <svg
-                    width="11"
-                    height="11"
-                    viewBox="0 0 12 12"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M3 3L9 9M9 3L3 9"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                  &times;
                 </button>
               )}
             </div>
@@ -383,7 +440,7 @@ export function DeveloperDirectoryClient() {
             <div
               role="group"
               aria-label="Sort developers"
-              className={`inline-flex h-[40px] shrink-0 items-center rounded-full border p-1 ${
+              className={`inline-flex h-[40px] shrink-0 items-center rounded-[8px] border p-1 ${
                 isDarkTheme
                   ? "border-white/[0.09] bg-[#121215]"
                   : "border-black/[0.07] bg-[#F4F5F7]"
@@ -392,11 +449,11 @@ export function DeveloperDirectoryClient() {
               <button
                 type="button"
                 onClick={() => setSortBy("featured")}
-                className={`cursor-pointer rounded-full px-3 py-1 text-[12.5px] font-semibold transition-colors ${
+                className={`cursor-pointer rounded-[6px] px-3 py-1 text-[12.5px] font-semibold transition-colors ${
                   sortBy === "featured"
                     ? isDarkTheme
                       ? "bg-[#222228] text-white"
-                      : "bg-white text-[#111111] shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
+                      : "bg-white text-[#111111] shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
                     : "text-[#71717A] hover:text-[#111111] dark:text-white/50 dark:hover:text-white"
                 }`}
               >
@@ -405,11 +462,11 @@ export function DeveloperDirectoryClient() {
               <button
                 type="button"
                 onClick={() => setSortBy("az")}
-                className={`cursor-pointer rounded-full px-3 py-1 text-[12.5px] font-semibold transition-colors ${
+                className={`cursor-pointer rounded-[6px] px-3 py-1 text-[12.5px] font-semibold transition-colors ${
                   sortBy === "az"
                     ? isDarkTheme
                       ? "bg-[#222228] text-white"
-                      : "bg-white text-[#111111] shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
+                      : "bg-white text-[#111111] shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
                     : "text-[#71717A] hover:text-[#111111] dark:text-white/50 dark:hover:text-white"
                 }`}
               >
@@ -419,7 +476,6 @@ export function DeveloperDirectoryClient() {
           </div>
         </div>
 
-        {/* Quiet Result Count Row */}
         <div className="mt-5 flex items-center justify-between text-[13px] text-[#71717A] dark:text-white/45">
           <span>
             Showing{" "}
@@ -433,11 +489,10 @@ export function DeveloperDirectoryClient() {
           </span>
         </div>
 
-        {/* Spacious 2-Column Architectural Directory Grid */}
         {filteredDevelopers.length > 0 ? (
           <motion.div
             layout
-            className="mt-5 grid grid-cols-1 gap-4 min-[760px]:grid-cols-2 min-[1024px]:gap-5"
+            className="mt-5 grid grid-cols-1 gap-[12px] min-[760px]:grid-cols-2"
           >
             <AnimatePresence mode="popLayout">
               {filteredDevelopers.map((developer) => (
@@ -458,14 +513,13 @@ export function DeveloperDirectoryClient() {
                   tabIndex={0}
                   role="button"
                   aria-label={`Inspect ${developer.name} developer profile`}
-                  className={`group flex cursor-pointer flex-col justify-between rounded-[22px] border p-6 text-left transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#00C2CB]/50 min-[810px]:p-7 ${
+                  className={`group flex cursor-pointer flex-col justify-between rounded-[14px] border p-6 text-left transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#00C2CB]/50 min-[810px]:p-7 ${
                     isDarkTheme
-                      ? "border-white/[0.08] bg-[#121215] hover:border-[#00C2CB]/40 hover:bg-[#16161B]"
-                      : "border-black/[0.06] bg-white hover:-translate-y-0.5 hover:border-[#00C2CB]/35 hover:shadow-[0_18px_40px_rgba(3,10,54,0.06)]"
+                      ? "border-white/[0.08] bg-[#121215] hover:border-[#00C2CB]/40"
+                      : "border-black/[0.06] bg-white hover:border-[#00C2CB]/45 hover:shadow-[0_10px_28px_rgba(0,0,0,0.04)]"
                   }`}
                 >
                   <div>
-                    {/* Row 1: Crisp Official Logo/Wordmark + Right-Aligned Yield Metric */}
                     <div className="flex items-start justify-between gap-4">
                       <DeveloperBrandMark developer={developer} />
 
@@ -474,12 +528,11 @@ export function DeveloperDirectoryClient() {
                           {developer.typicalYield}
                         </p>
                         <p className="mt-1 text-[11.5px] font-medium text-[#8E8E93] dark:text-white/40">
-                          {developer.emirate} · Yield
+                          {developer.emirate} &middot; Yield
                         </p>
                       </div>
                     </div>
 
-                    {/* Row 2: Title, Specialization & Clean 2-Line Editorial Excerpt */}
                     <div className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                       <h2 className="text-[18px] font-semibold tracking-[-0.025em] text-[#111111] dark:text-white">
                         {developer.name}
@@ -488,7 +541,7 @@ export function DeveloperDirectoryClient() {
                         aria-hidden="true"
                         className="text-[#D4D4D8] dark:text-white/25"
                       >
-                        ·
+                        &middot;
                       </span>
                       <span className="text-[13.5px] font-medium text-[#71717A] dark:text-white/55">
                         {developer.specialization}
@@ -500,7 +553,6 @@ export function DeveloperDirectoryClient() {
                     </p>
                   </div>
 
-                  {/* Row 3: Minimal Hairline Footer — Inline Flagship Communities + Circular Inspect Arrow */}
                   <div className="mt-6 flex items-center justify-between gap-4 border-t border-black/[0.06] pt-4 dark:border-white/[0.07]">
                     <p className="truncate text-[13px] font-medium text-[#52525B] dark:text-white/55">
                       {developer.flagshipCommunities.join(" · ")}
@@ -508,10 +560,10 @@ export function DeveloperDirectoryClient() {
 
                     <span
                       aria-hidden="true"
-                      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
+                      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border transition-colors duration-200 ${
                         isDarkTheme
-                          ? "border-white/[0.1] text-white/60 group-hover:border-[#00C2CB] group-hover:bg-[#00C2CB] group-hover:text-white"
-                          : "border-black/[0.08] text-[#52525B] group-hover:border-[#00C2CB] group-hover:bg-[#00C2CB] group-hover:text-white"
+                          ? "border-white/[0.1] text-white/60 group-hover:border-[#00C2CB] group-hover:bg-[#00C2CB] group-hover:text-[#041214]"
+                          : "border-black/[0.08] text-[#52525B] group-hover:border-[#00C2CB] group-hover:bg-[#00C2CB] group-hover:text-[#041214]"
                       }`}
                     >
                       <svg
@@ -536,11 +588,7 @@ export function DeveloperDirectoryClient() {
           </motion.div>
         ) : (
           <div
-            className={`mt-6 flex flex-col items-center justify-center rounded-[22px] border px-6 py-16 text-center ${
-              isDarkTheme
-                ? "border-white/[0.08] bg-[#121215]"
-                : "border-black/[0.06] bg-white"
-            }`}
+            className={`mt-6 flex flex-col items-center justify-center rounded-[14px] border px-6 py-16 text-center ${surfaceCard}`}
           >
             <p className="text-[17px] font-semibold tracking-[-0.025em] text-[#111111] dark:text-white">
               No matching developers found
@@ -552,7 +600,7 @@ export function DeveloperDirectoryClient() {
             <button
               type="button"
               onClick={handleReset}
-              className="mt-5 inline-flex h-[40px] cursor-pointer items-center rounded-full bg-[#00C2CB] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#00AEB6]"
+              className="mt-5 inline-flex h-[40px] cursor-pointer items-center rounded-[8px] bg-[#00C2CB] px-5 text-[13.5px] font-semibold text-[#041214] transition-colors hover:bg-[#01CCD2]"
             >
               Reset Filters
             </button>
@@ -560,44 +608,48 @@ export function DeveloperDirectoryClient() {
         )}
       </section>
 
-      {/* 4. Editorial Guide: Role of Agents and Developers (Clean Swiss Split — Zero Nested Box Soup) */}
+      {/* 4. Editorial Guide: Role of Agents and Developers */}
       <section
         id="role-of-agents-developers"
         aria-label="Role of Agents and Developers Guide"
-        className="mx-auto mt-20 w-full max-w-[1180px] scroll-mt-24 px-5 min-[810px]:mt-28 min-[810px]:px-10"
+        className="mx-auto mt-20 w-full max-w-[1200px] scroll-mt-24 px-5 min-[810px]:mt-24 min-[810px]:px-10"
       >
         <SmoothReveal>
-          <div className="border-t border-black/[0.08] pt-14 dark:border-white/[0.08] min-[810px]:pt-16">
+          <div className="border-t border-black/[0.08] pt-12 dark:border-white/[0.08]">
             <div className="grid grid-cols-1 gap-10 min-[960px]:grid-cols-12 min-[960px]:gap-14">
-              {/* Left Sticky Editorial Heading */}
               <div className="min-[960px]:col-span-4">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A8B0] dark:text-[#01CCD2]">
-                  Investor Briefing
-                </p>
-                <h2 className="mt-3 text-[30px] font-semibold leading-[1.1] tracking-[-0.04em] text-[#111111] dark:text-white min-[810px]:text-[38px]">
+                <h2 className="text-[28px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#111111] dark:text-white min-[810px]:text-[34px]">
                   {ROLE_OF_AGENTS_DEVELOPERS.title}
                 </h2>
-                <p className="mt-4 text-[15px] leading-[1.6] text-[#52525B] dark:text-white/60">
+                <p className="mt-3 text-[15px] leading-[1.6] text-[#52525B] dark:text-white/60">
                   {ROLE_OF_AGENTS_DEVELOPERS.subtitle}
                 </p>
-                <Link
-                  href="/globalinvestor"
-                  className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#00A8B0] transition-colors hover:text-[#008C94] dark:text-[#01CCD2] dark:hover:text-[#8DF2F7]"
-                >
-                  <span>Explore Global Investor Hub</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </Link>
+                <div className="mt-6 flex flex-col gap-2.5 text-[14px] font-semibold">
+                  <Link
+                    href={DUSEAT_LINKS.globalInvestor}
+                    className="inline-flex items-center gap-1.5 text-[#00A8B0] hover:underline dark:text-[#01CCD2]"
+                  >
+                    <span>Explore Global Investors Hub</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                  <Link
+                    href={DUSEAT_LINKS.globalAgents}
+                    className="inline-flex items-center gap-1.5 text-[#00A8B0] hover:underline dark:text-[#01CCD2]"
+                  >
+                    <span>Explore Global Agents Hub</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                </div>
               </div>
 
-              {/* Right Clean Editorial Q&A Briefs */}
               <div className="divide-y divide-black/[0.07] dark:divide-white/[0.08] min-[960px]:col-span-8">
                 {ROLE_OF_AGENTS_DEVELOPERS.questions.map((item, idx) => (
                   <div
                     key={item.id}
-                    className={idx === 0 ? "pb-9" : "pt-9"}
+                    className={idx === 0 ? "pb-8" : "pt-8"}
                   >
                     <div className="flex items-center gap-3">
-                      <span className="text-[12px] font-semibold tabular-nums text-[#00C2CB]">
+                      <span className="text-[12px] font-semibold tabular-nums text-[#00A8B0] dark:text-[#01CCD2]">
                         0{idx + 1}
                       </span>
                       <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#71717A] dark:text-white/45">
@@ -605,23 +657,23 @@ export function DeveloperDirectoryClient() {
                       </span>
                     </div>
 
-                    <h3 className="mt-3 text-[21px] font-semibold leading-[1.28] tracking-[-0.03em] text-[#111111] dark:text-white min-[810px]:text-[24px]">
+                    <h3 className="mt-2.5 text-[20px] font-semibold leading-[1.28] tracking-[-0.03em] text-[#111111] dark:text-white min-[810px]:text-[22px]">
                       {item.question}
                     </h3>
 
-                    <p className="mt-3 text-[15px] leading-[1.65] text-[#52525B] dark:text-white/65">
+                    <p className="mt-2.5 text-[15px] leading-[1.65] text-[#52525B] dark:text-white/65">
                       {item.answer}
                     </p>
 
-                    <ul className="mt-5 grid grid-cols-1 gap-2.5">
+                    <ul className="mt-4 grid grid-cols-1 gap-2">
                       {item.highlights.map((point) => (
                         <li
                           key={point}
-                          className="flex items-start gap-2.5 text-[14px] leading-[1.55] text-[#3F3F46] dark:text-white/75"
+                          className="flex items-start gap-2.5 text-[14px] leading-[1.55] text-[#27272A] dark:text-white/75"
                         >
                           <svg
-                            width="16"
-                            height="16"
+                            width="15"
+                            height="15"
                             viewBox="0 0 16 16"
                             fill="none"
                             aria-hidden="true"
@@ -644,28 +696,27 @@ export function DeveloperDirectoryClient() {
               </div>
             </div>
 
-            {/* Clean Dual Comparison: Primary Off-Plan vs Secondary Ready */}
-            <div className="mt-14 grid grid-cols-1 gap-5 min-[860px]:grid-cols-2">
+            <div className="mt-12 grid grid-cols-1 gap-[12px] min-[860px]:grid-cols-2">
               {ROLE_OF_AGENTS_DEVELOPERS.comparison.map((col, idx) => {
                 const isContrast = idx === 1;
                 return (
                   <div
                     key={col.id}
-                    className={`rounded-[24px] border p-7 min-[810px]:p-8 ${
+                    className={`rounded-[14px] border p-6 min-[810px]:p-7 ${
                       isContrast
                         ? isDarkTheme
-                          ? "border-[#00C2CB]/25 bg-[#16171C] text-white"
+                          ? "border-white/[0.1] bg-[#16171C] text-white"
                           : "border-black/[0.08] bg-[#111114] text-white"
                         : isDarkTheme
                           ? "border-white/[0.08] bg-[#121215] text-white"
                           : "border-black/[0.06] bg-white text-[#111111]"
                     }`}
                   >
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.07em] text-[#00C2CB]">
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#01CCD2]">
                       {col.label}
                     </p>
                     <h3
-                      className={`mt-2 text-[22px] font-semibold tracking-[-0.03em] ${
+                      className={`mt-2 text-[20px] font-semibold tracking-[-0.03em] ${
                         isContrast || isDarkTheme
                           ? "text-white"
                           : "text-[#111111]"
@@ -673,11 +724,11 @@ export function DeveloperDirectoryClient() {
                     >
                       {col.title}
                     </h3>
-                    <ul className="mt-5 space-y-3">
+                    <ul className="mt-5 space-y-2.5">
                       {col.points.map((pt) => (
                         <li
                           key={pt}
-                          className={`flex items-start gap-2.5 text-[14.5px] leading-[1.55] ${
+                          className={`flex items-start gap-2.5 text-[14.5px] leading-[1.58] ${
                             isContrast || isDarkTheme
                               ? "text-white/75"
                               : "text-[#52525B]"
@@ -714,18 +765,17 @@ export function DeveloperDirectoryClient() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="developer-modal-title"
-              initial={{ opacity: 0, y: 18, scale: 0.97 }}
+              initial={{ opacity: 0, y: 16, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.97 }}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: 10, scale: 0.98 }}
+              transition={{ duration: 0.24, ease: PANEL_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className={`w-full max-w-[540px] overflow-hidden rounded-[26px] border p-6 shadow-[0_30px_80px_rgba(0,0,0,0.32)] min-[640px]:p-8 ${
+              className={`w-full max-w-[540px] overflow-hidden rounded-[16px] border p-6 shadow-[0_30px_80px_rgba(0,0,0,0.32)] min-[640px]:p-8 ${
                 isDarkTheme
                   ? "border-white/[0.1] bg-[#121215] text-white"
                   : "border-black/[0.08] bg-white text-[#111111]"
               }`}
             >
-              {/* Modal Top Bar */}
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <DeveloperBrandMark developer={selectedDev} size="modal" />
@@ -744,30 +794,16 @@ export function DeveloperDirectoryClient() {
                   type="button"
                   onClick={() => setSelectedDev(null)}
                   aria-label="Close developer brief"
-                  className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors ${
+                  className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border transition-colors ${
                     isDarkTheme
-                      ? "border-white/12 text-white/70 hover:bg-white/10 hover:text-white"
+                      ? "border-white/12 text-white/70 hover:bg-[#1E1F26] hover:text-white"
                       : "border-black/10 text-[#52525B] hover:bg-black/5 hover:text-[#111111]"
                   }`}
                 >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                  &times;
                 </button>
               </div>
 
-              {/* 3-Column Metrics Strip */}
               <div className="mt-6 grid grid-cols-3 gap-3 border-y border-black/[0.07] py-4 dark:border-white/[0.08]">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8E8E93] dark:text-white/40">
@@ -795,21 +831,19 @@ export function DeveloperDirectoryClient() {
                 </div>
               </div>
 
-              {/* Description */}
               <p className="mt-5 text-[14.5px] leading-[1.65] text-[#52525B] dark:text-white/70">
                 {selectedDev.excerpt}
               </p>
 
-              {/* Flagship Communities */}
               <div className="mt-5">
                 <p className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#8E8E93] dark:text-white/45">
                   Flagship Communities
                 </p>
-                <div className="mt-2.5 flex flex-wrap gap-2">
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
                   {selectedDev.flagshipCommunities.map((community) => (
                     <span
                       key={community}
-                      className={`rounded-full border px-3 py-1 text-[12.5px] font-medium ${
+                      className={`rounded-[6px] border px-2.5 py-1 text-[12px] font-medium ${
                         isDarkTheme
                           ? "border-white/[0.1] bg-[#1A1A20] text-white/85"
                           : "border-black/[0.07] bg-[#F4F5F7] text-[#27272A]"
@@ -821,7 +855,6 @@ export function DeveloperDirectoryClient() {
                 </div>
               </div>
 
-              {/* Verification Footnote */}
               <div className="mt-5 flex items-center gap-2 text-[12.5px] font-medium text-[#71717A] dark:text-white/55">
                 <svg
                   width="15"
@@ -848,11 +881,10 @@ export function DeveloperDirectoryClient() {
                 <span>{selectedDev.verifiedNote}</span>
               </div>
 
-              {/* Modal Primary Action */}
               <div className="mt-6 flex flex-col gap-2.5 min-[460px]:flex-row">
                 <Link
                   href="/QR"
-                  className="inline-flex h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-[#00C2CB] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#00AEB6]"
+                  className="inline-flex h-[42px] flex-1 items-center justify-center gap-2 rounded-[8px] bg-[#00C2CB] px-5 text-[14px] font-semibold text-[#041214] transition-colors hover:bg-[#01CCD2]"
                 >
                   <span>Request Offers for {selectedDev.name}</span>
                   <span aria-hidden="true">&rarr;</span>

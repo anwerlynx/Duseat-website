@@ -30,12 +30,12 @@ const NAV_LINKS = [
 const MOBILE_MENU_LINKS = [
   { label: "Home", href: "/" },
   { label: "How it Works", href: "/#how-it-works" },
+  { label: "Global Investors", href: "/globalinvestor" },
+  { label: "Global Agents", href: "/globalagents" },
+  { label: "UAE Developers", href: "/developer" },
   { label: "Blog & Insights", href: "/blog" },
-  { label: "Investor Guide", href: "/knowledge-base/investor" },
-  { label: "Agent Guide", href: "/knowledge-base/agent" },
   { label: "About Duseat", href: "/about" },
   { label: "Pricing Plans", href: "/#plans" },
-  { label: "Legal & Privacy", href: "/privacy-policy" },
 ];
 
 export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
