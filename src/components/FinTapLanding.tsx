@@ -5,6 +5,7 @@ import { Header } from "./Header";
 import { HeroStatsSection } from "./HeroStatsSection";
 import { PartnerTicker } from "./PartnerTicker";
 import { HowItWorksSection } from "./HowItWorksSection";
+import { LatestRequestsSection } from "./LatestRequestsSection";
 import { LightFeaturesSection } from "./LightFeaturesSection";
 import { IntegrationsSection } from "./IntegrationsSection";
 import { PricingSection } from "./PricingSection";
@@ -60,6 +61,7 @@ export function FinTapLanding() {
           <HeroStatsSection />
           <PartnerTicker />
           <HowItWorksSection />
+          <LatestRequestsSection />
           <LightFeaturesSection />
           <IntegrationsSection />
           <PricingSection />
