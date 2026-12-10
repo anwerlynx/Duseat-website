@@ -514,7 +514,7 @@ export function DeveloperDirectoryClient() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setSelectedDev(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-[6px]"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 min-[810px]:bg-black/55 min-[810px]:backdrop-blur-[6px]"
           >
             <motion.div
               role="dialog"

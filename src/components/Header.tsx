@@ -188,19 +188,15 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
         </Link>
       </motion.nav>
 
-      {/* Mobile Exact Chrom Glass Capsule + Smooth Expanding Dropdown */}
+      {/* Mobile Fast-Composited Capsule (zero backdrop-filter readback on touch GPUs) */}
       <nav
         aria-label="Mobile Navigation"
-        style={{
-          backdropFilter: "blur(8px)",
-          WebkitBackdropFilter: "blur(8px)",
-        }}
-        className={`pointer-events-auto flex w-full flex-col overflow-hidden rounded-[16px] border transition-colors duration-300 min-[900px]:hidden ${
+        className={`pointer-events-auto flex w-full flex-col overflow-hidden rounded-[16px] border shadow-[0_6px_24px_rgba(0,0,0,0.08)] transition-colors duration-300 min-[900px]:hidden ${
           isDark
-            ? "border-white/[0.09] bg-[#121215]/80 text-white"
+            ? "border-white/[0.1] bg-[#121215]/96 text-white"
             : isHeroOverlay
-              ? "border-white/[0.14] bg-[#121215]/50 text-white"
-              : "border-[#F5F5F5] bg-white/80 text-[#111111]"
+              ? "border-white/[0.16] bg-[#0B162C]/88 text-white"
+              : "border-black/[0.06] bg-white/96 text-[#111111]"
         }`}
       >
         <div className="flex h-[59px] items-center justify-between pl-5 pr-3">

@@ -132,10 +132,10 @@ export function FloatingThemeToggle() {
       aria-label={activeDark ? "Switch to light mode" : "Switch to dark mode"}
       title={activeDark ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={activeDark}
-      className={`group fixed bottom-6 left-5 z-40 flex h-[42px] cursor-pointer items-center rounded-full p-1 backdrop-blur-xl transition-colors duration-300 min-[810px]:bottom-8 min-[810px]:left-8 ${
+      className={`group fixed bottom-6 left-5 z-40 flex h-[42px] cursor-pointer items-center rounded-full p-1 transition-colors duration-300 min-[810px]:bottom-8 min-[810px]:left-8 min-[810px]:backdrop-blur-xl ${
         onDarkSurface
-          ? "border border-white/[0.14] bg-[#141418]/84 text-white/70 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
-          : "border border-black/[0.08] bg-white/86 text-[#52525B] shadow-[0_8px_24px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.04)]"
+          ? "border border-white/[0.14] bg-[#141418]/96 text-white/70 shadow-[0_10px_30px_rgba(0,0,0,0.45)] min-[810px]:bg-[#141418]/84"
+          : "border border-black/[0.08] bg-white/96 text-[#52525B] shadow-[0_8px_24px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.04)] min-[810px]:bg-white/86"
       }`}
     >
       {/* Desktop/Tablet 2-icon segmented capsule with sliding glass thumb */}

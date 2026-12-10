@@ -122,21 +122,21 @@ export function ScrollToTopButton() {
           data-scroll-top-btn="true"
           aria-label="Back to top"
           onClick={scrollToTop}
-          initial={{ opacity: 0, y: 16, scale: 0.84, filter: "blur(8px)" }}
-          animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-          exit={{ opacity: 0, y: 12, scale: 0.88, filter: "blur(6px)" }}
+          initial={{ opacity: 0, y: 14, scale: 0.88 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 10, scale: 0.9 }}
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.94 }}
           transition={{
             type: "spring",
-            stiffness: 360,
-            damping: 28,
-            mass: 0.85,
+            stiffness: 380,
+            damping: 30,
+            mass: 0.8,
           }}
-          className={`group fixed bottom-6 right-5 z-40 flex h-[46px] w-[46px] cursor-pointer items-center justify-center rounded-full backdrop-blur-xl transition-colors duration-300 min-[810px]:bottom-8 min-[810px]:right-8 ${
+          className={`group fixed bottom-6 right-5 z-40 flex h-[46px] w-[46px] cursor-pointer items-center justify-center rounded-full transition-colors duration-300 min-[810px]:bottom-8 min-[810px]:right-8 min-[810px]:backdrop-blur-xl ${
             onDarkSurface
-              ? "border border-white/[0.14] bg-[#12141A]/85 text-white shadow-[0_10px_32px_rgba(0,0,0,0.48)] hover:border-[#3CE2EA]/55 hover:text-[#3CE2EA]"
-              : "border border-black/[0.08] bg-white/88 text-[#111111] shadow-[0_8px_28px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.05)] hover:border-[#00C2CB]/55 hover:text-[#00A7AF]"
+              ? "border border-white/[0.14] bg-[#12141A]/96 text-white shadow-[0_10px_32px_rgba(0,0,0,0.48)] hover:border-[#3CE2EA]/55 hover:text-[#3CE2EA] min-[810px]:bg-[#12141A]/85"
+              : "border border-black/[0.08] bg-white/96 text-[#111111] shadow-[0_8px_28px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.05)] hover:border-[#00C2CB]/55 hover:text-[#00A7AF] min-[810px]:bg-white/88"
           }`}
         >
           {/* Subtle GPU-animated scroll progress ring around button perimeter */}

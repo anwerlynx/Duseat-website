@@ -26,6 +26,13 @@ export function ProgressiveViewportBlur() {
     const syncDesktop = () => setIsDesktopBlur(mq.matches);
     syncDesktop();
     mq.addEventListener("change", syncDesktop);
+    return () => {
+      mq.removeEventListener("change", syncDesktop);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isDesktopBlur) return;
 
     let ticking = false;
     const update = () => {
@@ -50,22 +57,13 @@ export function ProgressiveViewportBlur() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     return () => {
-      mq.removeEventListener("change", syncDesktop);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [isDesktopBlur]);
 
   if (!isDesktopBlur) {
-    // Mobile: ultra-lightweight subtle bottom edge fade (0 backdrop-filter GPU readbacks)
-    return (
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none fixed inset-x-0 bottom-0 z-30 h-[44px] select-none bg-gradient-to-t from-[#FCFCFC]/55 to-transparent transition-opacity duration-300 dark:from-[#09090B]/60 ${
-          nearBottom ? "opacity-0" : "opacity-100"
-        }`}
-      />
-    );
+    return null;
   }
 
   return (

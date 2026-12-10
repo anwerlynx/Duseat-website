@@ -691,8 +691,8 @@ export function LatestRequestsSection() {
           {filteredRequests.map((req, idx) => (
             <motion.article
               key={req.id}
-              initial={{ opacity: 0.001, y: 20, scale: 0.985, filter: "blur(8px)" }}
-              whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+              initial={{ opacity: 0.001, y: 18, scale: 0.99 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.12 }}
               transition={{
                 duration: 0.72,
@@ -918,12 +918,12 @@ export function LatestRequestsSection() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
                 onClick={() => setSelectedRequest(null)}
-                className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-3 backdrop-blur-md min-[600px]:p-5"
+                className="fixed inset-0 z-[80] flex items-center justify-center bg-black/65 p-3 min-[600px]:p-5 min-[810px]:backdrop-blur-md"
               >
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.95, y: 18, filter: "blur(8px)" }}
-                  animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, scale: 0.96, y: 12, filter: "blur(6px)" }}
+                  initial={{ opacity: 0, scale: 0.96, y: 14 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.97, y: 10 }}
                   transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
                   onClick={(e) => e.stopPropagation()}
                   className="flex max-h-[90vh] w-full max-w-[500px] flex-col overflow-hidden rounded-[28px] border border-black/[0.08] bg-white shadow-[0_28px_80px_rgba(0,0,0,0.32)] dark:border-white/[0.1] dark:bg-[#0E0E11] dark:shadow-[0_28px_80px_rgba(0,0,0,0.75)]"
@@ -1413,7 +1413,7 @@ export function LatestRequestsSection() {
                         <div className="absolute inset-0 flex items-center justify-center bg-white/30 dark:bg-black/25">
                           <Link
                             href="/QR"
-                            className="rounded-full bg-[#111113]/90 px-4 py-1.5 text-[12px] font-semibold text-white shadow-sm backdrop-blur-sm transition-transform hover:scale-[1.03] dark:bg-white dark:text-[#09090B]"
+                            className="rounded-full bg-[#111113]/95 px-4 py-1.5 text-[12px] font-semibold text-white shadow-sm transition-transform hover:scale-[1.03] dark:bg-white dark:text-[#09090B] min-[810px]:bg-[#111113]/90 min-[810px]:backdrop-blur-sm"
                           >
                             Open in Duseat App to view offers
                           </Link>

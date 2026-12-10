@@ -66,8 +66,8 @@ export function FaqSection({ canvasIsDark }: FaqSectionProps = {}) {
           return (
             <motion.div
               key={item.id}
-              initial={{ opacity: 0.001, y: 18, filter: "blur(6px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0.001, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.14 }}
               transition={{
                 duration: 0.75,

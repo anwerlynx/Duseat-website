@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { SmoothReveal } from "./SmoothReveal";
@@ -65,16 +65,13 @@ const PLANDEX_CONTROL_ROWS: ControlFeatureRow[] = [
   },
 ];
 
-function PlandexControlRow({
+function DesktopParallaxScreen({
   row,
-  index,
+  rowRef,
 }: {
   row: ControlFeatureRow;
-  index: number;
+  rowRef: React.RefObject<HTMLDivElement | null>;
 }) {
-  const rowRef = useRef<HTMLDivElement>(null);
-  const imageOnLeft = index % 2 === 0;
-
   const { scrollYProgress } = useScroll({
     target: rowRef,
     offset: ["start end", "end start"],
@@ -87,6 +84,35 @@ function PlandexControlRow({
   });
 
   const screenY = useTransform(smoothProgress, [0, 1], [14, -14]);
+
+  return (
+    <motion.div
+      style={{ y: screenY }}
+      className={`relative z-10 shrink-0 will-change-transform ${row.frameWidthClass} ${row.offsetClass}`}
+    >
+      <Image
+        src={row.imageSrc}
+        alt={row.imageAlt}
+        width={row.imageWidth}
+        height={row.imageHeight}
+        sizes="(min-width: 810px) 258px, 244px"
+        className="h-auto w-full select-none object-contain drop-shadow-[0_18px_36px_rgba(0,130,138,0.18)] dark:drop-shadow-[0_24px_44px_rgba(0,0,0,0.65)]"
+      />
+    </motion.div>
+  );
+}
+
+function PlandexControlRow({
+  row,
+  index,
+  isDesktop,
+}: {
+  row: ControlFeatureRow;
+  index: number;
+  isDesktop: boolean;
+}) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const imageOnLeft = index % 2 === 0;
 
   return (
     <div
@@ -121,20 +147,21 @@ function PlandexControlRow({
           }}
         />
 
-        {/* Real Duseat Club Screen — Large, Crisp, Zero Clutter */}
-        <motion.div
-          style={{ y: screenY }}
-          className={`relative z-10 shrink-0 will-change-transform ${row.frameWidthClass} ${row.offsetClass}`}
-        >
-          <Image
-            src={row.imageSrc}
-            alt={row.imageAlt}
-            width={row.imageWidth}
-            height={row.imageHeight}
-            sizes="(min-width: 810px) 258px, 244px"
-            className="h-auto w-full select-none object-contain drop-shadow-[0_18px_36px_rgba(0,130,138,0.18)] dark:drop-shadow-[0_24px_44px_rgba(0,0,0,0.65)]"
-          />
-        </motion.div>
+        {/* Real Duseat Club Screen — Static & Crisp on Mobile, Gentle Parallax on Desktop */}
+        {isDesktop ? (
+          <DesktopParallaxScreen row={row} rowRef={rowRef} />
+        ) : (
+          <div className={`relative z-10 shrink-0 ${row.frameWidthClass} ${row.offsetClass}`}>
+            <Image
+              src={row.imageSrc}
+              alt={row.imageAlt}
+              width={row.imageWidth}
+              height={row.imageHeight}
+              sizes="(min-width: 810px) 258px, 244px"
+              className="h-auto w-full select-none object-contain drop-shadow-[0_18px_36px_rgba(0,130,138,0.18)] dark:drop-shadow-[0_24px_44px_rgba(0,0,0,0.65)]"
+            />
+          </div>
+        )}
       </motion.div>
 
       {/* Plandex Exact 360px Editorial Copy Column (Zero Tags, Zero Eyebrows, 16px Gap) */}
@@ -159,6 +186,16 @@ function PlandexControlRow({
 }
 
 export function LightFeaturesSection() {
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 900px) and (pointer: fine)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
   return (
     <section
       id="features"
@@ -179,7 +216,7 @@ export function LightFeaturesSection() {
       {/* Plandex Exact Alternating Rows (840px row width, 120px vertical gap) */}
       <div className="mt-14 flex w-full flex-col gap-16 min-[900px]:mt-16 min-[900px]:gap-[120px]">
         {PLANDEX_CONTROL_ROWS.map((row, index) => (
-          <PlandexControlRow key={row.id} row={row} index={index} />
+          <PlandexControlRow key={row.id} row={row} index={index} isDesktop={isDesktop} />
         ))}
       </div>
     </section>

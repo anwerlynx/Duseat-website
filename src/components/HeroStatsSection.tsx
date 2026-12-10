@@ -255,7 +255,7 @@ export function HeroStatsSection() {
         />
 
         {/* Curved Horizon Bowl Transition (#FCFCFC in Light, Seamless Obsidian #09090B in Dark) */}
-        <div className="absolute -bottom-[24px] -left-[8%] right-[-8%] h-[210px] text-[#FCFCFC] blur-[12px] transition-colors duration-500 dark:text-[#09090B] min-[810px]:-bottom-[32px] min-[810px]:h-[330px] min-[810px]:blur-[24px]">
+        <div className="absolute -bottom-[24px] -left-[8%] right-[-8%] h-[210px] text-[#FCFCFC] transition-colors duration-500 dark:text-[#09090B] min-[810px]:-bottom-[32px] min-[810px]:h-[330px] min-[810px]:blur-[24px]">
           <svg
             viewBox="0 0 1920 530"
             preserveAspectRatio="none"
@@ -306,10 +306,10 @@ export function HeroStatsSection() {
       <motion.div
         style={{
           transformPerspective: 1200,
-          x: phoneX,
-          y: phoneY,
-          scale: phoneScale,
-          rotateX: phoneRotateX,
+          x: tier === "mobile" ? rawPhoneX : phoneX,
+          y: tier === "mobile" ? rawPhoneY : phoneY,
+          scale: tier === "mobile" ? rawPhoneScale : phoneScale,
+          rotateX: tier === "mobile" ? rawPhoneRotateX : phoneRotateX,
         }}
         className="pointer-events-none absolute inset-x-0 top-[404px] z-20 h-[762px] overflow-visible will-change-transform min-[810px]:top-[451px] min-[810px]:h-[835px] min-[1200px]:top-[548px] min-[1200px]:h-[844px] min-[1440px]:top-[531px] min-[1440px]:h-[835px]"
       >
@@ -330,11 +330,11 @@ export function HeroStatsSection() {
       <motion.div
         style={{
           x: tier === "mobile" ? 0 : "-50%",
-          y: statsY,
+          y: tier === "mobile" ? rawStatsY : statsY,
           transformPerspective: 1200,
-          scale: statsScale,
-          rotateX: statsRotateX,
-          opacity: statsOpacity,
+          scale: tier === "mobile" ? rawStatsScale : statsScale,
+          rotateX: tier === "mobile" ? rawStatsRotateX : statsRotateX,
+          opacity: tier === "mobile" ? rawStatsOpacity : statsOpacity,
         }}
         className="absolute inset-x-4 top-[1279px] z-10 flex flex-col items-center gap-6 text-center will-change-transform min-[810px]:inset-x-auto min-[810px]:left-[68%] min-[810px]:top-[933px] min-[810px]:w-max min-[810px]:gap-7 min-[1200px]:left-[68%] min-[1200px]:top-[1083px] min-[1440px]:left-[66%] min-[1440px]:top-[1042px] min-[1440px]:gap-10"
       >
