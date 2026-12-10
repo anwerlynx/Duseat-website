@@ -150,7 +150,7 @@ function PlandexControlRow({
         <h3 className="text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-black dark:text-white min-[810px]:text-[26px]">
           {row.heading}
         </h3>
-        <p className="text-[16px] font-medium leading-[1.4] tracking-[-0.03em] text-[#787878] dark:text-white/60">
+        <p className="text-[16px] font-medium leading-[1.4] tracking-[-0.03em] text-[#595959] dark:text-white/60">
           {row.body}
         </p>
       </motion.div>
@@ -167,12 +167,12 @@ export function LightFeaturesSection() {
     >
       {/* Plandex Exact Header (Pill + Two-Tone H2) */}
       <SmoothReveal className="flex flex-col items-center text-center">
-        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#787878] dark:border-white/10 dark:bg-[#16161A] dark:text-white/70">
+        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#595959] dark:border-white/10 dark:bg-[#16161A] dark:text-white/70">
           Duseat Club
         </span>
         <h2 className="mt-5 text-[32px] font-semibold leading-[1.2] tracking-[-0.03em] min-[810px]:text-[36px]">
           <span className="block text-black dark:text-white">Put the power</span>
-          <span className="block text-[#787878] dark:text-white/50">in your hands</span>
+          <span className="block text-[#595959] dark:text-white/50">in your hands</span>
         </h2>
       </SmoothReveal>
 

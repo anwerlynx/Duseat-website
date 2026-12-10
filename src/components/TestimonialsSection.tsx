@@ -31,7 +31,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
           <p className="truncate text-[16px] font-medium leading-[1.35] tracking-[-0.03em] text-[#0C0C0C] dark:text-white">
             {item.name}
           </p>
-          <p className="truncate text-[14px] font-normal leading-[1.2] tracking-[-0.02em] text-[#7A7A7A] dark:text-white/50">
+          <p className="truncate text-[14px] font-normal leading-[1.2] tracking-[-0.02em] text-[#595959] dark:text-white/60">
             {item.role}
           </p>
         </div>

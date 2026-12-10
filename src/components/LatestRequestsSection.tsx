@@ -730,14 +730,14 @@ export function LatestRequestsSection() {
                         </h3>
                         <VerifiedSealIcon />
                       </div>
-                      <p className="mt-1 flex items-center gap-1.5 whitespace-nowrap text-[12.5px] font-medium leading-none text-[#8A8F98] dark:text-white/50">
+                      <p className="mt-1 flex items-center gap-1.5 whitespace-nowrap text-[12.5px] font-medium leading-none text-[#5E6470] dark:text-white/55">
                         <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-[#16A34A]" />
                         <span>{req.onlineLabel}</span>
                       </p>
                     </div>
                   </div>
 
-                  <span className="inline-flex shrink-0 items-center gap-1 pt-0.5 whitespace-nowrap text-[12px] font-medium text-[#9CA3AF] dark:text-white/45">
+                  <span className="inline-flex shrink-0 items-center gap-1 pt-0.5 whitespace-nowrap text-[12px] font-medium text-[#5E6470] dark:text-white/55">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
                       <path d="M12 7.5V12l3 1.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -752,14 +752,14 @@ export function LatestRequestsSection() {
                 </p>
 
                 {/* Subtle Note Line */}
-                <div className="mt-2.5 flex min-h-[38px] items-start gap-1.5 text-[13px] leading-[1.42] text-[#6B7280] dark:text-white/55">
+                <div className="mt-2.5 flex min-h-[38px] items-start gap-1.5 text-[13px] leading-[1.42] text-[#525866] dark:text-white/60">
                   <svg
                     width="14"
                     height="14"
                     viewBox="0 0 24 24"
                     fill="none"
                     aria-hidden="true"
-                    className="mt-[2px] h-[14px] w-[14px] shrink-0 text-[#B4B9C2] dark:text-white/35"
+                    className="mt-[2px] h-[14px] w-[14px] shrink-0 text-[#5E6470] dark:text-white/40"
                   >
                     <path
                       d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"
@@ -769,7 +769,7 @@ export function LatestRequestsSection() {
                     <path d="M14 3v5h5" stroke="currentColor" strokeWidth="1.8" />
                   </svg>
                   <p className="line-clamp-2">
-                    <span className="text-[#9CA3AF] dark:text-white/40">Note: </span>
+                    <span className="font-medium text-[#5E6470] dark:text-white/50">Note: </span>
                     {req.note}
                   </p>
                 </div>
@@ -777,7 +777,7 @@ export function LatestRequestsSection() {
                 {/* Exact Duseat App 3 Clean White Spec Cards (Budget / Type / Method) */}
                 <div className="mt-4 grid grid-cols-[1.34fr_0.9fr_0.76fr] gap-1.5 min-[810px]:gap-2">
                   <div className="min-w-0 rounded-[13px] bg-white px-2.5 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border dark:border-white/[0.06] dark:bg-[#1A1A1F] min-[810px]:rounded-[14px] min-[810px]:px-3">
-                    <div className="flex items-center gap-1 text-[11px] font-medium text-[#9CA3AF] dark:text-white/45 min-[810px]:text-[11.5px]">
+                    <div className="flex items-center gap-1 text-[11px] font-medium text-[#5E6470] dark:text-white/55 min-[810px]:text-[11.5px]">
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
                         <path
                           d="M9 5h6l-1 3h-4L9 5zM6 15a6 6 0 1 1 12 0c0 3.2-2.2 5-6 5s-6-1.8-6-5z"
@@ -794,7 +794,7 @@ export function LatestRequestsSection() {
                   </div>
 
                   <div className="min-w-0 rounded-[13px] bg-white px-2.5 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border dark:border-white/[0.06] dark:bg-[#1A1A1F] min-[810px]:rounded-[14px] min-[810px]:px-3">
-                    <div className="flex items-center gap-1 text-[11px] font-medium text-[#9CA3AF] dark:text-white/45 min-[810px]:text-[11.5px]">
+                    <div className="flex items-center gap-1 text-[11px] font-medium text-[#5E6470] dark:text-white/55 min-[810px]:text-[11.5px]">
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
                         <path
                           d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"
@@ -811,7 +811,7 @@ export function LatestRequestsSection() {
                   </div>
 
                   <div className="min-w-0 rounded-[13px] bg-white px-2 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border dark:border-white/[0.06] dark:bg-[#1A1A1F] min-[810px]:rounded-[14px] min-[810px]:px-2.5">
-                    <div className="flex items-center gap-1 text-[11px] font-medium text-[#9CA3AF] dark:text-white/45 min-[810px]:text-[11.5px]">
+                    <div className="flex items-center gap-1 text-[11px] font-medium text-[#5E6470] dark:text-white/55 min-[810px]:text-[11.5px]">
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
                         <rect x="2.5" y="6" width="19" height="12" rx="2.2" stroke="currentColor" strokeWidth="1.8" />
                         <circle cx="12" cy="12" r="2.2" stroke="currentColor" strokeWidth="1.8" />
@@ -826,7 +826,7 @@ export function LatestRequestsSection() {
 
                 {/* Exact Duseat App Offers Pill */}
                 <div className="mt-3.5">
-                  <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#D9F7F8] px-3 py-1.5 text-[12.5px] font-semibold text-[#00A5B0] dark:bg-[#00C2CB]/15 dark:text-[#45E4EC]">
+                  <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#D9F7F8] px-3 py-1.5 text-[12.5px] font-semibold text-[#006B73] dark:bg-[#00C2CB]/15 dark:text-[#45E4EC]">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <path
                         d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H11l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5v-7z"
@@ -845,13 +845,13 @@ export function LatestRequestsSection() {
                 <button
                   type="button"
                   onClick={() => setSelectedRequest(req)}
-                  className="flex h-[43px] flex-1 cursor-pointer items-center justify-center rounded-[13px] border-[1.5px] border-[#00C2CB] bg-white text-[14px] font-semibold tracking-[-0.01em] text-[#00A5B0] transition-colors hover:bg-[#EEFCFD] active:scale-[0.98] dark:border-[#00C2CB]/65 dark:bg-transparent dark:text-[#45E4EC] dark:hover:bg-[#00C2CB]/15"
+                  className="flex h-[43px] flex-1 cursor-pointer items-center justify-center rounded-[13px] border-[1.5px] border-[#00A8B0] bg-white text-[14px] font-semibold tracking-[-0.01em] text-[#006B73] transition-colors hover:bg-[#EEFCFD] active:scale-[0.98] dark:border-[#00C2CB]/65 dark:bg-transparent dark:text-[#45E4EC] dark:hover:bg-[#00C2CB]/15"
                 >
                   View details
                 </button>
                 <Link
                   href="/QR"
-                  className="flex h-[43px] flex-1 items-center justify-center rounded-[13px] bg-[#00C2CB] text-[14px] font-semibold tracking-[-0.01em] text-white transition-colors hover:bg-[#00B0B8] active:scale-[0.98]"
+                  className="flex h-[43px] flex-1 items-center justify-center rounded-[13px] bg-[#00C2CB] text-[14px] font-semibold tracking-[-0.01em] text-[#041214] transition-colors hover:bg-[#01CCD2] active:scale-[0.98]"
                 >
                   Apply
                 </Link>
@@ -875,12 +875,12 @@ export function LatestRequestsSection() {
         )}
       </div>
 
-      {/* Centered Minimalist Pagination Dots */}
+      {/* Centered Minimalist Pagination Dots (28x28px Accessible Touch Targets) */}
       {maxIndex > 0 && (
         <div
           role="group"
           aria-label="Request carousel pages"
-          className="mt-6 flex items-center justify-center gap-2"
+          className="mt-5 flex items-center justify-center gap-1"
         >
           {Array.from({ length: maxIndex + 1 }).map((_, dotIdx) => {
             const isCurrent = dotIdx === clampedIndex;
@@ -891,12 +891,17 @@ export function LatestRequestsSection() {
                 aria-label={`Go to request slide ${dotIdx + 1}`}
                 aria-current={isCurrent ? "true" : undefined}
                 onClick={() => setSlideIndex(dotIdx)}
-                className={`h-[6px] cursor-pointer rounded-full transition-all duration-300 ${
-                  isCurrent
-                    ? "w-7 bg-[#00C2CB]"
-                    : "w-[6px] bg-black/[0.15] hover:bg-black/[0.32] dark:bg-white/20 dark:hover:bg-white/40"
-                }`}
-              />
+                className="flex h-[28px] min-w-[28px] cursor-pointer items-center justify-center px-1"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`block h-[6px] rounded-full transition-all duration-300 ${
+                    isCurrent
+                      ? "w-7 bg-[#00C2CB]"
+                      : "w-[6px] bg-black/[0.2] hover:bg-black/[0.38] dark:bg-white/25 dark:hover:bg-white/45"
+                  }`}
+                />
+              </button>
             );
           })}
         </div>

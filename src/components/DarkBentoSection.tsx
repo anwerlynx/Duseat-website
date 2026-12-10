@@ -132,9 +132,9 @@ export function DarkBentoSection({ inverted = false }: DarkBentoSectionProps) {
           <div className="flex flex-col gap-6">
             {/* Card 3: Solid Brand Teal Card (#00C2CB) */}
             <article className="relative flex min-h-[260px] flex-col justify-center overflow-hidden rounded-[24px] bg-[#00C2CB] px-7 py-10 shadow-[0_14px_34px_rgba(0,194,203,0.22)] min-[810px]:h-[368px] min-[810px]:px-14">
-              <h3 className="max-w-[390px] text-[36px] font-semibold leading-[1.1] tracking-[-0.03em] text-white/55 min-[810px]:text-[44px] min-[1200px]:text-[50px]">
+              <h3 className="max-w-[390px] text-[36px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#030A36]/75 min-[810px]:text-[44px] min-[1200px]:text-[50px]">
                 Designed for{" "}
-                <span className="text-white">smart control</span> of your UAE
+                <span className="text-[#030A36]">smart control</span> of your UAE
                 deals.
               </h3>
             </article>
@@ -151,7 +151,7 @@ export function DarkBentoSection({ inverted = false }: DarkBentoSectionProps) {
                 <span className="block">Close chats anytime</span>
                 <span
                   className={`block ${
-                    inverted ? "text-black/35" : "text-white/30"
+                    inverted ? "text-[#595D63]" : "text-white/65"
                   }`}
                 >
                   with full investor privacy

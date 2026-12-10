@@ -43,10 +43,10 @@ export function PricingSection() {
       {/* Chrom Two-Tone Heading */}
       <SmoothReveal className="mx-auto mb-14 flex max-w-[660px] flex-col items-center text-center">
         <h2 className="text-[38px] font-semibold leading-[1.12] tracking-[-0.04em] min-[810px]:text-[48px] min-[1200px]:text-[54px]">
-          <span className="block text-[#A0A0A0] dark:text-white/45">Choose the</span>
+          <span className="block text-[#666666] dark:text-white/55">Choose the</span>
           <span className="block text-[#141414] dark:text-white">Perfect Plan for You</span>
         </h2>
-        <p className="mt-4 text-[16px] font-medium leading-[1.45] tracking-[-0.02em] text-[#757575] dark:text-white/60 min-[810px]:text-[17px]">
+        <p className="mt-4 text-[16px] font-medium leading-[1.45] tracking-[-0.02em] text-[#595959] dark:text-white/65 min-[810px]:text-[17px]">
           100% free for investors. Flexible monthly agent subscriptions built
           for UAE real estate professionals.
         </p>
@@ -89,16 +89,16 @@ export function PricingSection() {
               {/* Top Plan Header Band (52px) */}
               <div className="relative z-10 flex h-[54px] items-center justify-between px-6">
                 <h3
-                  className={`text-[17px] font-medium tracking-[-0.02em] ${
+                  className={`text-[17px] font-semibold tracking-[-0.02em] ${
                     plan.highlighted
-                      ? "text-white"
-                      : "text-[#808080] dark:text-white/60"
+                      ? "text-[#030A36] dark:text-white"
+                      : "text-[#52525B] dark:text-white/70"
                   }`}
                 >
                   {plan.name}
                 </h3>
                 {plan.badge && (
-                  <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-[#008C94] shadow-[0_2px_8px_rgba(0,194,203,0.22)]">
+                  <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-[#006B73] shadow-[0_2px_8px_rgba(0,194,203,0.22)]">
                     {plan.badge}
                   </span>
                 )}
@@ -114,7 +114,7 @@ export function PricingSection() {
               >
                 <div>
                   {/* Description */}
-                  <p className="min-h-[44px] px-3 pb-4 pt-3 text-[14px] font-medium leading-[1.45] tracking-[-0.02em] text-[#6E6E73] dark:text-white/60">
+                  <p className="min-h-[44px] px-3 pb-4 pt-3 text-[14px] font-medium leading-[1.45] tracking-[-0.02em] text-[#59595E] dark:text-white/65">
                     {plan.description}
                   </p>
 
@@ -127,13 +127,13 @@ export function PricingSection() {
                     }`}
                   >
                     <div className="flex items-center gap-2 px-1">
-                      <span className="text-[18px] font-semibold text-[#9A9A9A] dark:text-white/45">
+                      <span className="text-[18px] font-semibold text-[#595D63] dark:text-white/55">
                         AED
                       </span>
                       <span className="text-[40px] font-bold leading-none tracking-[-0.04em] text-[#141414] dark:text-white">
                         {numericPrice}
                       </span>
-                      <span className="flex flex-col text-[11px] font-medium leading-[1.2] text-[#8E8E93] dark:text-white/45">
+                      <span className="flex flex-col text-[11px] font-medium leading-[1.2] text-[#595D63] dark:text-white/55">
                         <span>UAE</span>
                         <span>/month</span>
                       </span>
@@ -141,9 +141,9 @@ export function PricingSection() {
 
                     <Link
                       href="/QR"
-                      className={`mt-5 inline-flex h-[48px] w-full items-center justify-center rounded-full text-[15px] font-medium tracking-[-0.02em] transition-all duration-150 active:scale-[0.98] ${
+                      className={`mt-5 inline-flex h-[48px] w-full items-center justify-center rounded-full text-[15px] font-semibold tracking-[-0.02em] transition-all duration-150 active:scale-[0.98] ${
                         plan.highlighted
-                          ? "bg-[#F5F5F5] text-[#141414] hover:bg-[#00C2CB] hover:text-white dark:bg-[#00C2CB] dark:text-white dark:hover:bg-[#00B1B9]"
+                          ? "bg-[#00C2CB] text-[#041214] hover:bg-[#01CCD2]"
                           : "bg-[#1C1C1E] text-white hover:bg-[#000000] dark:bg-white dark:text-[#09090B] dark:hover:bg-white/90"
                       }`}
                     >

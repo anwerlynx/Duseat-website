@@ -15,7 +15,7 @@ export function DownloadButton({
   return (
     <Link
       href="/QR"
-      className={`inline-flex h-[46px] items-center justify-center gap-2.5 rounded-[14px] bg-[#00C2CB] px-5 text-[16px] font-medium leading-[19px] tracking-[-0.01em] text-white transition-colors duration-150 hover:bg-[#00B1B9] active:bg-[#00A1A9] select-none ${className}`}
+      className={`inline-flex h-[46px] items-center justify-center gap-2.5 rounded-[14px] bg-[#00C2CB] px-5 text-[16px] font-semibold leading-[19px] tracking-[-0.01em] text-[#041214] transition-colors duration-150 hover:bg-[#01CCD2] active:bg-[#00A1A9] select-none ${className}`}
     >
       <span className="flex items-center gap-1.5" aria-hidden="true">
         <Image
@@ -25,7 +25,7 @@ export function DownloadButton({
           height={18}
           unoptimized
           loading="eager"
-          className="h-[17px] w-[15px] shrink-0"
+          className="h-[17px] w-[15px] shrink-0 brightness-0"
         />
         <Image
           src="/svg/icon-play-white.svg"
@@ -34,7 +34,7 @@ export function DownloadButton({
           height={22}
           unoptimized
           loading="eager"
-          className="h-[18px] w-[18px] shrink-0"
+          className="h-[18px] w-[18px] shrink-0 brightness-0"
         />
       </span>
       <span className="whitespace-nowrap">{label}</span>

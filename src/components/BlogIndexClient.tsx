@@ -60,7 +60,7 @@ export function KendiArticleCard({
             </span>
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 top-full block text-[#00A8B0] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full dark:text-[#01CCD2]"
+              className="absolute inset-x-0 top-full block text-[#006B73] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full dark:text-[#01CCD2]"
             >
               {article.category}
             </span>
@@ -71,7 +71,7 @@ export function KendiArticleCard({
       {/* Card Body (20px Padding, 10px Rhythm) */}
       <div className="flex flex-1 flex-col gap-2.5 p-5">
         {/* Author Avatar + Name + Dot + Date */}
-        <div className="flex items-center gap-2 text-[13px] font-medium tracking-[-0.015em] text-[#71717A] dark:text-white/50">
+        <div className="flex items-center gap-2 text-[13px] font-medium tracking-[-0.015em] text-[#5E6470] dark:text-white/55">
           <span className="flex h-[26px] w-[26px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-black/[0.06] bg-[#F5F5F7] dark:border-white/[0.1] dark:bg-[#1A1A20]">
             <Image
               src="/svg/logo-duseat-mark.svg"

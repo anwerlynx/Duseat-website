@@ -175,15 +175,15 @@ export function HabitlineFooter() {
                 >
                   {group.title}
                 </p>
-                <ul className="flex flex-col gap-3">
+                <ul className="flex flex-col gap-1.5">
                   {group.links.map((item) => {
                     const isExternal =
                       item.href.startsWith("http") ||
                       item.href.startsWith("mailto:");
                     const isNewBadge = item.label === "Global Investor";
-                    const linkClass = `inline-flex items-center gap-2 whitespace-nowrap text-[15px] font-normal leading-[1.35] tracking-[-0.015em] transition-colors duration-200 min-[810px]:text-[17px] ${
+                    const linkClass = `inline-flex min-h-[28px] items-center gap-2 py-0.5 whitespace-nowrap text-[15px] font-normal leading-[1.35] tracking-[-0.015em] transition-colors duration-200 min-[810px]:text-[17px] ${
                       isDarkTheme
-                        ? "text-white/65 hover:text-white"
+                        ? "text-white/70 hover:text-white"
                         : "text-[#494D4D] hover:text-[#131515]"
                     }`;
 
@@ -203,9 +203,9 @@ export function HabitlineFooter() {
                             <span>{item.label}</span>
                             {isNewBadge && (
                               <span
-                                className={`inline-flex items-center rounded-full px-2 py-[2px] text-[11px] font-medium leading-none ${
+                                className={`inline-flex items-center rounded-full px-2 py-[2px] text-[11px] font-semibold leading-none ${
                                   isDarkTheme
-                                    ? "bg-[#00C2CB] text-white"
+                                    ? "bg-[#00C2CB] text-[#041214]"
                                     : "bg-[#131515] text-white"
                                 }`}
                               >
@@ -231,7 +231,7 @@ export function HabitlineFooter() {
         >
           <p
             className={`text-[14px] font-normal tracking-[-0.01em] ${
-              isDarkTheme ? "text-white/50" : "text-[#787C7C]"
+              isDarkTheme ? "text-white/60" : "text-[#595D5D]"
             }`}
           >
             © 2025{" "}
@@ -239,7 +239,7 @@ export function HabitlineFooter() {
               href={DUSEAT_LINKS.triplexPortal}
               target="_blank"
               rel="noopener noreferrer"
-              className={`font-medium underline-offset-4 hover:underline ${
+              className={`inline-flex min-h-[28px] items-center font-medium underline-offset-4 hover:underline ${
                 isDarkTheme ? "text-white" : "text-[#131515]"
               }`}
             >

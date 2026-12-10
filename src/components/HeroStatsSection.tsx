@@ -97,7 +97,7 @@ const TIER_SPECS = {
     statsScrollRange: [130, 450] as [number, number],
     statsTop: 1042,
     statsLeft: "66%",
-    statsScale: [0.3, 1] as [number, number],
+    statsScale: [0.55, 1] as [number, number],
     statsRotateX: [40, 0] as [number, number],
     statsOpacity: [1, 1] as [number, number],
     statsY: [0, 0] as [number, number],
@@ -116,7 +116,7 @@ const TIER_SPECS = {
     statsScrollRange: [130, 450] as [number, number],
     statsTop: 1083,
     statsLeft: "68%",
-    statsScale: [0.3, 1] as [number, number],
+    statsScale: [0.55, 1] as [number, number],
     statsRotateX: [40, 0] as [number, number],
     statsOpacity: [1, 1] as [number, number],
     statsY: [0, 0] as [number, number],
@@ -135,7 +135,7 @@ const TIER_SPECS = {
     statsScrollRange: [110, 410] as [number, number],
     statsTop: 933,
     statsLeft: "68%",
-    statsScale: [0.3, 1] as [number, number],
+    statsScale: [0.55, 1] as [number, number],
     statsRotateX: [40, 0] as [number, number],
     statsOpacity: [1, 1] as [number, number],
     statsY: [0, 0] as [number, number],
@@ -154,7 +154,7 @@ const TIER_SPECS = {
     statsScrollRange: [340, 740] as [number, number],
     statsTop: 1279,
     statsLeft: "50%",
-    statsScale: [0.2, 1] as [number, number],
+    statsScale: [0.6, 1] as [number, number],
     statsRotateX: [0, 0] as [number, number],
     statsOpacity: [0, 1] as [number, number],
     statsY: [-70, 0] as [number, number],
@@ -275,7 +275,7 @@ export function HeroStatsSection() {
             alt=""
             width={1440}
             height={283}
-            unoptimized
+            sizes="100vw"
             loading="lazy"
             className="h-full w-full object-cover object-top"
           />
@@ -340,7 +340,7 @@ export function HeroStatsSection() {
       >
         <h2 className="text-[29px] font-semibold leading-[1.3] tracking-[-0.03em] text-black transition-colors duration-300 dark:text-white min-[810px]:text-[38px] min-[1200px]:text-[44px] min-[1440px]:text-[48px] min-[1440px]:leading-[1.3]">
           <span className="block">Trusted by more than</span>
-          <span className="block font-bold text-[#00C2CB]">
+          <span className="block font-bold text-[#008C94] dark:text-[#01CCD2]">
             10 000+ investors
           </span>
         </h2>

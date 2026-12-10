@@ -166,7 +166,7 @@ function OrbitFeatureCard({
         <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#F4F5F7] text-[#00A8B0] transition-colors group-hover:bg-[#00C2CB]/12 dark:bg-[#1A1A20] dark:text-[#01CCD2] dark:group-hover:bg-[#00C2CB]/15">
           <UnifiedOrbitIcon kind={item.icon} />
         </span>
-        <span className="text-[12px] font-semibold tabular-nums tracking-[0.04em] text-[#8E8E93] dark:text-white/35">
+        <span className="text-[12px] font-semibold tabular-nums tracking-[0.04em] text-[#5E6470] dark:text-white/50">
           {item.number}
         </span>
       </div>
@@ -225,7 +225,7 @@ export function IntegrationsSection() {
           </h2>
           <Link
             href={DUSEAT_LINKS.globalInvestor}
-            className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#00A8B0] transition-colors hover:underline dark:text-[#01CCD2]"
+            className="mt-3 inline-flex min-h-[32px] items-center gap-1.5 py-1.5 text-[13.5px] font-semibold text-[#006B73] transition-colors hover:underline dark:text-[#01CCD2]"
           >
             <span>Explore 65+ Country Guides</span>
             <span aria-hidden="true">&rarr;</span>

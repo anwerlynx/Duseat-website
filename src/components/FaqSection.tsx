@@ -35,7 +35,7 @@ export function FaqSection({ canvasIsDark }: FaqSectionProps = {}) {
           className={`inline-flex items-center justify-center rounded-full border px-3.5 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] transition-colors duration-300 ${
             darkSurface
               ? "border-white/10 bg-[#16161A] text-white/70"
-              : "border-black/[0.06] bg-white text-[#787878]"
+              : "border-black/[0.06] bg-white text-[#595959]"
           }`}
         >
           FAQs
@@ -51,7 +51,7 @@ export function FaqSection({ canvasIsDark }: FaqSectionProps = {}) {
           </span>
           <span
             className={`block transition-colors duration-300 ${
-              darkSurface ? "text-white/50" : "text-[#787878]"
+              darkSurface ? "text-white/50" : "text-[#595959]"
             }`}
           >
             Here are the answers.
@@ -148,16 +148,16 @@ export function FaqSection({ canvasIsDark }: FaqSectionProps = {}) {
       {/* Plandex Reference Clean Centered Support Line (always high-contrast against live canvas!) */}
       <p
         className={`mt-9 text-center text-[14.5px] font-medium leading-[1.5] tracking-[-0.01em] transition-colors duration-300 ${
-          darkSurface ? "text-white/65" : "text-[#6E6E73]"
+          darkSurface ? "text-white/65" : "text-[#59595E]"
         }`}
       >
         If you can&apos;t find the answer or need help, email us at{" "}
         <a
           href={DUSEAT_LINKS.email}
-          className={`font-semibold underline underline-offset-4 transition-colors duration-300 ${
+          className={`inline-flex min-h-[28px] items-center font-semibold underline underline-offset-4 transition-colors duration-300 ${
             darkSurface
               ? "text-white decoration-[#45E4EC]/70 hover:text-[#45E4EC]"
-              : "text-[#111111] decoration-[#00C2CB]/55 hover:text-[#00A7AF] hover:decoration-[#00C2CB]"
+              : "text-[#111111] decoration-[#00C2CB]/55 hover:text-[#006B73] hover:decoration-[#00C2CB]"
           }`}
         >
           {DUSEAT_LINKS.emailText}

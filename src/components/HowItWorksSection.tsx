@@ -88,13 +88,13 @@ export function HowItWorksSection() {
     >
       {/* Reference Header (Pill + Two-Tone Heading) */}
       <SmoothReveal className="flex flex-col items-center text-center">
-        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#787878] dark:border-white/10 dark:bg-[#16161A] dark:text-white/70">
+        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#595959] dark:border-white/10 dark:bg-[#16161A] dark:text-white/70">
           How It Works
         </span>
 
         <h2 className="mt-5 max-w-[520px] text-[32px] font-semibold leading-[1.2] tracking-[-0.03em] min-[810px]:text-[36px]">
           <span className="block text-black dark:text-white">How Duseat makes</span>
-          <span className="block text-[#787878] dark:text-white/50">investing simple</span>
+          <span className="block text-[#595959] dark:text-white/50">investing simple</span>
         </h2>
       </SmoothReveal>
 
@@ -114,7 +114,7 @@ export function HowItWorksSection() {
               <h3 className="text-[18px] font-medium leading-[1.25] tracking-[-0.03em] text-black dark:text-white">
                 {card.title}
               </h3>
-              <p className="max-w-[280px] text-[16px] font-medium leading-[1.4] tracking-[-0.03em] text-[#787878] dark:text-white/55">
+              <p className="max-w-[280px] text-[16px] font-medium leading-[1.4] tracking-[-0.03em] text-[#595959] dark:text-white/55">
                 {card.description}
               </p>
             </div>
