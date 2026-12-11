@@ -119,7 +119,7 @@ export function DiscoverFooterSection({
             dragSnapToOrigin
             dragTransition={DRAG_TRANSITION}
             whileTap={{ cursor: "grabbing", scale: 0.98 }}
-            className={`mt-10 cursor-grab select-none overflow-hidden rounded-[14px] bg-white min-[810px]:mt-12 ${
+            className={`smooth-corner mt-10 cursor-grab select-none overflow-hidden rounded-[24px] bg-white min-[810px]:mt-12 ${
               inverted
                 ? "border border-black/[0.08] shadow-[0_18px_46px_rgba(15,23,42,0.12)]"
                 : "shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
@@ -136,28 +136,20 @@ export function DiscoverFooterSection({
             />
           </motion.div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <a
               href={DUSEAT_LINKS.appStore}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex h-[42px] items-center gap-2 rounded-[12px] border px-4 text-[14px] font-medium transition-colors ${
-                inverted
-                  ? "border-black/10 bg-white text-[#111111] shadow-[0_2px_10px_rgba(15,23,42,0.05)] hover:bg-black/[0.04]"
-                  : "border-white/15 bg-white/[0.06] text-white hover:bg-white/[0.12]"
-              }`}
+              className="duseat-btn-primary h-[46px] gap-2.5 px-5 text-[14.5px]"
             >
               <Image
-                src={
-                  inverted
-                    ? "/svg/icon-appstore-dark.svg"
-                    : "/svg/icon-apple-white.svg"
-                }
+                src="/svg/icon-apple-white.svg"
                 alt=""
                 width={16}
                 height={18}
                 unoptimized
-                className="h-[15px] w-[14px] object-contain"
+                className="h-[16px] w-[14px] object-contain brightness-0"
               />
               <span>App Store</span>
             </a>
@@ -165,10 +157,10 @@ export function DiscoverFooterSection({
               href={DUSEAT_LINKS.googlePlay}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex h-[42px] items-center gap-2 rounded-[12px] border px-4 text-[14px] font-medium transition-colors ${
+              className={`smooth-corner inline-flex h-[46px] items-center gap-2.5 rounded-[14px] border px-5 text-[14.5px] font-semibold tracking-[-0.015em] transition-all duration-150 active:scale-[0.98] ${
                 inverted
-                  ? "border-black/10 bg-white text-[#111111] shadow-[0_2px_10px_rgba(15,23,42,0.05)] hover:bg-black/[0.04]"
-                  : "border-white/15 bg-white/[0.06] text-white hover:bg-white/[0.12]"
+                  ? "border-[#030A36]/12 bg-white text-[#030A36] shadow-[0_2px_10px_rgba(15,23,42,0.05)] hover:border-[#00C2CB]/55 hover:bg-[#F3FDFE]"
+                  : "border-white/15 bg-white/[0.08] text-white hover:border-[#00C2CB]/55 hover:bg-white/[0.14]"
               }`}
             >
               <Image
@@ -181,7 +173,7 @@ export function DiscoverFooterSection({
                 width={22}
                 height={22}
                 unoptimized
-                className="h-[15px] w-[15px] object-contain"
+                className="h-[16px] w-[16px] object-contain"
               />
               <span>Google Play</span>
             </a>

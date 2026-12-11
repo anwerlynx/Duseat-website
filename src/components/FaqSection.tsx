@@ -74,14 +74,14 @@ export function FaqSection({ canvasIsDark }: FaqSectionProps = {}) {
                 delay: idx * 0.04,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className={`overflow-hidden rounded-[22px] border transition-all duration-300 ${
+              className={`smooth-corner overflow-hidden rounded-[20px] border transition-all duration-300 ${
                 darkSurface
                   ? isOpen
                     ? "border-[#00C2CB]/45 bg-[#18181D] shadow-[0_12px_32px_rgba(0,194,203,0.1)]"
                     : "border-white/[0.08] bg-[#121215] hover:border-white/[0.16]"
                   : isOpen
                     ? "border-[#00C2CB]/35 bg-white shadow-[0_10px_30px_rgba(0,194,203,0.08)]"
-                    : "border-black/[0.03] bg-[#FAFAFA] hover:border-black/[0.08]"
+                    : "border-black/[0.04] bg-[#FAFAFA] hover:border-black/[0.08]"
               }`}
             >
               <button

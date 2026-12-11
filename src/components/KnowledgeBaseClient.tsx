@@ -142,28 +142,28 @@ export function KnowledgeBaseClient({
             <div className="flex items-center gap-1.5">
               <Link
                 href={DUSEAT_LINKS.kbInvestor}
-                className={`rounded-[8px] px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                className={`smooth-corner rounded-[12px] px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
                   isInvestor
                     ? isDarkTheme
-                      ? "bg-[#00C2CB] text-[#041214]"
-                      : "bg-[#111111] text-white"
+                      ? "bg-[#00C2CB] font-semibold text-[#030A36]"
+                      : "bg-[#030A36] font-semibold text-white"
                     : isDarkTheme
                       ? "text-white/60 hover:bg-[#1C1C22] hover:text-white"
-                      : "text-[#52525B] hover:bg-black/[0.04] hover:text-[#111111]"
+                      : "text-[#52525B] hover:bg-black/[0.04] hover:text-[#030A36]"
                 }`}
               >
                 Investor Guide
               </Link>
               <Link
                 href={DUSEAT_LINKS.kbAgent}
-                className={`rounded-[8px] px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                className={`smooth-corner rounded-[12px] px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
                   !isInvestor
                     ? isDarkTheme
-                      ? "bg-[#00C2CB] text-[#041214]"
-                      : "bg-[#111111] text-white"
+                      ? "bg-[#00C2CB] font-semibold text-[#030A36]"
+                      : "bg-[#030A36] font-semibold text-white"
                     : isDarkTheme
                       ? "text-white/60 hover:bg-[#1C1C22] hover:text-white"
-                      : "text-[#52525B] hover:bg-black/[0.04] hover:text-[#111111]"
+                      : "text-[#52525B] hover:bg-black/[0.04] hover:text-[#030A36]"
                 }`}
               >
                 Agent Guide
@@ -181,12 +181,12 @@ export function KnowledgeBaseClient({
               </p>
             </div>
 
-            {/* Quiet Rounded-[8px] Search Input */}
+            {/* Unified Smooth-Corner Search Input */}
             <div className="relative w-full min-[900px]:w-[300px]">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#71717A] dark:text-white/40"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#71717A] dark:text-white/40"
                 aria-hidden="true"
               >
                 <circle
@@ -213,11 +213,7 @@ export function KnowledgeBaseClient({
                     : "Search RERA, offers, Club..."
                 }
                 aria-label={`Search ${meta.heroTitle}`}
-                className={`h-[40px] w-full rounded-[8px] border pl-9 pr-8 text-[13.5px] font-medium transition-colors focus:border-[#00C2CB] focus:outline-none ${
-                  isDarkTheme
-                    ? "border-white/[0.1] bg-[#121215] text-white placeholder:text-white/35"
-                    : "border-black/[0.08] bg-white text-[#111111] placeholder:text-[#A1A1AA]"
-                }`}
+                className="duseat-input h-[44px] w-full pl-10 pr-8 text-[13.5px] font-medium"
               />
               {searchQuery && (
                 <button

@@ -569,7 +569,7 @@ export function LatestRequestsSection() {
     >
       {/* Centered Header */}
       <SmoothReveal className="flex flex-col items-center text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[13px] font-medium leading-none tracking-[-0.01em] text-[#595959] shadow-[0_2px_10px_rgba(0,0,0,0.03)] dark:border-white/[0.08] dark:bg-[#16161A] dark:text-white/75 dark:shadow-none">
+        <span className="duseat-eyebrow gap-2">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00C2CB] opacity-65" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00C2CB]" />
@@ -588,7 +588,7 @@ export function LatestRequestsSection() {
         </p>
       </SmoothReveal>
 
-      {/* Filter Pills + Prev / Next Arrows */}
+      {/* Filter Tabs + Prev / Next Arrows */}
       <div className="mt-10 flex w-full max-w-[1160px] flex-wrap items-center justify-between gap-4">
         <div
           role="tablist"
@@ -607,10 +607,10 @@ export function LatestRequestsSection() {
                   setActiveFilter(filter);
                   setSlideIndex(0);
                 }}
-                className={`cursor-pointer rounded-full px-4 py-2 text-[13px] font-medium tracking-[-0.01em] transition-all duration-200 ${
+                className={`smooth-corner cursor-pointer rounded-[12px] px-4 py-2 text-[13.5px] font-medium tracking-[-0.01em] transition-all duration-200 active:scale-[0.98] ${
                   isActive
-                    ? "bg-[#111113] text-white shadow-[0_4px_14px_rgba(0,0,0,0.14)] dark:bg-white dark:text-[#09090B]"
-                    : "border border-black/[0.06] bg-white text-[#636366] hover:border-black/[0.14] hover:text-[#111113] dark:border-white/[0.08] dark:bg-[#141418] dark:text-white/65 dark:hover:border-white/20 dark:hover:text-white"
+                    ? "bg-[#030A36] text-white shadow-[0_4px_14px_rgba(3,10,54,0.16)] dark:bg-[#00C2CB] dark:text-[#030A36]"
+                    : "border border-black/[0.07] bg-white text-[#52525B] hover:border-[#00C2CB]/45 hover:text-[#030A36] dark:border-white/[0.08] dark:bg-[#141418] dark:text-white/70 dark:hover:border-white/20 dark:hover:text-white"
                 }`}
               >
                 {filter}
@@ -625,9 +625,9 @@ export function LatestRequestsSection() {
             onClick={goPrev}
             disabled={!canPrev}
             aria-label="Previous requests"
-            className={`flex h-[40px] w-[40px] items-center justify-center rounded-full border transition-all ${
+            className={`smooth-corner flex h-[40px] w-[40px] items-center justify-center rounded-[12px] border transition-all ${
               canPrev
-                ? "cursor-pointer border-black/[0.08] bg-white text-[#111113] shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:border-[#111113] hover:bg-[#111113] hover:text-white active:scale-[0.94] dark:border-white/[0.1] dark:bg-[#141418] dark:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-[#09090B]"
+                ? "cursor-pointer border-black/[0.08] bg-white text-[#030A36] shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:border-[#030A36] hover:bg-[#030A36] hover:text-white active:scale-[0.94] dark:border-white/[0.1] dark:bg-[#141418] dark:text-white dark:hover:border-[#00C2CB] dark:hover:bg-[#00C2CB] dark:hover:text-[#030A36]"
                 : "cursor-not-allowed border-black/[0.05] bg-black/[0.02] text-black/20 dark:border-white/[0.06] dark:bg-white/[0.03] dark:text-white/20"
             }`}
           >
@@ -646,9 +646,9 @@ export function LatestRequestsSection() {
             onClick={goNext}
             disabled={!canNext}
             aria-label="Next requests"
-            className={`flex h-[40px] w-[40px] items-center justify-center rounded-full border transition-all ${
+            className={`smooth-corner flex h-[40px] w-[40px] items-center justify-center rounded-[12px] border transition-all ${
               canNext
-                ? "cursor-pointer border-black/[0.08] bg-white text-[#111113] shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:border-[#111113] hover:bg-[#111113] hover:text-white active:scale-[0.94] dark:border-white/[0.1] dark:bg-[#141418] dark:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-[#09090B]"
+                ? "cursor-pointer border-black/[0.08] bg-white text-[#030A36] shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:border-[#030A36] hover:bg-[#030A36] hover:text-white active:scale-[0.94] dark:border-white/[0.1] dark:bg-[#141418] dark:text-white dark:hover:border-[#00C2CB] dark:hover:bg-[#00C2CB] dark:hover:text-[#030A36]"
                 : "cursor-not-allowed border-black/[0.05] bg-black/[0.02] text-black/20 dark:border-white/[0.06] dark:bg-white/[0.03] dark:text-white/20"
             }`}
           >
@@ -700,7 +700,7 @@ export function LatestRequestsSection() {
                 ease: [0.16, 1, 0.3, 1],
               }}
               style={{ width: `${cardWidth}px` }}
-              className="group flex shrink-0 flex-col justify-between rounded-[26px] border border-black/[0.05] bg-[#F6F7F8] p-4 shadow-[0_2px_16px_rgba(0,0,0,0.03)] transition-all duration-300 hover:border-black/[0.1] hover:shadow-[0_14px_34px_rgba(0,0,0,0.06)] dark:border-white/[0.08] dark:bg-[#121215] dark:shadow-none dark:hover:border-white/[0.15] min-[810px]:p-6"
+              className="smooth-corner group flex shrink-0 flex-col justify-between rounded-[24px] border border-black/[0.05] bg-[#F6F7F8] p-4 shadow-[0_2px_16px_rgba(0,0,0,0.03)] transition-all duration-300 hover:border-black/[0.1] hover:shadow-[0_14px_34px_rgba(0,0,0,0.06)] dark:border-white/[0.08] dark:bg-[#121215] dark:shadow-none dark:hover:border-white/[0.15] min-[810px]:p-6"
             >
               <div>
                 {/* Exact Duseat App Card Header: Avatar + Top-Left Flag + Name/Verified/Online + Timestamp */}
@@ -840,18 +840,18 @@ export function LatestRequestsSection() {
                 </div>
               </div>
 
-              {/* Clean 2-Button Action Bar */}
+              {/* Unified Duseat 2-Button Action Bar */}
               <div className="mt-4 flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => setSelectedRequest(req)}
-                  className="flex h-[43px] flex-1 cursor-pointer items-center justify-center rounded-[13px] border-[1.5px] border-[#00A8B0] bg-white text-[14px] font-semibold tracking-[-0.01em] text-[#006B73] transition-colors hover:bg-[#EEFCFD] active:scale-[0.98] dark:border-[#00C2CB]/65 dark:bg-transparent dark:text-[#45E4EC] dark:hover:bg-[#00C2CB]/15"
+                  className="duseat-btn-outline h-[44px] flex-1 px-3 text-[14px]"
                 >
                   View details
                 </button>
                 <Link
                   href="/QR"
-                  className="flex h-[43px] flex-1 items-center justify-center rounded-[13px] bg-[#00C2CB] text-[14px] font-semibold tracking-[-0.01em] text-[#041214] transition-colors hover:bg-[#01CCD2] active:scale-[0.98]"
+                  className="duseat-btn-primary h-[44px] flex-1 px-3 text-[14px] !shadow-none"
                 >
                   Apply
                 </Link>
@@ -926,7 +926,7 @@ export function LatestRequestsSection() {
                   exit={{ opacity: 0, scale: 0.97, y: 10 }}
                   transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
                   onClick={(e) => e.stopPropagation()}
-                  className="flex max-h-[90vh] w-full max-w-[500px] flex-col overflow-hidden rounded-[28px] border border-black/[0.08] bg-white shadow-[0_28px_80px_rgba(0,0,0,0.32)] dark:border-white/[0.1] dark:bg-[#0E0E11] dark:shadow-[0_28px_80px_rgba(0,0,0,0.75)]"
+                  className="smooth-corner flex max-h-[90vh] w-full max-w-[500px] flex-col overflow-hidden rounded-[28px] border border-black/[0.08] bg-white shadow-[0_28px_80px_rgba(0,0,0,0.32)] dark:border-white/[0.1] dark:bg-[#0E0E11] dark:shadow-[0_28px_80px_rgba(0,0,0,0.75)]"
                 >
                   {/* Sticky App Top Bar */}
                   <div className="flex shrink-0 items-center justify-between border-b border-black/[0.06] bg-white px-4 py-3.5 dark:border-white/[0.07] dark:bg-[#0E0E11] min-[600px]:px-5">
@@ -1426,7 +1426,7 @@ export function LatestRequestsSection() {
                   <div className="flex shrink-0 items-center gap-2.5 border-t border-black/[0.06] bg-white px-4 py-3.5 dark:border-white/[0.07] dark:bg-[#0E0E11] min-[600px]:px-5">
                     <Link
                       href="/QR"
-                      className="flex h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-[#00C2CB] px-5 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#00B0B8] active:scale-[0.98]"
+                      className="duseat-btn-primary h-[46px] flex-1 gap-2 px-5 text-[14.5px] !shadow-none"
                     >
                       <span>Send offer to investor</span>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -1448,10 +1448,10 @@ export function LatestRequestsSection() {
                           ? "Remove bookmark"
                           : "Bookmark request"
                       }
-                      className={`flex h-[46px] w-[46px] shrink-0 cursor-pointer items-center justify-center rounded-[14px] border-[1.5px] transition-colors active:scale-[0.96] ${
+                      className={`smooth-corner flex h-[46px] w-[46px] shrink-0 cursor-pointer items-center justify-center rounded-[14px] border transition-colors active:scale-[0.96] ${
                         savedIds[selectedRequest.id]
-                          ? "border-[#00C2CB] bg-[#00C2CB] text-white"
-                          : "border-[#00C2CB]/55 bg-white text-[#00A5B0] hover:bg-[#EEFCFD] dark:bg-transparent dark:text-[#45E4EC] dark:hover:bg-[#00C2CB]/15"
+                          ? "border-[#00C2CB] bg-[#00C2CB] text-[#030A36]"
+                          : "border-black/[0.12] bg-white text-[#030A36] hover:border-[#00C2CB]/55 hover:bg-[#F3FDFE] dark:border-white/[0.14] dark:bg-[#141418] dark:text-white dark:hover:border-[#00C2CB]/55"
                       }`}
                     >
                       <svg

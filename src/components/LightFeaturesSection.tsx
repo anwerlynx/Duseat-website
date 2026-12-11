@@ -125,7 +125,7 @@ function PlandexControlRow({
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.16 }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        className={`relative flex h-[350px] w-full max-w-[400px] shrink-0 items-start justify-center overflow-hidden rounded-[36px] bg-[linear-gradient(155deg,#E2FAFB_0%,#A9EFF2_48%,#54DCE2_100%)] dark:bg-[linear-gradient(155deg,#0D262B_0%,#09181D_52%,#061015_100%)] dark:ring-1 dark:ring-[#01CCD2]/20 min-[810px]:h-[400px] min-[810px]:w-[400px] min-[810px]:rounded-[40px] ${
+        className={`smooth-corner relative flex h-[350px] w-full max-w-[400px] shrink-0 items-start justify-center overflow-hidden rounded-[30px] bg-[linear-gradient(155deg,#E2FAFB_0%,#A9EFF2_48%,#54DCE2_100%)] dark:bg-[linear-gradient(155deg,#0D262B_0%,#09181D_52%,#061015_100%)] dark:ring-1 dark:ring-[#01CCD2]/20 min-[810px]:h-[400px] min-[810px]:w-[400px] min-[810px]:rounded-[30px] ${
           imageOnLeft ? "min-[900px]:order-1" : "min-[900px]:order-2"
         }`}
       >
@@ -202,11 +202,9 @@ export function LightFeaturesSection() {
       aria-label="Duseat Club Features"
       className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-col items-center px-5 py-[84px] min-[810px]:px-10 min-[810px]:py-[100px]"
     >
-      {/* Plandex Exact Header (Pill + Two-Tone H2) */}
+      {/* Plandex Exact Header (Unified Pill + Two-Tone H2) */}
       <SmoothReveal className="flex flex-col items-center text-center">
-        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#595959] dark:border-white/10 dark:bg-[#16161A] dark:text-white/70">
-          Duseat Club
-        </span>
+        <span className="duseat-eyebrow">Duseat Club</span>
         <h2 className="mt-5 text-[32px] font-semibold leading-[1.2] tracking-[-0.03em] min-[810px]:text-[36px]">
           <span className="block text-black dark:text-white">Put the power</span>
           <span className="block text-[#595959] dark:text-white/50">in your hands</span>

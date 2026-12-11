@@ -86,7 +86,7 @@ export default function QRPage() {
           dragSnapToOrigin
           dragTransition={DRAG_TRANSITION}
           whileTap={{ cursor: "grabbing" }}
-          className="mt-10 cursor-grab select-none overflow-hidden rounded-[12px] bg-white shadow-[0_8px_28px_rgba(0,0,0,0.06)]"
+          className="smooth-corner mt-10 cursor-grab select-none overflow-hidden rounded-[24px] bg-white shadow-[0_12px_36px_rgba(0,0,0,0.08)]"
         >
           <Image
             src="/images/qr-code.png"
@@ -110,7 +110,7 @@ export default function QRPage() {
             href={DUSEAT_LINKS.appStore}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-[46px] items-center gap-2.5 rounded-[14px] bg-black px-5 text-[15px] font-medium text-white transition-colors hover:bg-black/85 dark:bg-white dark:text-[#09090B] dark:hover:bg-white/90"
+            className="duseat-btn-primary h-[48px] gap-2.5 px-5 text-[15px]"
           >
             <Image
               src="/svg/icon-apple-white.svg"
@@ -118,7 +118,7 @@ export default function QRPage() {
               width={16}
               height={18}
               unoptimized
-              className="h-[16px] w-[14px] dark:invert"
+              className="h-[16px] w-[14px] brightness-0"
             />
             <span>App Store</span>
           </a>
@@ -126,7 +126,7 @@ export default function QRPage() {
             href={DUSEAT_LINKS.googlePlay}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-[46px] items-center gap-2.5 rounded-[14px] bg-[#00C2CB] px-5 text-[15px] font-medium text-white transition-colors hover:bg-[#00B1B9]"
+            className="duseat-btn-secondary h-[48px] gap-2.5 px-5 text-[15px]"
           >
             <Image
               src="/svg/icon-play-white.svg"
@@ -134,7 +134,7 @@ export default function QRPage() {
               width={22}
               height={22}
               unoptimized
-              className="h-[16px] w-[16px]"
+              className="h-[16px] w-[16px] dark:brightness-0"
             />
             <span>Google Play</span>
           </a>

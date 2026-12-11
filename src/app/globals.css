@@ -18,11 +18,192 @@
   --color-surface-white: #ffffff;
   --color-mosaic-tile: #121212;
   --color-star: #ffc700;
+  --radius-btn: 14px;
+  --radius-btn-sm: 12px;
+  --radius-input: 14px;
+  --radius-card-sm: 18px;
+  --radius-card: 24px;
+  --radius-card-lg: 30px;
   color-scheme: light;
 }
 
 html.dark {
   color-scheme: dark;
+}
+
+/* Progressive Apple/iOS-style continuous superellipse smooth corners (safe fallback to border-radius) */
+@supports (corner-shape: superellipse(1.4)) {
+  .smooth-corner,
+  .duseat-btn-primary,
+  .duseat-btn-secondary,
+  .duseat-btn-outline,
+  .duseat-input {
+    corner-shape: superellipse(1.4);
+  }
+}
+
+/* ==========================================================================
+   DUSEAT UNIFIED DESIGN SYSTEM PRIMITIVES
+   One canonical button, input, and eyebrow grammar across Home + All Subpages
+   ========================================================================== */
+
+.duseat-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-btn);
+  background-color: #00c2cb;
+  color: #030a36;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  box-shadow: 0 6px 18px rgba(0, 194, 203, 0.22);
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  cursor: pointer;
+}
+
+.duseat-btn-primary:hover {
+  background-color: #01ccd2;
+  box-shadow: 0 8px 22px rgba(0, 194, 203, 0.3);
+}
+
+.duseat-btn-primary:active {
+  background-color: #00a7af;
+  transform: scale(0.98);
+}
+
+.duseat-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-btn);
+  background-color: #030a36;
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  cursor: pointer;
+}
+
+.duseat-btn-secondary:hover {
+  background-color: #0a164f;
+}
+
+.duseat-btn-secondary:active {
+  transform: scale(0.98);
+}
+
+html.dark .duseat-btn-secondary {
+  background-color: #ffffff;
+  color: #030a36;
+}
+
+html.dark .duseat-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.duseat-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-btn);
+  border: 1px solid rgba(3, 10, 54, 0.12);
+  background-color: #ffffff;
+  color: #030a36;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  transition:
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  cursor: pointer;
+}
+
+.duseat-btn-outline:hover {
+  border-color: rgba(0, 194, 203, 0.55);
+  background-color: #f3fdfe;
+}
+
+.duseat-btn-outline:active {
+  transform: scale(0.98);
+}
+
+html.dark .duseat-btn-outline {
+  border-color: rgba(255, 255, 255, 0.14);
+  background-color: #141418;
+  color: #ffffff;
+}
+
+html.dark .duseat-btn-outline:hover {
+  border-color: rgba(0, 194, 203, 0.55);
+  background-color: #1a1b22;
+}
+
+.duseat-input {
+  border-radius: var(--radius-input);
+  border: 1px solid rgba(3, 10, 54, 0.1);
+  background-color: #ffffff;
+  color: #111111;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.duseat-input::placeholder {
+  color: #71717a;
+}
+
+.duseat-input:focus {
+  outline: none;
+  border-color: #00c2cb;
+  box-shadow: 0 0 0 3px rgba(0, 194, 203, 0.16);
+}
+
+html.dark .duseat-input {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: #141418;
+  color: #ffffff;
+}
+
+html.dark .duseat-input::placeholder {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+html.dark .duseat-input:focus {
+  border-color: #00c2cb;
+  background-color: #181920;
+  box-shadow: 0 0 0 3px rgba(0, 194, 203, 0.2);
+}
+
+.duseat-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(3, 10, 54, 0.08);
+  background-color: #ffffff;
+  padding: 4px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #52525b;
+}
+
+html.dark .duseat-eyebrow {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: #141418;
+  color: rgba(255, 255, 255, 0.76);
 }
 
 html,

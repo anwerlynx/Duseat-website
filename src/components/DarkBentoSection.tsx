@@ -30,7 +30,7 @@ export function DarkBentoSection({ inverted = false }: DarkBentoSectionProps) {
       <div className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col gap-6">
         {/* Card 1: Full-width 1040x500 Card + Right-Tilted Deal Confirmation Phone */}
         <article
-          className={`${cardSurface} relative flex min-h-[540px] w-full flex-col justify-between overflow-hidden rounded-[24px] px-7 pt-10 transition-colors duration-300 min-[810px]:h-[500px] min-[810px]:min-h-0 min-[810px]:flex-row min-[810px]:items-center min-[810px]:px-16 min-[810px]:pt-0`}
+          className={`${cardSurface} smooth-corner relative flex min-h-[540px] w-full flex-col justify-between overflow-hidden rounded-[24px] px-7 pt-10 transition-colors duration-300 min-[810px]:h-[500px] min-[810px]:min-h-0 min-[810px]:flex-row min-[810px]:items-center min-[810px]:px-16 min-[810px]:pt-0`}
         >
           <div className="relative z-10 max-w-[430px]">
             <h3
@@ -85,7 +85,7 @@ export function DarkBentoSection({ inverted = false }: DarkBentoSectionProps) {
         <div className="grid grid-cols-1 gap-6 min-[810px]:grid-cols-2">
           {/* Card 2 (508x564): Authentic Duseat App Offers (17) Sheet Showcase */}
           <article
-            className={`${cardSurface} group relative flex flex-col justify-between overflow-hidden rounded-[24px] px-7 pb-0 pt-10 transition-colors duration-300 min-[810px]:h-[564px] min-[810px]:px-12 min-[810px]:pt-12`}
+            className={`${cardSurface} smooth-corner group relative flex flex-col justify-between overflow-hidden rounded-[24px] px-7 pb-0 pt-10 transition-colors duration-300 min-[810px]:h-[564px] min-[810px]:px-12 min-[810px]:pt-12`}
           >
             <p
               className={`relative z-20 text-[20px] font-semibold leading-[1.24] tracking-[-0.03em] min-[810px]:text-[23px] ${
@@ -131,7 +131,7 @@ export function DarkBentoSection({ inverted = false }: DarkBentoSectionProps) {
           {/* Right Stacked Column: Card 3 (368px) + Card 4 (172px) */}
           <div className="flex flex-col gap-6">
             {/* Card 3: Solid Brand Teal Card (#00C2CB) */}
-            <article className="relative flex min-h-[260px] flex-col justify-center overflow-hidden rounded-[24px] bg-[#00C2CB] px-7 py-10 shadow-[0_14px_34px_rgba(0,194,203,0.22)] min-[810px]:h-[368px] min-[810px]:px-14">
+            <article className="smooth-corner relative flex min-h-[260px] flex-col justify-center overflow-hidden rounded-[24px] bg-[#00C2CB] px-7 py-10 shadow-[0_14px_34px_rgba(0,194,203,0.22)] min-[810px]:h-[368px] min-[810px]:px-14">
               <h3 className="max-w-[390px] text-[36px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#030A36]/75 min-[810px]:text-[44px] min-[1200px]:text-[50px]">
                 Designed for{" "}
                 <span className="text-[#030A36]">smart control</span> of your UAE
@@ -141,7 +141,7 @@ export function DarkBentoSection({ inverted = false }: DarkBentoSectionProps) {
 
             {/* Card 4: Close Chats Anytime */}
             <article
-              className={`${cardSurface} relative flex min-h-[150px] flex-col justify-center overflow-hidden rounded-[24px] px-7 py-10 transition-colors duration-300 min-[810px]:h-[172px] min-[810px]:px-10 min-[810px]:py-12`}
+              className={`${cardSurface} smooth-corner relative flex min-h-[150px] flex-col justify-center overflow-hidden rounded-[24px] px-7 py-10 transition-colors duration-300 min-[810px]:h-[172px] min-[810px]:px-10 min-[810px]:py-12`}
             >
               <h3
                 className={`text-[22px] font-semibold leading-[1.2] tracking-[-0.03em] min-[810px]:text-[28px] min-[1200px]:text-[32px] ${

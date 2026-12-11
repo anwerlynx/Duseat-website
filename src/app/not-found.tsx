@@ -17,7 +17,7 @@ export default function NotFound() {
 
         <Link
           href="/"
-          className="mt-7 inline-flex h-[44px] items-center justify-center rounded-[12px] border border-white/20 bg-transparent px-6 text-[16px] font-medium leading-[1.2] tracking-[-0.04em] text-white/90 transition-colors duration-150 hover:text-white/60"
+          className="duseat-btn-primary mt-7 h-[46px] px-6 text-[15px]"
         >
           Go Home
         </Link>

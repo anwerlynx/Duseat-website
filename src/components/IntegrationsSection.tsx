@@ -160,10 +160,10 @@ function OrbitFeatureCard({
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.16 }}
       transition={{ duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] }}
-      className={`group flex flex-col justify-between rounded-[14px] border border-black/[0.06] bg-white p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#00C2CB]/45 hover:shadow-[0_10px_28px_rgba(0,0,0,0.04)] dark:border-white/[0.08] dark:bg-[#121215] dark:hover:border-[#00C2CB]/35 ${className}`}
+      className={`smooth-corner group flex flex-col justify-between rounded-[18px] border border-black/[0.06] bg-white p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#00C2CB]/45 hover:shadow-[0_10px_28px_rgba(0,0,0,0.04)] dark:border-white/[0.08] dark:bg-[#121215] dark:hover:border-[#00C2CB]/35 ${className}`}
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#F4F5F7] text-[#00A8B0] transition-colors group-hover:bg-[#00C2CB]/12 dark:bg-[#1A1A20] dark:text-[#01CCD2] dark:group-hover:bg-[#00C2CB]/15">
+        <span className="smooth-corner flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#F4F5F7] text-[#00A8B0] transition-colors group-hover:bg-[#00C2CB]/12 dark:bg-[#1A1A20] dark:text-[#01CCD2] dark:group-hover:bg-[#00C2CB]/15">
           <UnifiedOrbitIcon kind={item.icon} />
         </span>
         <span className="text-[12px] font-semibold tabular-nums tracking-[0.04em] text-[#5E6470] dark:text-white/50">
@@ -212,9 +212,7 @@ export function IntegrationsSection() {
       <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center px-5 min-[810px]:px-10">
         {/* Unified Editorial Header */}
         <SmoothReveal className="flex flex-col items-center text-center">
-          <span className="inline-flex items-center justify-center rounded-[8px] border border-black/[0.06] bg-white px-3 py-1 text-[12.5px] font-medium leading-[1.35] tracking-[-0.01em] text-[#52525B] dark:border-white/[0.08] dark:bg-[#121215] dark:text-white/70">
-            Global Investors
-          </span>
+          <span className="duseat-eyebrow">Global Investors</span>
           <h2 className="mt-4 max-w-[460px] text-[32px] font-semibold leading-[1.12] tracking-[-0.035em] min-[810px]:text-[40px]">
             <span className="block text-[#111111] dark:text-white">
               Built for global

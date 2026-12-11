@@ -86,11 +86,9 @@ export function HowItWorksSection() {
       aria-label="How Duseat Makes Investing Simple"
       className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col items-center px-5 py-[84px] min-[810px]:px-10 min-[810px]:py-[100px]"
     >
-      {/* Reference Header (Pill + Two-Tone Heading) */}
+      {/* Reference Header (Unified Pill + Two-Tone Heading) */}
       <SmoothReveal className="flex flex-col items-center text-center">
-        <span className="inline-flex items-center justify-center rounded-full border border-black/[0.06] bg-white px-3 py-1 text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#595959] dark:border-white/10 dark:bg-[#16161A] dark:text-white/70">
-          How It Works
-        </span>
+        <span className="duseat-eyebrow">How It Works</span>
 
         <h2 className="mt-5 max-w-[520px] text-[32px] font-semibold leading-[1.2] tracking-[-0.03em] min-[810px]:text-[36px]">
           <span className="block text-black dark:text-white">How Duseat makes</span>
@@ -169,7 +167,7 @@ export function HowItWorksSection() {
                 delay: (index % 2) * 0.06,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="group relative flex h-[448px] w-full flex-col items-center overflow-hidden rounded-[30px] border border-black/[0.04] bg-[#FAFAFA] transition-colors duration-300 dark:border-white/[0.07] dark:bg-[#121215] min-[810px]:h-[462px]"
+              className="smooth-corner group relative flex h-[448px] w-full flex-col items-center overflow-hidden rounded-[30px] border border-black/[0.04] bg-[#FAFAFA] transition-colors duration-300 dark:border-white/[0.07] dark:bg-[#121215] min-[810px]:h-[462px]"
             >
               {isPhoneTop ? (
                 <>

@@ -34,10 +34,8 @@ export function RollingPillButton({
     </span>
   );
 
-  const baseClass = `group inline-flex items-center justify-center rounded-full font-medium transition-all duration-300 active:scale-[0.98] ${
-    inverted
-      ? "bg-[#00C2CB] text-white shadow-[0_6px_22px_rgba(0,194,203,0.32)] hover:bg-[#00B1B9]"
-      : "bg-[#131515] text-white shadow-[0_4px_10px_rgba(19,21,21,0.35),0_10px_32px_rgba(19,21,21,0.28)] hover:bg-black"
+  const baseClass = `group ${
+    inverted ? "duseat-btn-secondary" : "duseat-btn-primary"
   } ${className}`;
 
   if (href) {
@@ -86,10 +84,10 @@ export function HabitlineFooter() {
       }`}
     >
       <FloatingCloudAccent variant="footer-mist" darkFooter={isDarkTheme} />
-      <div className="relative z-20 mx-auto w-full max-w-[1220px] px-5 pb-[32px] pt-[72px] min-[810px]:px-10 min-[810px]:pt-[84px]">
+      <div className="relative z-20 mx-auto w-full max-w-[1220px] px-5 pb-[88px] pt-[72px] min-[810px]:px-10 min-[810px]:pb-[36px] min-[810px]:pt-[84px]">
         {/* Top Row: Left Brand + Newsletter Form | Right 3 Structured Link Columns */}
         <div className="flex flex-col justify-between gap-12 min-[980px]:flex-row min-[980px]:gap-16">
-          {/* Left Newsletter Column (Exact Habitline Proportions) */}
+          {/* Left Newsletter Column (Unified Duseat App Controls) */}
           <div className="flex w-full max-w-[480px] flex-col">
             <Link
               href="/"
@@ -125,7 +123,7 @@ export function HabitlineFooter() {
               No spam. Weekly Dubai ROI data &amp; verified agent insights.
             </p>
 
-            {/* Exact Habitline Single-Row Pill Input + Rolling Subscribe Pill */}
+            {/* Unified Duseat Smooth-Corner Input + Official Duseat Primary Subscribe Button */}
             <form
               onSubmit={handleSubmit}
               className="mt-5 flex w-full flex-col gap-2.5 min-[360px]:flex-row min-[360px]:items-center"
@@ -143,22 +141,17 @@ export function HabitlineFooter() {
                   if (subscribed) setSubscribed(false);
                 }}
                 placeholder="Enter email address"
-                className={`h-[46px] w-full min-w-0 flex-1 rounded-full px-5 text-[14px] transition-all focus:outline-none focus:ring-2 min-[810px]:h-[50px] min-[810px]:px-6 min-[810px]:text-[15px] ${
-                  isDarkTheme
-                    ? "border border-white/10 bg-[#141418] text-white placeholder:text-white/40 focus:border-[#00C2CB]/45 focus:bg-[#1B1B20] focus:ring-[#00C2CB]/25"
-                    : "bg-[#EFEFF1] text-[#131515] placeholder:text-[#8E9191] focus:bg-[#E8E9EC] focus:ring-[#131515]/15"
-                }`}
+                className="duseat-input h-[48px] w-full min-w-0 flex-1 px-4 text-[14.5px] min-[810px]:h-[50px] min-[810px]:px-5 min-[810px]:text-[15px]"
               />
               <RollingPillButton
                 type="submit"
-                inverted={isDarkTheme}
                 label={subscribed ? "Subscribed" : "Subscribe"}
-                className="h-[46px] shrink-0 cursor-pointer px-6 text-[14px] min-[810px]:h-[50px] min-[810px]:px-7 min-[810px]:text-[15px]"
+                className="h-[48px] shrink-0 px-6 text-[14.5px] min-[810px]:h-[50px] min-[810px]:px-7 min-[810px]:text-[15px]"
               />
             </form>
 
             {subscribed && (
-              <p className="mt-3 text-[13px] font-medium text-[#00C2CB]">
+              <p className="mt-3 text-[13px] font-medium text-[#008C94] dark:text-[#01CCD2]">
                 You&apos;re subscribed to Duseat UAE market briefings.
               </p>
             )}
@@ -202,13 +195,7 @@ export function HabitlineFooter() {
                           <Link href={item.href} className={linkClass}>
                             <span>{item.label}</span>
                             {isNewBadge && (
-                              <span
-                                className={`inline-flex items-center rounded-full px-2 py-[2px] text-[11px] font-semibold leading-none ${
-                                  isDarkTheme
-                                    ? "bg-[#00C2CB] text-[#041214]"
-                                    : "bg-[#131515] text-white"
-                                }`}
-                              >
+                              <span className="inline-flex items-center rounded-full bg-[#00C2CB]/15 px-2 py-[2px] text-[11px] font-semibold leading-none text-[#00747B] dark:bg-[#00C2CB]/20 dark:text-[#01CCD2]">
                                 New
                               </span>
                             )}
@@ -289,10 +276,10 @@ export function HabitlineFooter() {
                 target={social.external ? "_blank" : undefined}
                 rel={social.external ? "noopener noreferrer" : undefined}
                 aria-label={social.label}
-                className={`flex h-[38px] w-[38px] items-center justify-center rounded-full transition-all duration-200 ${
+                className={`smooth-corner flex h-[38px] w-[38px] items-center justify-center rounded-[12px] transition-all duration-200 active:scale-[0.96] ${
                   isDarkTheme
-                    ? "bg-white/[0.08] text-white/75 hover:bg-white hover:text-[#070709]"
-                    : "bg-[#F2F2F4] text-[#494D4D] hover:bg-[#131515] hover:text-white"
+                    ? "bg-white/[0.08] text-white/75 hover:bg-[#00C2CB] hover:text-[#030A36]"
+                    : "bg-[#F2F2F4] text-[#494D4D] hover:bg-[#030A36] hover:text-white"
                 }`}
               >
                 {social.icon}
@@ -301,10 +288,10 @@ export function HabitlineFooter() {
             <Link
               href="/QR"
               aria-label="Scan Duseat QR Code"
-              className={`flex h-[38px] w-[38px] items-center justify-center rounded-full transition-all duration-200 ${
+              className={`smooth-corner flex h-[38px] w-[38px] items-center justify-center rounded-[12px] transition-all duration-200 active:scale-[0.96] ${
                 isDarkTheme
-                  ? "bg-white/[0.08] text-white/75 hover:bg-white hover:text-[#070709]"
-                  : "bg-[#F2F2F4] text-[#494D4D] hover:bg-[#131515] hover:text-white"
+                  ? "bg-white/[0.08] text-white/75 hover:bg-[#00C2CB] hover:text-[#030A36]"
+                  : "bg-[#F2F2F4] text-[#494D4D] hover:bg-[#030A36] hover:text-white"
               }`}
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">

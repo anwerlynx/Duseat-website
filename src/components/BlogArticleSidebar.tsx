@@ -25,8 +25,8 @@ export function BlogArticleSidebar({
   const { isDarkTheme } = useTheme();
 
   const cardClass = isDarkTheme
-    ? "rounded-[12px] border border-white/[0.08] bg-[#121215] p-6"
-    : "rounded-[12px] border border-black/[0.06] bg-white p-6";
+    ? "smooth-corner rounded-[18px] border border-white/[0.08] bg-[#121215] p-6"
+    : "smooth-corner rounded-[18px] border border-black/[0.06] bg-white p-6";
 
   return (
     <div className="flex flex-col gap-4">
@@ -100,7 +100,7 @@ export function BlogArticleSidebar({
               <Link
                 key={category}
                 href={`/blog?category=${encodeURIComponent(category)}`}
-                className={`group flex items-center justify-between rounded-[8px] px-3 py-2.5 text-[13.5px] font-medium tracking-[-0.015em] transition-colors ${
+                className={`smooth-corner group flex items-center justify-between rounded-[12px] px-3 py-2.5 text-[13.5px] font-medium tracking-[-0.015em] transition-colors ${
                   isCurrent
                     ? isDarkTheme
                       ? "bg-[#00C2CB]/15 text-[#01CCD2]"
@@ -128,21 +128,13 @@ export function BlogArticleSidebar({
         <div className="mt-3 grid grid-cols-2 gap-1.5 border-t border-black/[0.06] pt-3 dark:border-white/[0.08]">
           <Link
             href={DUSEAT_LINKS.developerList}
-            className={`rounded-[8px] border px-3 py-2 text-center text-[12.5px] font-medium transition-colors ${
-              isDarkTheme
-                ? "border-white/[0.08] text-white/70 hover:border-white/20 hover:text-white"
-                : "border-black/[0.07] text-[#3F3F46] hover:border-black/20 hover:text-[#111111]"
-            }`}
+            className="duseat-btn-outline h-[36px] !rounded-[12px] px-3 text-center text-[12.5px]"
           >
             UAE Developers
           </Link>
           <Link
             href={DUSEAT_LINKS.globalInvestor}
-            className={`rounded-[8px] border px-3 py-2 text-center text-[12.5px] font-medium transition-colors ${
-              isDarkTheme
-                ? "border-white/[0.08] text-white/70 hover:border-white/20 hover:text-white"
-                : "border-black/[0.07] text-[#3F3F46] hover:border-black/20 hover:text-[#111111]"
-            }`}
+            className="duseat-btn-outline h-[36px] !rounded-[12px] px-3 text-center text-[12.5px]"
           >
             Global Hub
           </Link>
@@ -167,7 +159,7 @@ export function BlogArticleSidebar({
                 href={`/blog/${item.slug}`}
                 className="group flex items-start gap-3"
               >
-                <div className="relative h-[58px] w-[58px] shrink-0 overflow-hidden rounded-[8px] bg-[#ECECEE] dark:bg-[#1A1A20]">
+                <div className="smooth-corner relative h-[58px] w-[58px] shrink-0 overflow-hidden rounded-[12px] bg-[#ECECEE] dark:bg-[#1A1A20]">
                   <Image
                     src={item.coverSrc}
                     alt={item.coverAlt}
@@ -199,12 +191,12 @@ export function BlogArticleSidebar({
         </div>
       )}
 
-      {/* 4. High-Contrast Duseat App CTA Card (Kendi Sidebar Slot 4) */}
+      {/* 4. High-Contrast Duseat App CTA Card */}
       <div
-        className={`rounded-[12px] border p-6 ${
+        className={`smooth-corner rounded-[18px] border p-6 ${
           isDarkTheme
             ? "border-white/[0.1] bg-[#16171C] text-white"
-            : "border-black/[0.08] bg-[#111114] text-white"
+            : "border-black/[0.08] bg-[#030A36] text-white"
         }`}
       >
         <p className="text-[11.5px] font-semibold uppercase tracking-[0.07em] text-[#01CCD2]">
@@ -219,7 +211,7 @@ export function BlogArticleSidebar({
         </p>
         <Link
           href="/QR"
-          className="mt-5 inline-flex h-[42px] w-full items-center justify-center gap-2 rounded-[8px] bg-[#00C2CB] px-4 text-[14px] font-semibold tracking-[-0.015em] text-[#041214] transition-colors hover:bg-[#01CCD2] active:scale-[0.98]"
+          className="duseat-btn-primary mt-5 h-[44px] w-full gap-2 px-4 text-[14px]"
         >
           <span>Download Duseat</span>
           <span aria-hidden="true">&rarr;</span>

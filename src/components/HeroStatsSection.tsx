@@ -55,7 +55,7 @@ function StorePill({ href, iconSrc, label, rating }: StorePillProps) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex h-[52px] w-full max-w-[300px] items-center justify-between rounded-full border border-black/10 bg-transparent px-4 py-2.5 transition-colors duration-150 hover:border-black/15 hover:bg-black/[0.03] active:bg-black/[0.02] dark:border-white/15 dark:bg-white/[0.04] dark:hover:border-white/25 dark:hover:bg-white/[0.08] min-[810px]:w-[220px] min-[1200px]:w-[260px] min-[1440px]:w-[300px]"
+      className="smooth-corner group flex h-[52px] w-full max-w-[300px] items-center justify-between rounded-[14px] border border-black/10 bg-white/80 px-4 py-2.5 transition-all duration-150 hover:border-[#00C2CB]/55 hover:bg-[#F3FDFE] active:scale-[0.98] dark:border-white/15 dark:bg-white/[0.04] dark:hover:border-[#00C2CB]/55 dark:hover:bg-white/[0.08] min-[810px]:w-[220px] min-[1200px]:w-[260px] min-[1440px]:w-[300px]"
     >
       <span className="flex items-center gap-2.5">
         <Image

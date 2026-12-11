@@ -159,12 +159,12 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
         {/* Kendi-Exact 2-Column Article Body + Sticky 340px Sidebar */}
         <div className="mt-8 grid grid-cols-1 gap-8 min-[1040px]:grid-cols-[minmax(0,1fr)_340px] min-[1040px]:items-start min-[1040px]:gap-10">
           {/* Left Main Prose Card */}
-          <div className="rounded-[12px] border border-black/[0.06] bg-white p-6 dark:border-white/[0.08] dark:bg-[#121215] min-[810px]:p-9">
+          <div className="smooth-corner rounded-[20px] border border-black/[0.06] bg-white p-6 dark:border-white/[0.08] dark:bg-[#121215] min-[810px]:p-9">
             {/* Top Category Pill + Date + Read Time Row */}
             <div className="flex flex-wrap items-center gap-3 border-b border-black/[0.07] pb-6 dark:border-white/[0.08]">
               <Link
                 href={`/blog?category=${encodeURIComponent(article.category)}`}
-                className="inline-flex items-center rounded-[6px] bg-[#00C2CB] px-3 py-1.5 text-[12.5px] font-semibold leading-none tracking-[-0.015em] text-[#041214] transition-colors hover:bg-[#01CCD2]"
+                className="smooth-corner inline-flex items-center rounded-[10px] bg-[#00C2CB] px-3 py-1.5 text-[12.5px] font-semibold leading-none tracking-[-0.015em] text-[#030A36] transition-colors hover:bg-[#01CCD2]"
               >
                 {article.category}
               </Link>
@@ -320,14 +320,14 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
             </h2>
             <Link
               href="/blog"
-              className="inline-flex h-[40px] items-center gap-1.5 rounded-[8px] border border-black/[0.1] px-4 text-[13.5px] font-medium text-[#111111] transition-colors hover:border-black/25 dark:border-white/[0.12] dark:text-white dark:hover:border-white/25"
+              className="duseat-btn-outline h-[42px] gap-1.5 px-4 text-[13.5px]"
             >
               <span>All Articles</span>
               <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 gap-[12px] min-[720px]:grid-cols-2 min-[1060px]:grid-cols-3">
+          <div className="mt-7 grid grid-cols-1 gap-[14px] min-[720px]:grid-cols-2 min-[1060px]:grid-cols-3">
             {relatedArticles.map((rel) => (
               <KendiArticleCard key={rel.slug} article={rel} />
             ))}

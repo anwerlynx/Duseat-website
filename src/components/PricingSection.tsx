@@ -68,7 +68,7 @@ export function PricingSection() {
                 ease: [0.22, 1, 0.36, 1],
               }}
               whileHover={{ y: -4, transition: CARD_SPRING }}
-              className={`relative flex flex-col overflow-hidden rounded-[32px] p-0 transition-colors duration-300 ${
+              className={`smooth-corner relative flex flex-col overflow-hidden rounded-[30px] p-0 transition-colors duration-300 ${
                 plan.highlighted
                   ? "bg-white shadow-[0_14px_40px_rgba(0,194,203,0.16)] ring-1 ring-[#00C2CB]/30 dark:bg-[#121215] dark:shadow-[0_18px_44px_rgba(0,194,203,0.14)] dark:ring-[#00C2CB]/45"
                   : "bg-[#F5F5F5] ring-1 ring-black/[0.04] dark:bg-[#111114] dark:ring-white/[0.08]"
@@ -106,7 +106,7 @@ export function PricingSection() {
 
               {/* Chrom Inner Rounded Card */}
               <div
-                className={`relative z-10 flex flex-1 flex-col justify-between rounded-[32px] p-3 transition-colors duration-300 ${
+                className={`smooth-corner relative z-10 flex flex-1 flex-col justify-between rounded-[30px] p-3 transition-colors duration-300 ${
                   plan.highlighted
                     ? "bg-white/90 dark:bg-[#17171B]/95"
                     : "bg-white dark:bg-[#16161A]"
@@ -118,9 +118,9 @@ export function PricingSection() {
                     {plan.description}
                   </p>
 
-                  {/* Chrom Recessed Price + Pill CTA Box */}
+                  {/* Chrom Recessed Price + Unified Smooth-Corner CTA Box */}
                   <div
-                    className={`rounded-[24px] p-4 transition-colors duration-300 ${
+                    className={`smooth-corner rounded-[22px] p-4 transition-colors duration-300 ${
                       plan.highlighted
                         ? "border border-black/[0.05] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] dark:border-white/[0.08] dark:bg-[#0D0D10]"
                         : "bg-[#F5F5F5] dark:bg-[#0D0D10]"
@@ -141,10 +141,10 @@ export function PricingSection() {
 
                     <Link
                       href="/QR"
-                      className={`mt-5 inline-flex h-[48px] w-full items-center justify-center rounded-full text-[15px] font-semibold tracking-[-0.02em] transition-all duration-150 active:scale-[0.98] ${
+                      className={`mt-5 h-[48px] w-full text-[15px] ${
                         plan.highlighted
-                          ? "bg-[#00C2CB] text-[#041214] hover:bg-[#01CCD2]"
-                          : "bg-[#1C1C1E] text-white hover:bg-[#000000] dark:bg-white dark:text-[#09090B] dark:hover:bg-white/90"
+                          ? "duseat-btn-primary"
+                          : "duseat-btn-secondary"
                       }`}
                     >
                       {plan.ctaLabel}

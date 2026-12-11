@@ -38,10 +38,10 @@ export function KendiArticleCard({
   return (
     <Link
       href={`/blog/${article.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-[12px] border border-black/[0.05] bg-white transition-colors duration-200 hover:border-black/[0.12] dark:border-white/[0.08] dark:bg-[#121215] dark:hover:border-white/[0.18]"
+      className="smooth-corner group flex h-full flex-col overflow-hidden rounded-[18px] border border-black/[0.06] bg-white transition-colors duration-200 hover:border-[#00C2CB]/45 dark:border-white/[0.08] dark:bg-[#121215] dark:hover:border-[#00C2CB]/40"
     >
       {/* 1.71 Aspect Cover with 105% Smooth Hover Zoom & Overlaid Category Pill */}
-      <div className="relative aspect-[1.71/1] w-full overflow-hidden rounded-t-[10px] bg-[#ECECEE] dark:bg-[#1A1A20]">
+      <div className="relative aspect-[1.71/1] w-full overflow-hidden bg-[#ECECEE] dark:bg-[#1A1A20]">
         <Image
           src={article.coverSrc}
           alt={article.coverAlt}
@@ -52,8 +52,8 @@ export function KendiArticleCard({
           className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
         />
 
-        {/* Kendi Overlaid Top-Left Category Pill with Vertical Flip Text */}
-        <span className="absolute left-3 top-3 inline-flex items-center overflow-hidden rounded-[6px] bg-white/95 px-2.5 py-1.5 text-[12.5px] font-medium leading-none tracking-[-0.02em] text-[#111111] shadow-[0_2px_10px_rgba(0,0,0,0.08)] dark:bg-[#09090B]/90 dark:text-white">
+        {/* Overlaid Top-Left Category Pill with Vertical Flip Text */}
+        <span className="smooth-corner absolute left-3 top-3 inline-flex items-center overflow-hidden rounded-[10px] bg-white/95 px-2.5 py-1.5 text-[12.5px] font-medium leading-none tracking-[-0.02em] text-[#111111] shadow-[0_2px_10px_rgba(0,0,0,0.08)] dark:bg-[#09090B]/90 dark:text-white">
           <span className="relative block h-[15px] overflow-hidden leading-[15px]">
             <span className="block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
               {article.category}
@@ -212,7 +212,7 @@ export function BlogIndexClient() {
             </p>
           </div>
 
-          {/* Minimal Inline Filter Pills */}
+          {/* Unified Smooth-Corner Category Filter Tabs */}
           <div
             role="tablist"
             aria-label="Filter articles by category"
@@ -227,14 +227,14 @@ export function BlogIndexClient() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category)}
-                  className={`relative cursor-pointer rounded-[8px] px-3.5 py-2 text-[13.5px] font-medium tracking-[-0.015em] transition-colors ${
+                  className={`smooth-corner relative cursor-pointer rounded-[12px] px-3.5 py-2 text-[13.5px] font-medium tracking-[-0.015em] transition-colors ${
                     isActive
                       ? isDarkTheme
-                        ? "text-[#041214]"
+                        ? "text-[#030A36]"
                         : "text-white"
                       : isDarkTheme
                         ? "text-white/60 hover:bg-[#1C1C22] hover:text-white"
-                        : "text-[#52525B] hover:bg-black/[0.04] hover:text-[#111111]"
+                        : "text-[#52525B] hover:bg-black/[0.04] hover:text-[#030A36]"
                   }`}
                 >
                   {isActive && (
@@ -245,8 +245,8 @@ export function BlogIndexClient() {
                         stiffness: 420,
                         damping: 36,
                       }}
-                      className={`absolute inset-0 rounded-[8px] ${
-                        isDarkTheme ? "bg-[#00C2CB]" : "bg-[#111111]"
+                      className={`smooth-corner absolute inset-0 rounded-[12px] ${
+                        isDarkTheme ? "bg-[#00C2CB]" : "bg-[#030A36]"
                       }`}
                     />
                   )}

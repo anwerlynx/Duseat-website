@@ -15,7 +15,7 @@ export function DownloadButton({
   return (
     <Link
       href="/QR"
-      className={`inline-flex h-[46px] items-center justify-center gap-2.5 rounded-[14px] bg-[#00C2CB] px-5 text-[16px] font-semibold leading-[19px] tracking-[-0.01em] text-[#041214] transition-colors duration-150 hover:bg-[#01CCD2] active:bg-[#00A1A9] select-none ${className}`}
+      className={`group duseat-btn-primary h-[48px] gap-2.5 px-5 text-[15.5px] leading-[20px] ${className}`}
     >
       <span className="flex items-center gap-1.5" aria-hidden="true">
         <Image
@@ -37,7 +37,17 @@ export function DownloadButton({
           className="h-[18px] w-[18px] shrink-0 brightness-0"
         />
       </span>
-      <span className="whitespace-nowrap">{label}</span>
+      <span className="relative block h-[20px] overflow-hidden leading-[20px]">
+        <span className="block whitespace-nowrap transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
+          {label}
+        </span>
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-full block whitespace-nowrap transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
+        >
+          {label}
+        </span>
+      </span>
     </Link>
   );
 }

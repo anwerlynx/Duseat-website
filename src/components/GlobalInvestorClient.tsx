@@ -158,18 +158,14 @@ export function GlobalInvestorClient() {
           <div className="flex shrink-0 flex-wrap items-center gap-3">
             <Link
               href="/QR"
-              className="inline-flex h-[42px] items-center gap-2 rounded-[8px] bg-[#00C2CB] px-5 text-[14px] font-semibold tracking-[-0.015em] text-[#041214] transition-colors hover:bg-[#01CCD2] active:scale-[0.98]"
+              className="duseat-btn-primary h-[44px] gap-2 px-5 text-[14px]"
             >
               <span>Start Free Request</span>
               <span aria-hidden="true">&rarr;</span>
             </Link>
             <Link
               href={DUSEAT_LINKS.kbInvestor}
-              className={`inline-flex h-[42px] items-center rounded-[8px] border px-4 text-[13.5px] font-medium transition-colors ${
-                isDarkTheme
-                  ? "border-white/[0.12] text-white/80 hover:border-white/25 hover:text-white"
-                  : "border-black/[0.1] text-[#27272A] hover:border-black/25 hover:text-[#111111]"
-              }`}
+              className="duseat-btn-outline h-[44px] px-4 text-[13.5px]"
             >
               Investor Guide
             </Link>
@@ -227,14 +223,14 @@ export function GlobalInvestorClient() {
                   type="button"
                   aria-selected={isActive}
                   onClick={() => handleSelectRegion(region.id)}
-                  className={`relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] px-3.5 py-2 text-[13.5px] font-medium tracking-[-0.015em] transition-colors ${
+                  className={`smooth-corner relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[12px] px-3.5 py-2 text-[13.5px] font-medium tracking-[-0.015em] transition-colors ${
                     isActive
                       ? isDarkTheme
-                        ? "text-[#041214]"
+                        ? "text-[#030A36]"
                         : "text-white"
                       : isDarkTheme
                         ? "text-white/60 hover:bg-[#1C1C22] hover:text-white"
-                        : "text-[#52525B] hover:bg-black/[0.04] hover:text-[#111111]"
+                        : "text-[#52525B] hover:bg-black/[0.04] hover:text-[#030A36]"
                   }`}
                 >
                   {isActive && (
@@ -245,8 +241,8 @@ export function GlobalInvestorClient() {
                         stiffness: 420,
                         damping: 36,
                       }}
-                      className={`absolute inset-0 rounded-[8px] ${
-                        isDarkTheme ? "bg-[#00C2CB]" : "bg-[#111111]"
+                      className={`smooth-corner absolute inset-0 rounded-[12px] ${
+                        isDarkTheme ? "bg-[#00C2CB]" : "bg-[#030A36]"
                       }`}
                     />
                   )}
@@ -255,7 +251,7 @@ export function GlobalInvestorClient() {
                     className={`relative z-10 text-[11.5px] tabular-nums ${
                       isActive
                         ? isDarkTheme
-                          ? "text-[#041214]/75"
+                          ? "text-[#030A36]/75"
                           : "text-white/75"
                         : "text-[#8E8E93] dark:text-white/35"
                     }`}
@@ -267,7 +263,7 @@ export function GlobalInvestorClient() {
             })}
           </div>
 
-          {/* Simple Inline Filter Input */}
+          {/* Unified Smooth-Corner Filter Input */}
           <div className="relative w-full min-[900px]:w-[250px]">
             <svg
               width="15"
@@ -275,7 +271,7 @@ export function GlobalInvestorClient() {
               viewBox="0 0 20 20"
               fill="none"
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#71717A] dark:text-white/40"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A] dark:text-white/40"
             >
               <path
                 d="M9 15.5C12.5899 15.5 15.5 12.5899 15.5 9C15.5 5.41015 12.5899 2.5 9 2.5C5.41015 2.5 2.5 5.41015 2.5 9C2.5 12.5899 5.41015 15.5 9 15.5Z"
@@ -295,11 +291,7 @@ export function GlobalInvestorClient() {
               onChange={(e) => setCountrySearch(e.target.value)}
               placeholder="Find your country..."
               aria-label="Filter countries"
-              className={`h-[40px] w-full rounded-[8px] border pl-9 pr-8 text-[13.5px] font-medium transition-colors focus:border-[#00C2CB] focus:outline-none ${
-                isDarkTheme
-                  ? "border-white/[0.1] bg-[#121215] text-white placeholder:text-white/35"
-                  : "border-black/[0.08] bg-white text-[#111111] placeholder:text-[#A1A1AA]"
-              }`}
+              className="duseat-input h-[44px] w-full pl-10 pr-8 text-[13.5px] font-medium"
             />
             {countrySearch && (
               <button
@@ -340,12 +332,12 @@ export function GlobalInvestorClient() {
                         setActiveRegionId(regionId);
                         setSelectedCountry(country);
                       }}
-                      className={`inline-flex cursor-pointer items-center rounded-[8px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
+                      className={`smooth-corner inline-flex cursor-pointer items-center rounded-[12px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors active:scale-[0.98] ${
                         isSelected
-                          ? "border-[#00C2CB] bg-[#00C2CB] text-[#041214]"
+                          ? "border-[#00C2CB] bg-[#00C2CB] font-semibold text-[#030A36]"
                           : isDarkTheme
                             ? "border-white/[0.08] bg-[#121215] text-white/75 hover:border-[#00C2CB]/45 hover:text-white"
-                            : "border-black/[0.08] bg-white text-[#27272A] hover:border-[#00C2CB]/55 hover:text-[#111111]"
+                            : "border-black/[0.08] bg-white text-[#27272A] hover:border-[#00C2CB]/55 hover:text-[#030A36]"
                       }`}
                     >
                       {country.name}
@@ -379,7 +371,7 @@ export function GlobalInvestorClient() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.22, ease: EASE }}
-                  className={`rounded-[14px] border p-6 min-[810px]:p-7 ${surfaceCard}`}
+                  className={`smooth-corner rounded-[20px] border p-6 min-[810px]:p-7 ${surfaceCard}`}
                 >
                   <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#00A8B0] dark:text-[#01CCD2]">
                     {activeCountry.name} &rarr; UAE
@@ -423,7 +415,7 @@ export function GlobalInvestorClient() {
 
                   <Link
                     href="/QR"
-                    className="mt-6 inline-flex h-[42px] w-full items-center justify-center gap-2 rounded-[8px] bg-[#00C2CB] px-5 text-[14px] font-semibold text-[#041214] transition-colors hover:bg-[#01CCD2] active:scale-[0.98]"
+                    className="duseat-btn-primary mt-6 h-[44px] w-full gap-2 px-5 text-[14px]"
                   >
                     <span>Invest from {activeCountry.name}</span>
                     <span aria-hidden="true">&rarr;</span>
@@ -451,11 +443,11 @@ export function GlobalInvestorClient() {
           </div>
         </SmoothReveal>
 
-        <div className="mt-8 grid grid-cols-1 gap-[12px] min-[810px]:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-[14px] min-[810px]:grid-cols-3">
           {REMOTE_STEPS.map((step, idx) => (
             <SmoothReveal key={step.number} delay={idx * 0.05} y={14}>
               <div
-                className={`flex h-full flex-col justify-between rounded-[14px] border p-6 transition-colors duration-200 ${
+                className={`smooth-corner flex h-full flex-col justify-between rounded-[18px] border p-6 transition-colors duration-200 ${
                   isDarkTheme
                     ? "border-white/[0.08] bg-[#121215] hover:border-white/[0.15]"
                     : "border-black/[0.06] bg-white hover:border-black/[0.12]"

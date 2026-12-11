@@ -97,13 +97,13 @@ export function SubpageShell({ children }: SubpageShellProps) {
               once and receive tailored offers with zero cold calls.
             </p>
 
-            {/* App Store + Google Play Badges */}
+            {/* Unified Duseat App Store + Google Play CTAs */}
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3 min-[900px]:justify-start">
               <a
                 href={DUSEAT_LINKS.appStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-[49px] items-center gap-2.5 rounded-[12px] bg-[#00C2CB] px-4 text-white transition-all hover:bg-[#00B1B9] active:scale-[0.98]"
+                className="duseat-btn-primary h-[50px] gap-2.5 px-5"
               >
                 <Image
                   src="/svg/icon-apple-white.svg"
@@ -111,13 +111,13 @@ export function SubpageShell({ children }: SubpageShellProps) {
                   width={16}
                   height={18}
                   unoptimized
-                  className="h-[19px] w-[16px] shrink-0"
+                  className="h-[19px] w-[16px] shrink-0 brightness-0"
                 />
                 <span className="flex flex-col text-left leading-none">
-                  <span className="text-[10px] font-medium tracking-[-0.01em] text-white/85">
+                  <span className="text-[10px] font-medium tracking-[-0.01em] text-[#030A36]/75">
                     Get it on
                   </span>
-                  <span className="mt-[2px] text-[15px] font-semibold tracking-[-0.02em] text-white">
+                  <span className="mt-[2px] text-[15px] font-semibold tracking-[-0.02em] text-[#030A36]">
                     App Store
                   </span>
                 </span>
@@ -127,10 +127,10 @@ export function SubpageShell({ children }: SubpageShellProps) {
                 href={DUSEAT_LINKS.googlePlay}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex h-[49px] items-center gap-2.5 rounded-[12px] px-4 transition-all active:scale-[0.98] ${
+                className={`smooth-corner inline-flex h-[50px] items-center gap-2.5 rounded-[14px] px-5 transition-all active:scale-[0.98] ${
                   isDarkTheme
-                    ? "bg-[#111111] text-white hover:bg-black"
-                    : "bg-white text-[#111111] hover:bg-white/90"
+                    ? "bg-[#030A36] text-white hover:bg-[#0A164F]"
+                    : "bg-white text-[#030A36] hover:bg-white/90"
                 }`}
               >
                 <GooglePlayColorIcon />
@@ -144,7 +144,7 @@ export function SubpageShell({ children }: SubpageShellProps) {
                   </span>
                   <span
                     className={`mt-[2px] text-[15px] font-semibold tracking-[-0.02em] ${
-                      isDarkTheme ? "text-white" : "text-[#111111]"
+                      isDarkTheme ? "text-white" : "text-[#030A36]"
                     }`}
                   >
                     Google Play

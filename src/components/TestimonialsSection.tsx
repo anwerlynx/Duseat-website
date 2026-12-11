@@ -17,7 +17,7 @@ const DRAG_TRANSITION = {
 
 function TestimonialCard({ item }: { item: TestimonialItem }) {
   return (
-    <article className="fintap-card-shadow flex w-[340px] shrink-0 flex-col rounded-[16px] bg-white p-5 transition-colors duration-300 dark:bg-[#121215] min-[810px]:w-[400px]">
+    <article className="fintap-card-shadow smooth-corner flex w-[340px] shrink-0 flex-col rounded-[18px] bg-white p-5 transition-colors duration-300 dark:bg-[#121215] min-[810px]:w-[400px]">
       <div className="flex items-center gap-3">
         <Image
           src={item.avatarSrc}
@@ -79,7 +79,7 @@ export function TestimonialsSection() {
           className="cursor-grab select-none"
           aria-label="Duseat verified investor testimonials"
         >
-          <div className="relative flex h-[58px] w-[58px] items-center justify-center rounded-[16px] border border-[#01CCD2]/35 bg-gradient-to-br from-[#030A36] via-[#061C38] to-[#083A44] shadow-[0_14px_30px_rgba(1,204,210,0.22)] dark:border-[#01CCD2]/45 dark:from-[#0C262E] dark:via-[#071923] dark:to-[#030A36] dark:shadow-[0_14px_34px_rgba(1,204,210,0.28)] min-[810px]:h-[62px] min-[810px]:w-[62px] min-[810px]:rounded-[18px]">
+          <div className="smooth-corner relative flex h-[58px] w-[58px] items-center justify-center rounded-[18px] border border-[#01CCD2]/35 bg-gradient-to-br from-[#030A36] via-[#061C38] to-[#083A44] shadow-[0_14px_30px_rgba(1,204,210,0.22)] dark:border-[#01CCD2]/45 dark:from-[#0C262E] dark:via-[#071923] dark:to-[#030A36] dark:shadow-[0_14px_34px_rgba(1,204,210,0.28)] min-[810px]:h-[62px] min-[810px]:w-[62px]">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 rounded-[15px] bg-[radial-gradient(circle_at_30%_0%,rgba(1,204,210,0.38)_0%,transparent_70%)] min-[810px]:rounded-[17px]"

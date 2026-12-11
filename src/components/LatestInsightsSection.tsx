@@ -17,9 +17,7 @@ export function LatestInsightsSection() {
     >
       {/* Centered Header Matching Duseat Section Cadence */}
       <SmoothReveal className="flex flex-col items-center text-center">
-        <span className="inline-flex items-center justify-center rounded-[40px] bg-white px-[12px] py-[6px] text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#595959] shadow-[0_4px_12px_rgba(0,0,0,0.08)] dark:border dark:border-white/10 dark:bg-[#16161A] dark:text-white/75 dark:shadow-none">
-          Blog
-        </span>
+        <span className="duseat-eyebrow">Blog</span>
 
         <h2 className="mt-4 text-[34px] font-medium leading-[1.2] tracking-[-0.05em] text-[#1A1A1A] dark:text-white min-[810px]:text-[44px] min-[1200px]:text-[48px]">
           Insights to invest smarter.
@@ -27,7 +25,7 @@ export function LatestInsightsSection() {
       </SmoothReveal>
 
       {/* Kendi-Unified 3-Column Editorial Cards (tight 12px gap) */}
-      <div className="mt-12 grid w-full grid-cols-1 gap-[12px] min-[760px]:grid-cols-3 min-[810px]:mt-14">
+      <div className="mt-12 grid w-full grid-cols-1 gap-[14px] min-[760px]:grid-cols-3 min-[810px]:mt-14">
         {featured.map((article, index) => (
           <motion.div
             key={article.slug}
@@ -46,11 +44,11 @@ export function LatestInsightsSection() {
         ))}
       </div>
 
-      {/* Centered Pill CTA */}
+      {/* Centered Unified Duseat CTA */}
       <div className="mt-11">
         <Link
           href="/blog"
-          className="inline-flex h-[42px] items-center justify-center gap-1.5 rounded-[40px] bg-black px-[22px] text-[14px] font-medium tracking-[-0.01em] text-white shadow-[0_4px_8px_rgba(0,0,0,0.15)] transition-all duration-150 hover:bg-[#1E1E1E] active:scale-[0.98] dark:bg-white dark:text-[#09090B] dark:hover:bg-white/90"
+          className="duseat-btn-secondary h-[46px] gap-2 px-6 text-[14.5px]"
         >
           <span>Read All Articles</span>
           <span aria-hidden="true">&rarr;</span>

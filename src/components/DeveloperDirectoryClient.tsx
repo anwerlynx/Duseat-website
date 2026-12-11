@@ -192,7 +192,7 @@ export function DeveloperDirectoryClient() {
 
           <Link
             href="/QR"
-            className="inline-flex h-[42px] w-fit shrink-0 items-center gap-2 rounded-[8px] bg-[#00C2CB] px-5 text-[14px] font-semibold tracking-[-0.015em] text-[#041214] transition-colors hover:bg-[#01CCD2] active:scale-[0.98]"
+            className="duseat-btn-primary h-[44px] w-fit shrink-0 gap-2 px-5 text-[14px]"
           >
             <span>Request Verified Offers</span>
             <span aria-hidden="true">&rarr;</span>
@@ -217,14 +217,14 @@ export function DeveloperDirectoryClient() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(option)}
-                  className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] px-3.5 py-2 text-[13.5px] font-medium tracking-[-0.015em] transition-colors ${
+                  className={`smooth-corner relative inline-flex cursor-pointer items-center gap-1.5 rounded-[12px] px-3.5 py-2 text-[13.5px] font-medium tracking-[-0.015em] transition-colors ${
                     isActive
                       ? isDarkTheme
-                        ? "text-[#041214]"
+                        ? "text-[#030A36]"
                         : "text-white"
                       : isDarkTheme
                         ? "text-white/60 hover:bg-[#1C1C22] hover:text-white"
-                        : "text-[#52525B] hover:bg-black/[0.04] hover:text-[#111111]"
+                        : "text-[#52525B] hover:bg-black/[0.04] hover:text-[#030A36]"
                   }`}
                 >
                   {isActive && (
@@ -235,8 +235,8 @@ export function DeveloperDirectoryClient() {
                         stiffness: 420,
                         damping: 36,
                       }}
-                      className={`absolute inset-0 rounded-[8px] ${
-                        isDarkTheme ? "bg-[#00C2CB]" : "bg-[#111111]"
+                      className={`smooth-corner absolute inset-0 rounded-[12px] ${
+                        isDarkTheme ? "bg-[#00C2CB]" : "bg-[#030A36]"
                       }`}
                     />
                   )}
@@ -245,7 +245,7 @@ export function DeveloperDirectoryClient() {
                     className={`relative z-10 text-[11.5px] tabular-nums ${
                       isActive
                         ? isDarkTheme
-                          ? "text-[#041214]/75"
+                          ? "text-[#030A36]/75"
                           : "text-white/75"
                         : "text-[#8E8E93] dark:text-white/35"
                     }`}
@@ -265,7 +265,7 @@ export function DeveloperDirectoryClient() {
                 viewBox="0 0 20 20"
                 fill="none"
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#71717A] dark:text-white/40"
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A] dark:text-white/40"
               >
                 <path
                   d="M9 15.5C12.5899 15.5 15.5 12.5899 15.5 9C15.5 5.41015 12.5899 2.5 9 2.5C5.41015 2.5 2.5 5.41015 2.5 9C2.5 12.5899 5.41015 15.5 9 15.5Z"
@@ -285,11 +285,7 @@ export function DeveloperDirectoryClient() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search developer..."
                 aria-label="Search UAE developers or communities"
-                className={`h-[40px] w-full rounded-[8px] border pl-9 pr-8 text-[13.5px] font-medium transition-colors focus:border-[#00C2CB] focus:outline-none ${
-                  isDarkTheme
-                    ? "border-white/[0.1] bg-[#121215] text-white placeholder:text-white/35"
-                    : "border-black/[0.08] bg-white text-[#111111] placeholder:text-[#A1A1AA]"
-                }`}
+                className="duseat-input h-[44px] w-full pl-10 pr-8 text-[13.5px] font-medium"
               />
               {searchQuery && (
                 <button
@@ -306,7 +302,7 @@ export function DeveloperDirectoryClient() {
             <div
               role="group"
               aria-label="Sort developers"
-              className={`inline-flex h-[40px] shrink-0 items-center rounded-[8px] border p-1 ${
+              className={`smooth-corner inline-flex h-[44px] shrink-0 items-center rounded-[14px] border p-1 ${
                 isDarkTheme
                   ? "border-white/[0.09] bg-[#121215]"
                   : "border-black/[0.07] bg-[#F4F5F7]"
@@ -315,7 +311,7 @@ export function DeveloperDirectoryClient() {
               <button
                 type="button"
                 onClick={() => setSortBy("featured")}
-                className={`cursor-pointer rounded-[6px] px-3 py-1 text-[12.5px] font-semibold transition-colors ${
+                className={`smooth-corner cursor-pointer rounded-[10px] px-3 py-1.5 text-[12.5px] font-semibold transition-colors ${
                   sortBy === "featured"
                     ? isDarkTheme
                       ? "bg-[#222228] text-white"
@@ -328,7 +324,7 @@ export function DeveloperDirectoryClient() {
               <button
                 type="button"
                 onClick={() => setSortBy("az")}
-                className={`cursor-pointer rounded-[6px] px-3 py-1 text-[12.5px] font-semibold transition-colors ${
+                className={`smooth-corner cursor-pointer rounded-[10px] px-3 py-1.5 text-[12.5px] font-semibold transition-colors ${
                   sortBy === "az"
                     ? isDarkTheme
                       ? "bg-[#222228] text-white"
@@ -345,7 +341,7 @@ export function DeveloperDirectoryClient() {
         {filteredDevelopers.length > 0 ? (
           <motion.div
             layout
-            className="mt-7 grid grid-cols-1 gap-[12px] min-[760px]:grid-cols-2"
+            className="mt-7 grid grid-cols-1 gap-[14px] min-[760px]:grid-cols-2"
           >
             <AnimatePresence mode="popLayout">
               {filteredDevelopers.map((developer) => (
@@ -366,7 +362,7 @@ export function DeveloperDirectoryClient() {
                   tabIndex={0}
                   role="button"
                   aria-label={`Inspect ${developer.name} developer profile`}
-                  className={`group flex cursor-pointer flex-col justify-between rounded-[14px] border p-6 text-left transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#00C2CB]/50 ${
+                  className={`smooth-corner group flex cursor-pointer flex-col justify-between rounded-[18px] border p-6 text-left transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#00C2CB]/50 ${
                     isDarkTheme
                       ? "border-white/[0.08] bg-[#121215] hover:border-[#00C2CB]/40"
                       : "border-black/[0.06] bg-white hover:border-[#00C2CB]/45 hover:shadow-[0_10px_28px_rgba(0,0,0,0.04)]"
@@ -411,7 +407,7 @@ export function DeveloperDirectoryClient() {
           </motion.div>
         ) : (
           <div
-            className={`mt-7 flex flex-col items-center justify-center rounded-[14px] border px-6 py-14 text-center ${surfaceCard}`}
+            className={`smooth-corner mt-7 flex flex-col items-center justify-center rounded-[18px] border px-6 py-14 text-center ${surfaceCard}`}
           >
             <p className="text-[17px] font-semibold text-[#111111] dark:text-white">
               No matching developers found
@@ -423,7 +419,7 @@ export function DeveloperDirectoryClient() {
             <button
               type="button"
               onClick={handleReset}
-              className="mt-4 cursor-pointer rounded-[8px] bg-[#00C2CB] px-4 py-2 text-[13.5px] font-semibold text-[#041214]"
+              className="duseat-btn-primary mt-4 h-[42px] px-5 text-[13.5px]"
             >
               Reset Filters
             </button>
@@ -454,17 +450,17 @@ export function DeveloperDirectoryClient() {
             </div>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 gap-[12px] min-[860px]:grid-cols-2">
+          <div className="mt-7 grid grid-cols-1 gap-[14px] min-[860px]:grid-cols-2">
             {ROLE_OF_AGENTS_DEVELOPERS.comparison.map((col, idx) => {
               const isContrast = idx === 1;
               return (
                 <div
                   key={col.id}
-                  className={`rounded-[14px] border p-6 min-[810px]:p-7 ${
+                  className={`smooth-corner rounded-[20px] border p-6 min-[810px]:p-7 ${
                     isContrast
                       ? isDarkTheme
                         ? "border-white/[0.1] bg-[#16171C] text-white"
-                        : "border-black/[0.08] bg-[#111114] text-white"
+                        : "border-black/[0.08] bg-[#030A36] text-white"
                       : isDarkTheme
                         ? "border-white/[0.08] bg-[#121215] text-white"
                         : "border-black/[0.06] bg-white text-[#111111]"
@@ -525,7 +521,7 @@ export function DeveloperDirectoryClient() {
               exit={{ opacity: 0, y: 10, scale: 0.98 }}
               transition={{ duration: 0.24, ease: PANEL_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className={`w-full max-w-[520px] overflow-hidden rounded-[16px] border p-6 shadow-[0_30px_80px_rgba(0,0,0,0.32)] min-[640px]:p-8 ${
+              className={`smooth-corner w-full max-w-[520px] overflow-hidden rounded-[24px] border p-6 shadow-[0_30px_80px_rgba(0,0,0,0.32)] min-[640px]:p-8 ${
                 isDarkTheme
                   ? "border-white/[0.1] bg-[#121215] text-white"
                   : "border-black/[0.08] bg-white text-[#111111]"
@@ -549,7 +545,7 @@ export function DeveloperDirectoryClient() {
                   type="button"
                   onClick={() => setSelectedDev(null)}
                   aria-label="Close developer brief"
-                  className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border transition-colors ${
+                  className={`smooth-corner flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[12px] border transition-colors ${
                     isDarkTheme
                       ? "border-white/12 text-white/70 hover:bg-[#1E1F26] hover:text-white"
                       : "border-black/10 text-[#52525B] hover:bg-black/5 hover:text-[#111111]"
@@ -594,7 +590,7 @@ export function DeveloperDirectoryClient() {
                 {selectedDev.flagshipCommunities.map((community) => (
                   <span
                     key={community}
-                    className={`rounded-[6px] border px-2.5 py-1 text-[12px] font-medium ${
+                    className={`smooth-corner rounded-[10px] border px-2.5 py-1 text-[12px] font-medium ${
                       isDarkTheme
                         ? "border-white/[0.1] bg-[#1A1A20] text-white/85"
                         : "border-black/[0.07] bg-[#F4F5F7] text-[#27272A]"
@@ -607,7 +603,7 @@ export function DeveloperDirectoryClient() {
 
               <Link
                 href="/QR"
-                className="mt-6 inline-flex h-[42px] w-full items-center justify-center gap-2 rounded-[8px] bg-[#00C2CB] px-5 text-[14px] font-semibold text-[#041214] transition-colors hover:bg-[#01CCD2]"
+                className="duseat-btn-primary mt-6 h-[46px] w-full gap-2 px-5 text-[14px]"
               >
                 <span>Request Offers for {selectedDev.name}</span>
                 <span aria-hidden="true">&rarr;</span>

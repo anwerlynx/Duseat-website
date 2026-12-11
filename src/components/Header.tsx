@@ -163,16 +163,10 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
           })}
         </div>
 
-        {/* Right: Chrom Soft Cyan Pill CTA */}
+        {/* Right: Unified Duseat App Primary CTA */}
         <Link
           href="/QR"
-          className={`group inline-flex h-[39px] shrink-0 items-center justify-center rounded-[12px] px-4 text-[14px] font-semibold tracking-[-0.02em] transition-all duration-200 active:scale-[0.98] ${
-            isDark
-              ? "bg-[#00C2CB]/18 text-[#45E4EC] hover:bg-[#00C2CB]/28"
-              : isHeroOverlay
-                ? "bg-white/15 text-white backdrop-blur-md hover:bg-white/24"
-                : "bg-[#E2FAFB] text-[#009CA3] hover:bg-[#CEF4F6]"
-          }`}
+          className="group duseat-btn-primary h-[40px] shrink-0 !rounded-[12px] px-4 text-[14px]"
         >
           <span className="relative block h-[20px] overflow-hidden leading-[20px]">
             <span className="block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
@@ -191,7 +185,7 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
       {/* Mobile Fast-Composited Capsule (zero backdrop-filter readback on touch GPUs) */}
       <nav
         aria-label="Mobile Navigation"
-        className={`pointer-events-auto flex w-full flex-col overflow-hidden rounded-[16px] border shadow-[0_6px_24px_rgba(0,0,0,0.08)] transition-colors duration-300 min-[900px]:hidden ${
+        className={`smooth-corner pointer-events-auto flex w-full flex-col overflow-hidden rounded-[18px] border shadow-[0_6px_24px_rgba(0,0,0,0.08)] transition-colors duration-300 min-[900px]:hidden ${
           isDark
             ? "border-white/[0.1] bg-[#121215]/96 text-white"
             : isHeroOverlay
@@ -232,13 +226,7 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
           <div className="flex items-center gap-2">
             <Link
               href="/QR"
-              className={`inline-flex h-[36px] shrink-0 items-center justify-center rounded-[10px] px-3.5 text-[13.5px] font-semibold tracking-[-0.02em] transition-colors ${
-                isDark
-                  ? "bg-[#00C2CB]/18 text-[#45E4EC]"
-                  : isHeroOverlay
-                    ? "bg-white/15 text-white"
-                    : "bg-[#E2FAFB] text-[#009CA3]"
-              }`}
+              className="duseat-btn-primary h-[36px] shrink-0 !rounded-[12px] px-3.5 text-[13.5px] !shadow-none"
             >
               Download App
             </Link>
@@ -248,7 +236,7 @@ export function Header({ isDark, heroDarkTop = false }: HeaderProps) {
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((prev) => !prev)}
-              className={`inline-flex h-[36px] w-[36px] items-center justify-center rounded-[10px] transition-colors ${
+              className={`smooth-corner inline-flex h-[36px] w-[36px] items-center justify-center rounded-[12px] transition-colors ${
                 useLightInk
                   ? "bg-white/[0.1] text-white hover:bg-white/[0.16]"
                   : "bg-black/[0.045] text-[#1C1C1E] hover:bg-black/[0.08]"

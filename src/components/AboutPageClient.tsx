@@ -127,7 +127,7 @@ export function AboutPageClient() {
             initial={{ opacity: 0.001, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className={`group relative h-[320px] overflow-hidden rounded-[16px] border min-[900px]:row-span-2 min-[900px]:h-full ${surfaceCard}`}
+            className={`smooth-corner group relative h-[320px] overflow-hidden rounded-[20px] border min-[900px]:row-span-2 min-[900px]:h-full ${surfaceCard}`}
           >
             <Image
               src={dubaiPhotoSrc}
@@ -152,7 +152,7 @@ export function AboutPageClient() {
             initial={{ opacity: 0.001, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-            className={`group relative flex h-[244px] items-stretch justify-between overflow-hidden rounded-[16px] border px-6 pt-6 transition-colors duration-200 hover:border-black/[0.14] dark:hover:border-white/[0.16] min-[900px]:h-auto ${surfaceCard}`}
+            className={`smooth-corner group relative flex h-[244px] items-stretch justify-between overflow-hidden rounded-[20px] border px-6 pt-6 transition-colors duration-200 hover:border-black/[0.14] dark:hover:border-white/[0.16] min-[900px]:h-auto ${surfaceCard}`}
           >
             <div className="flex max-w-[260px] flex-col justify-between pb-6">
               <div>
@@ -188,15 +188,15 @@ export function AboutPageClient() {
             </div>
           </motion.div>
 
-          {/* Right Bottom Tile: Contrast Dark Bento Tile (Exact Website DarkBentoSection Token) */}
+          {/* Right Bottom Tile: Contrast Dark Bento Tile */}
           <motion.div
             initial={{ opacity: 0.001, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className={`flex flex-col justify-between rounded-[16px] border p-6 text-white ${
+            className={`smooth-corner flex flex-col justify-between rounded-[20px] border p-6 text-white ${
               isDarkTheme
                 ? "border-white/[0.1] bg-[#16171C]"
-                : "border-black/[0.08] bg-[#111114]"
+                : "border-black/[0.08] bg-[#030A36]"
             }`}
           >
             <div className="flex items-center justify-between gap-4 text-[12.5px] font-medium text-white/55">
@@ -275,9 +275,9 @@ export function AboutPageClient() {
             ))}
           </ul>
 
-          {/* Kendi Clean Rounded In-Flow Action Card */}
+          {/* Unified Duseat Smooth-Corner Action Card */}
           <div
-            className={`mt-9 rounded-[14px] border p-6 min-[810px]:p-7 ${surfaceCard}`}
+            className={`smooth-corner mt-9 rounded-[20px] border p-6 min-[810px]:p-7 ${surfaceCard}`}
           >
             <h3 className="text-[20px] font-semibold leading-[1.25] tracking-[-0.028em] text-[#111111] dark:text-white min-[810px]:text-[22px]">
               Ready to receive verified UAE offers with zero cold calls?
@@ -295,28 +295,20 @@ export function AboutPageClient() {
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
                 href="/QR"
-                className="inline-flex h-[42px] items-center gap-2 rounded-[8px] bg-[#00C2CB] px-5 text-[14px] font-semibold tracking-[-0.015em] text-[#041214] transition-colors hover:bg-[#01CCD2] active:scale-[0.98]"
+                className="duseat-btn-primary h-[44px] gap-2 px-5 text-[14px]"
               >
                 <span>Download Duseat</span>
                 <span aria-hidden="true">&rarr;</span>
               </Link>
               <Link
                 href={DUSEAT_LINKS.kbInvestor}
-                className={`inline-flex h-[42px] items-center rounded-[8px] border px-4 text-[13.5px] font-medium transition-colors ${
-                  isDarkTheme
-                    ? "border-white/[0.12] text-white/80 hover:border-white/25 hover:text-white"
-                    : "border-black/[0.1] text-[#27272A] hover:border-black/25 hover:text-[#111111]"
-                }`}
+                className="duseat-btn-outline h-[44px] px-4 text-[13.5px]"
               >
                 Investor Guide
               </Link>
               <Link
                 href={DUSEAT_LINKS.kbAgent}
-                className={`inline-flex h-[42px] items-center rounded-[8px] border px-4 text-[13.5px] font-medium transition-colors ${
-                  isDarkTheme
-                    ? "border-white/[0.12] text-white/80 hover:border-white/25 hover:text-white"
-                    : "border-black/[0.1] text-[#27272A] hover:border-black/25 hover:text-[#111111]"
-                }`}
+                className="duseat-btn-outline h-[44px] px-4 text-[13.5px]"
               >
                 For UAE Agents
               </Link>
@@ -339,11 +331,11 @@ export function AboutPageClient() {
           </div>
         </SmoothReveal>
 
-        <div className="mt-8 grid grid-cols-1 gap-[12px] min-[760px]:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-[14px] min-[760px]:grid-cols-2">
           {fourPillars.map((pillar, idx) => (
             <SmoothReveal key={pillar.title} delay={idx * 0.05} y={14}>
               <div
-                className={`group flex h-full flex-col justify-between rounded-[14px] border p-6 transition-all duration-200 hover:-translate-y-0.5 min-[810px]:p-7 ${
+                className={`smooth-corner group flex h-full flex-col justify-between rounded-[18px] border p-6 transition-all duration-200 hover:-translate-y-0.5 min-[810px]:p-7 ${
                   isDarkTheme
                     ? "border-white/[0.08] bg-[#121215] hover:border-[#00C2CB]/35"
                     : "border-black/[0.06] bg-white hover:border-[#00C2CB]/45 hover:shadow-[0_10px_28px_rgba(0,0,0,0.04)]"
@@ -351,7 +343,7 @@ export function AboutPageClient() {
               >
                 <div className="flex items-center justify-between gap-4">
                   <span
-                    className={`flex h-10 w-10 items-center justify-center rounded-[10px] transition-colors ${
+                    className={`smooth-corner flex h-10 w-10 items-center justify-center rounded-[12px] transition-colors ${
                       isDarkTheme
                         ? "bg-[#1A1A20] text-[#01CCD2] group-hover:bg-[#00C2CB]/15"
                         : "bg-[#F4F5F7] text-[#00A8B0] group-hover:bg-[#00C2CB]/12"

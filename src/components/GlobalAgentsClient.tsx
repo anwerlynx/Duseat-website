@@ -123,18 +123,14 @@ export function GlobalAgentsClient() {
           <div className="flex shrink-0 flex-wrap items-center gap-3">
             <Link
               href="/QR"
-              className="inline-flex h-[42px] items-center gap-2 rounded-[8px] bg-[#00C2CB] px-5 text-[14px] font-semibold tracking-[-0.015em] text-[#041214] transition-colors hover:bg-[#01CCD2] active:scale-[0.98]"
+              className="duseat-btn-primary h-[44px] gap-2 px-5 text-[14px]"
             >
               <span>Join as Verified Agent</span>
               <span aria-hidden="true">&rarr;</span>
             </Link>
             <Link
               href={DUSEAT_LINKS.kbAgent}
-              className={`inline-flex h-[42px] items-center rounded-[8px] border px-4 text-[13.5px] font-medium transition-colors ${
-                isDarkTheme
-                  ? "border-white/[0.12] text-white/80 hover:border-white/25 hover:text-white"
-                  : "border-black/[0.1] text-[#27272A] hover:border-black/25 hover:text-[#111111]"
-              }`}
+              className="duseat-btn-outline h-[44px] px-4 text-[13.5px]"
             >
               Agent Guide
             </Link>
@@ -202,7 +198,7 @@ export function GlobalAgentsClient() {
 
           <SmoothReveal delay={0.08} className="min-[960px]:col-span-6">
             <div
-              className={`group flex items-end justify-center overflow-hidden rounded-[16px] border px-6 pt-8 ${surfaceCard}`}
+              className={`smooth-corner group flex items-end justify-center overflow-hidden rounded-[24px] border px-6 pt-8 ${surfaceCard}`}
             >
               <div className="w-[240px] shrink-0 min-[640px]:w-[270px]">
                 <Image
@@ -243,17 +239,17 @@ export function GlobalAgentsClient() {
           </div>
         </SmoothReveal>
 
-        <div className="mt-8 grid grid-cols-1 gap-[12px] min-[640px]:grid-cols-2 min-[1060px]:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-[14px] min-[640px]:grid-cols-2 min-[1060px]:grid-cols-4">
           {PRICING_PLANS.map((plan, idx) => {
             const isHighlighted = Boolean(plan.highlighted);
             return (
               <SmoothReveal key={plan.id} delay={idx * 0.04} y={14}>
                 <div
-                  className={`flex h-full flex-col justify-between rounded-[14px] border p-6 transition-colors duration-200 ${
+                  className={`smooth-corner flex h-full flex-col justify-between rounded-[20px] border p-6 transition-colors duration-200 ${
                     isHighlighted
                       ? isDarkTheme
                         ? "border-[#00C2CB]/45 bg-[#16171C] text-white"
-                        : "border-black/[0.08] bg-[#111114] text-white"
+                        : "border-black/[0.08] bg-[#030A36] text-white"
                       : isDarkTheme
                         ? "border-white/[0.08] bg-[#121215] text-white hover:border-white/[0.16]"
                         : "border-black/[0.06] bg-white text-[#111111] hover:border-black/[0.14]"
@@ -271,7 +267,7 @@ export function GlobalAgentsClient() {
                         {plan.name}
                       </h3>
                       {plan.badge && (
-                        <span className="rounded-[6px] bg-[#00C2CB] px-2 py-0.5 text-[11px] font-semibold text-[#041214]">
+                        <span className="rounded-full bg-[#00C2CB] px-2.5 py-0.5 text-[11px] font-semibold text-[#030A36]">
                           {plan.badge}
                         </span>
                       )}
@@ -331,12 +327,10 @@ export function GlobalAgentsClient() {
 
                   <Link
                     href="/QR"
-                    className={`mt-6 inline-flex h-[40px] w-full items-center justify-center rounded-[8px] px-4 text-[13.5px] font-semibold transition-colors active:scale-[0.98] ${
+                    className={`mt-6 h-[44px] w-full px-4 text-[14px] ${
                       isHighlighted
-                        ? "bg-[#00C2CB] text-[#041214] hover:bg-[#01CCD2]"
-                        : isDarkTheme
-                          ? "border border-white/[0.12] bg-[#18181D] text-white hover:border-white/25"
-                          : "border border-black/[0.1] bg-[#F6F6F7] text-[#111111] hover:bg-[#ECECEF]"
+                        ? "duseat-btn-primary"
+                        : "duseat-btn-secondary"
                     }`}
                   >
                     {plan.ctaLabel}
