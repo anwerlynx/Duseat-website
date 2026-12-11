@@ -128,8 +128,8 @@ export function DiscoverFooterSection({
             <Image
               src="/images/qr-code.png"
               alt="QR code to download Duseat app on iOS and Android"
-              width={4096}
-              height={4096}
+              width={1024}
+              height={1024}
               draggable={false}
               sizes="230px"
               className="pointer-events-none h-[210px] w-[210px] object-cover min-[810px]:h-[230px] min-[810px]:w-[230px]"

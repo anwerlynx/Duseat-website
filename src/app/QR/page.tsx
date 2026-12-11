@@ -91,8 +91,8 @@ export default function QRPage() {
           <Image
             src="/images/qr-code.png"
             alt="Duseat mobile app download QR code"
-            width={4096}
-            height={4096}
+            width={1024}
+            height={1024}
             priority
             draggable={false}
             sizes="250px"
